@@ -8,7 +8,7 @@
     "version": "0.0.0",
     "license": "ARGLP",
     "status": "stable",
-    "updated_at": "2026-11-16T23:58:31.000Z",
+    "updated_at": "2026-12-10T22:45:02.000Z",
     "tags": [],
     "description": "Next-Generation One UI 9 Custom ROM for Samsung Galaxy S23 Series Release Version: IX v1.2.1 (Hotfix) (One UI 9.0 Stable • Android 17 • SDK 37) Engineered, Ported & Stabilized for Galaxy S23 Base (SM-S911B / SM-S9110 / dm1q) Official Base Firmware: S911BXXUAGZIF (SW REV: A • Bina",
     "lead": "alexsanderalri"
@@ -8351,8 +8351,8 @@
     }
   ],
   "source": {
-    "docs_ref": "4870d8d4655ce9a0f840d3ca1a4a3ba2d4f6520a",
-    "docs_updated_at": "2026-11-16T23:58:31.000Z",
+    "docs_ref": "165ae1abe802d09b65963ef1084da11cd9a9688a",
+    "docs_updated_at": "2026-12-10T22:45:02.000Z",
     "ownership": {
       "path": "alri-responsibility.arord",
       "sha256": "3702075a615f3ae0c56a0d28f36fa3268ddc6c300d97a58c0a41a935b9c7a408"
