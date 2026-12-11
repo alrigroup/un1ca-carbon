@@ -1,8 +1,8 @@
 # [CARBON ENGINE] — TECHNICAL SPECIFICATION & SOFTWARE ARCHITECTURE CONTRACT
 **Canonical Document:** `specs.md`  
-**Projeto:** Carbon Engine (Next-Generation Modular ROM Build & Pipeline Orchestrator)  
-**Organização:** ALRI Development (ALRIGROUP)  
-**Architecture & Systems Engineering:** AlexsAR (@alexsanderalri) & Equipe de Plataforma  
+**Project:** Carbon Engine (Next-Generation Modular ROM Build & Pipeline Orchestrator)  
+**Organization:** ALRI Development (ALRIGROUP)  
+**Architecture & Systems Engineering:** AlexsAR (@alexsanderalri) & Platform Team  
 **Classification:** Industrial Engineering Specification & Architecture Contract  
 **Language Standard:** C++20 (ISO/IEC 14882:2020) with POSIX.1-2017 Extensions and Linux Syscalls  
 **Specification Version:** 1.0.0-PROD  
@@ -16,48 +16,48 @@
 The **Carbon Engine** is a native mass compilation, dependency management, and input-addressed cache orchestrator (*Input-Addressed DAG Engine*), designed to replace legacy sequential Bash scripts. It serves as the core build system for **UN1CA Carbon** and any Android distribution based on ports (One UI, AOSP, PixelOS).
 
 ### 1.2 Non-Functional Requirements & Quantitative Targets (Service Level Objectives - SLOs)
-* **SLO-1 (Cold Build Latency):** Full clean build (without prior cache) of all 7 logical partitions on 28-thread hardware: $\le 18 \text{ minutos}$.
-* **SLO-2 (Incremental Build Latency - Single File/String):** Total rebuild duration after editing a single XML string or smali file: $\le 45 \text{ segundos}$ (compared to ~25 min on legacy scripts).
-* **SLO-3 (Stat-Cache Traversal):** Full scan of 250,000 filesystem nodes for `mtime`/`inode` validation: $\le 15 \text{ milissegundos}$.
-* **SLO-4 (Throughput de Hashing SIMD):** In-memory SHA-256 compute throughput: $\ge 1.8 \text{ GB/s}$ per core using hardware acceleration (Intel SHA Extensions / ARMv8 Crypto Extensions).
-* **SLO-5 (Confiabilidade de Transação):** $0\%$ cache corruption in abrupt termination scenarios (`SIGINT`, `SIGKILL`, `OOM Killer`).
-* **SLO-6 (Consumo de Memória do Orquestrador):** Own RAM memory overhead of the `carbon-engine` binary: $\le 64 \text{ MB}$ (excluding spawned child processes like Java/Apktool).
+* **SLO-1 (Cold Build Latency):** Full clean build (without prior cache) of all 7 logical partitions on 28-thread hardware: $\le 18 \text{ minutes}$.
+* **SLO-2 (Incremental Build Latency - Single File/String):** Total rebuild duration after editing a single XML string or smali file: $\le 45 \text{ seconds}$ (compared to ~25 min on legacy scripts).
+* **SLO-3 (Stat-Cache Traversal):** Full scan of 250,000 filesystem nodes for `mtime`/`inode` validation: $\le 15 \text{ milliseconds}$.
+* **SLO-4 (SIMD Hashing Throughput):** In-memory SHA-256 compute throughput: $\ge 1.8 \text{ GB/s}$ per core using hardware acceleration (Intel SHA Extensions / ARMv8 Crypto Extensions).
+* **SLO-5 (Transaction Reliability):** $0\%$ cache corruption in abrupt termination scenarios (`SIGINT`, `SIGKILL`, `OOM Killer`).
+* **SLO-6 (Orchestrator Memory Consumption):** Own RAM memory overhead of the `carbon-engine` binary: $\le 64 \text{ MB}$ (excluding spawned child processes like Java/Apktool).
 
 ### 1.3 Target Platform
-* **Host OS:** Linux (Kernel $\ge 5.10$, suporte nativo a `epoll`, `pidfd`, `renameat2`, `fallocate`).
-* **Arquiteturas Suportadas:** x86_64 (Intel Core 12ª+ ger, AMD Zen 3+), aarch64 (ARM64 Neoverse, Apple Silicon em Linux).
-* **Toolchain de Compilação:** Clang $\ge 18.0$ ou GCC $\ge 14.0$ com `libc++` / `libstdc++` com suporte completo a C++20 Ranges, Concepts, Coroutines e `<filesystem>`.
+* **Host OS:** Linux (Kernel $\ge 5.10$, native support for `epoll`, `pidfd`, `renameat2`, `fallocate`).
+* **Supported Architectures:** x86_64 (Intel Core 12th+ gen, AMD Zen 3+), aarch64 (ARM64 Neoverse, Apple Silicon on Linux).
+* **Compilation Toolchain:** Clang $\ge 18.0$ or GCC $\ge 14.0$ with `libc++` / `libstdc++` with full support for C++20 Ranges, Concepts, Coroutines and `<filesystem>`.
 
 ---
 
 ## 2. TECHNOLOGY RATIONALE & DEPENDENCY MATRIX
 
 ### 2.1 Why C++20?
-A escolha de C++20 em relação a linguagens interpretadas (Python, Node.js) ou alternativas modernas (Rust, Go) baseia-se em quatro invariantes rígidas do projeto:
-1. **Zero-Overhead Syscall Interface:** Acesso direto sem FFI a chamadas de sistema críticas do Linux (`statx(2)`, `renameat2(2)`, `clone3(2)`, `pidfd_open(2)`).
-2. **Controle Estrito de Memória em Cargas Massivas:** Ausência de Garbage Collector, evitando pausas de GC durante a indexação de centenas de milhares de arquivos.
-3. **Interoperabilidade Nativa com a Toolchain Android:** O ecossistema AOSP/UN1CA já depende de binários em C/C++ nativos (`aapt2`, `simg2img`, `mkfs.erofs`, `brotli`). C++20 permite linkagem estática direta contra essas bibliotecas quando necessário.
-4. **Alocação Altamente Concorrente:** Integração transparente com alocadores de alta performance (`mimalloc` ou `jemalloc`) para eliminar contenção de heap entre 28+ threads de trabalho.
+The choice of C++20 over interpreted languages (Python, Node.js) or modern alternatives (Rust, Go) is based on four rigid invariants of the project:
+1. **Zero-Overhead Syscall Interface:** Direct access without FFI to critical Linux system calls (`statx(2)`, `renameat2(2)`, `clone3(2)`, `pidfd_open(2)`).
+2. **Strict Memory Control on Massive Workloads:** Absence of a Garbage Collector, avoiding GC pauses during the indexing of hundreds of thousands of files.
+3. **Native Interoperability with the Android Toolchain:** The AOSP/UN1CA ecosystem already depends on native C/C++ binaries (`aapt2`, `simg2img`, `mkfs.erofs`, `brotli`). C++20 allows direct static linking against these libraries when necessary.
+4. **Highly Concurrent Allocation:** Transparent integration with high-performance allocators (`mimalloc` or `jemalloc`) to eliminate heap contention among 28+ worker threads.
 
 ### 2.2 Canonical External Dependencies
 
 | Library | Minimum Version | Purpose in Carbon Engine | Technical Rationale |
 | :--- | :--- | :--- | :--- |
-| **SQLite3** | `3.46.0+` | Banco de dados local do Ledger e Cache de Metadados | Modo WAL (Write-Ahead Logging), Mmap I/O, transações ACID com atomicidade rigorosa. |
-| **OpenSSL / libcrypto** | `3.3.0+` | Hashing criptográfico SHA-256 e parsing X.509/PKCS#8 | Implementação em assembly com aceleração por hardware (AVX-512 / ARM Neon). |
-| **xxHash** | `0.8.2+` | Hashing ultra-rápido de 64/128 bits para o Stat-Cache | Velocidade de $\approx 15 \text{ GB/s}$ para hashing de identificadores internos e nomes de caminhos. |
-| **nlohmann/json** | `3.11.3+` | Leitura e gravação do `build_manifest.json` | Parsing seguro, moderno e sem leaks para serialização de relatórios forenses. |
-| **CLI11** | `2.4.2+` | Parser de Linha de Comando (CLI) | Header-only, suporte estrito a subcomandos, validação tipada de parâmetros. |
-| **spdlog + libfmt** | `1.14.0+` | Logging assíncrono estruturado de alta velocidade | Zero-allocation no loop principal; gravação concorrente em console e arquivo de log. |
-| **mimalloc** | `2.1.7+` | Alocador de Memória Global | Substituição da `malloc` padrão da glibc; reduz fragmentação e acelera alocações concorrentes em $30\%$. |
+| **SQLite3** | `3.46.0+` | Local Ledger database and Metadata Cache | WAL (Write-Ahead Logging) mode, Mmap I/O, ACID transactions with rigorous atomicity. |
+| **OpenSSL / libcrypto** | `3.3.0+` | SHA-256 cryptographic hashing and X.509/PKCS#8 parsing | Assembly implementation with hardware acceleration (AVX-512 / ARM Neon). |
+| **xxHash** | `0.8.2+` | Ultra-fast 64/128-bit hashing for the Stat-Cache | Speed of $\approx 15 \text{ GB/s}$ for hashing internal identifiers and path names. |
+| **nlohmann/json** | `3.11.3+` | Reading and writing of `build_manifest.json` | Safe, modern, leak-free parsing for serializing forensic reports. |
+| **CLI11** | `2.4.2+` | Command-Line Parser (CLI) | Header-only, strict subcommand support, typed parameter validation. |
+| **spdlog + libfmt** | `1.14.0+` | High-speed structured asynchronous logging | Zero-allocation in the main loop; concurrent writing to console and log file. |
+| **mimalloc** | `2.1.7+` | Global Memory Allocator | Replacement for glibc's default `malloc`; reduces fragmentation and speeds up concurrent allocations by $30\%$. |
 
 ---
 
 ## 3. BUILD SYSTEM SPECIFICATION (CMAKE & TOOLCHAIN)
 
-O Carbon Engine é compilado com linkagem estática máxima de dependências de terceiros para garantir que o binário resultante seja distribuível de forma portátil entre distribuições Linux (Fedora, Ubuntu, Arch, Debian) sem problemas de glibc ou so-hell.
+The Carbon Engine is compiled with maximum static linking of third-party dependencies to guarantee that the resulting binary is portable across Linux distributions (Fedora, Ubuntu, Arch, Debian) without glibc or so-hell issues.
 
-### 3.1 `CMakeLists.txt` Oficial
+### 3.1 Official `CMakeLists.txt`
 
 ```cmake
 cmake_minimum_required(VERSION 3.25)
@@ -73,7 +73,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Otimizações de Compilação Estritas
+# Strict Compilation Optimizations
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
     add_compile_options(
         -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wnon-virtual-dtor
@@ -81,35 +81,35 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
         -Wformat=2 -Wimplicit-fallthrough -pipe
     )
     
-    # Flags de Release
+    # Release Flags
     set(CMAKE_CXX_FLAGS_RELEASE "-O3 -DNDEBUG -flto=thin -march=native -fno-math-errno")
     
-    # Flags de Sanitizer para Debug
+    # Sanitizer Flags for Debug
     set(CMAKE_CXX_FLAGS_DEBUG "-O0 -g3 -fno-omit-frame-pointer -fsanitize=address,undefined")
 endif()
 
-# Inclusões Públicas
+# Public Includes
 include_directories(include)
 
-# Descoberta de Pacotes do Sistema
+# System Package Discovery
 find_package(PkgConfig REQUIRED)
 find_package(OpenSSL REQUIRED)
 find_package(Threads REQUIRED)
 
-# SQLite3 com otimizações de concorrência
+# SQLite3 with concurrency optimizations
 find_package(SQLite3 REQUIRED)
 
-# Configuração de Alocador de Alta Performance
+# High-Performance Allocator Configuration
 find_package(mimalloc QUIET)
 if(mimalloc_FOUND)
-    message(STATUS "Linkando contra mimalloc para alocação concorrente de alta performance")
+    message(STATUS "Linking against mimalloc for high-performance concurrent allocation")
     set(EXTRA_ALLOCATOR_LIBS mimalloc)
     add_compile_definitions(CARBON_USE_MIMALLOC=1)
 else()
-    message(STATUS "mimalloc não encontrado; utilizando alocador padrão do sistema operacional")
+    message(STATUS "mimalloc not found; using the operating system default allocator")
 endif()
 
-# Coleta de Fontes
+# Source Collection
 file(GLOB_RECURSE CARBON_SOURCES 
     "src/common/*.cpp"
     "src/fingerprint/*.cpp"
@@ -122,7 +122,7 @@ file(GLOB_RECURSE CARBON_SOURCES
     "src/cli/*.cpp"
 )
 
-# Alvo Executável Principal
+# Main Executable Target
 add_executable(carbon-engine src/main.cpp ${CARBON_SOURCES})
 
 target_link_libraries(carbon-engine PRIVATE
@@ -138,7 +138,7 @@ target_include_directories(carbon-engine PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
-# Diretiva de Instalação do Binário
+# Binary Install Directive
 install(TARGETS carbon-engine DESTINATION bin)
 ```
 
@@ -146,70 +146,70 @@ install(TARGETS carbon-engine DESTINATION bin)
 
 ## 4. LEDGER DATA SCHEMA (SQLITE SCHEMA DDL)
 
-O estado do cache e o histórico de execuções são persistidos em um arquivo SQLite localizado em `out/.carbon_cache/ledger.db`.
+The cache state and the execution history are persisted in a SQLite file located at `out/.carbon_cache/ledger.db`.
 
-### 4.1 Configuração de Pragmas Obrigatórios
-Toda conexão com o `ledger.db` deve obrigatoriamente executar antes de qualquer query:
+### 4.1 Mandatory Pragmas Configuration
+Every connection to `ledger.db` must mandatorily execute before any query:
 ```sql
 PRAGMA journal_mode = WAL;
 PRAGMA synchronous = NORMAL;
 PRAGMA foreign_keys = ON;
-PRAGMA mmap_size = 268435456; -- 256 MB de memory-mapped I/O
+PRAGMA mmap_size = 268435456; -- 256 MB of memory-mapped I/O
 PRAGMA temp_store = MEMORY;
-PRAGMA cache_size = -64000;   -- 64 MB de cache de páginas SQLite
-PRAGMA busy_timeout = 5000;   -- 5 segundos de espera antes de SQLITE_BUSY
+PRAGMA cache_size = -64000;   -- 64 MB of SQLite page cache
+PRAGMA busy_timeout = 5000;   -- 5 seconds of wait before SQLITE_BUSY
 ```
 
-### 4.2 Esquema Relacional de Tabelas (DDL)
+### 4.2 Relational Table Schema (DDL)
 
 ```sql
--- Versão da migração do banco de dados
+-- Database migration version
 CREATE TABLE IF NOT EXISTS schema_version (
     version_id INTEGER PRIMARY KEY,
     applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
 
--- Tabela de Componentes Registrados na Árvore de Build
+-- Table of Components Registered in the Build Tree
 CREATE TABLE IF NOT EXISTS build_nodes (
-    node_id TEXT PRIMARY KEY,               -- Ex: "apk:SecSettings", "fs:system", "jar:services"
+    node_id TEXT PRIMARY KEY,               -- E.g.: "apk:SecSettings", "fs:system", "jar:services"
     layer_level INTEGER NOT NULL,            -- 0 (Base), 1 (Core JAR), 2 (Apps), 3 (Media), 4 (FS)
-    description TEXT NOT NULL,              -- Rótulo legível humano
-    toolchain_signature TEXT NOT NULL       -- Hash da ferramenta compiladora (ex: Apktool v2.10 SHA)
+    description TEXT NOT NULL,              -- Human-readable label
+    toolchain_signature TEXT NOT NULL       -- Hash of the compiler tool (e.g.: Apktool v2.10 SHA)
 );
 
--- Tabela de Dependências do Grafo (Arestas Direcionadas)
+-- Graph Dependency Table (Directed Edges)
 CREATE TABLE IF NOT EXISTS node_dependencies (
-    consumer_node_id TEXT NOT NULL,         -- Nó dependente (ex: "apk:SecSettings")
-    provider_node_id TEXT NOT NULL,         -- Nó provedor (ex: "apk:framework-res")
+    consumer_node_id TEXT NOT NULL,         -- Dependent node (e.g.: "apk:SecSettings")
+    provider_node_id TEXT NOT NULL,         -- Provider node (e.g.: "apk:framework-res")
     is_hard_dependency BOOLEAN NOT NULL DEFAULT 1,
     PRIMARY KEY (consumer_node_id, provider_node_id),
     FOREIGN KEY (consumer_node_id) REFERENCES build_nodes(node_id) ON DELETE CASCADE,
     FOREIGN KEY (provider_node_id) REFERENCES build_nodes(node_id) ON DELETE CASCADE
 );
 
--- Tabela Histórica de Execuções e Snapshots de Cache
+-- Historical Table of Executions and Cache Snapshots
 CREATE TABLE IF NOT EXISTS execution_cache (
     node_id TEXT NOT NULL,
-    input_fingerprint TEXT NOT NULL,        -- SHA-256 composto das entradas
-    env_fingerprint TEXT NOT NULL,          -- SHA-256 das flags e variáveis de ambiente
-    artifact_path TEXT NOT NULL,            -- Caminho relativo no work_dir (ex: "system/priv-app/SecSettings/SecSettings.apk")
+    input_fingerprint TEXT NOT NULL,        -- Composite SHA-256 of the inputs
+    env_fingerprint TEXT NOT NULL,          -- SHA-256 of flags and environment variables
+    artifact_path TEXT NOT NULL,            -- Relative path in work_dir (e.g.: "system/priv-app/SecSettings/SecSettings.apk")
     artifact_size_bytes INTEGER NOT NULL,
-    artifact_sha256 TEXT NOT NULL,          -- Hash do arquivo gerado para verificação de integridade
-    execution_duration_ms INTEGER NOT NULL, -- Tempo que levou para compilar
-    last_build_timestamp INTEGER NOT NULL,  -- Timestamp Unix Epoch
+    artifact_sha256 TEXT NOT NULL,          -- Hash of the generated file for integrity verification
+    execution_duration_ms INTEGER NOT NULL, -- Time it took to compile
+    last_build_timestamp INTEGER NOT NULL,  -- Unix Epoch timestamp
     is_valid BOOLEAN NOT NULL DEFAULT 1,
     PRIMARY KEY (node_id, input_fingerprint),
     FOREIGN KEY (node_id) REFERENCES build_nodes(node_id) ON DELETE CASCADE
 );
 
--- Tabela de Flags de Ambiente e Parâmetros da CLI
+-- Table of Environment Flags and CLI Parameters
 CREATE TABLE IF NOT EXISTS build_runs (
     run_id INTEGER PRIMARY KEY AUTOINCREMENT,
     start_timestamp INTEGER NOT NULL,
     finish_timestamp INTEGER,
-    target_device TEXT NOT NULL,            -- Ex: "dm1q"
-    target_pda TEXT NOT NULL,               -- Ex: "S911BXXUAZZI8"
-    cli_flags_json TEXT NOT NULL,           -- Dump JSON completo dos argumentos passados
+    target_device TEXT NOT NULL,            -- E.g.: "dm1q"
+    target_pda TEXT NOT NULL,               -- E.g.: "S911BXXUAZZI8"
+    cli_flags_json TEXT NOT NULL,           -- Full JSON dump of the arguments passed
     total_nodes_processed INTEGER DEFAULT 0,
     nodes_cached INTEGER DEFAULT 0,
     nodes_rebuilt INTEGER DEFAULT 0,
@@ -217,7 +217,7 @@ CREATE TABLE IF NOT EXISTS build_runs (
     exit_code INTEGER DEFAULT -1
 );
 
--- Índices de Alta Performance
+-- High-Performance Indexes
 CREATE INDEX IF NOT EXISTS idx_exec_lookup 
     ON execution_cache(node_id, input_fingerprint, is_valid);
 
@@ -229,28 +229,28 @@ CREATE INDEX IF NOT EXISTS idx_deps_consumer
 
 ## 5. COMPOSITE FINGERPRINTING ALGORITHM & SPECIFICATION
 
-### 5.1 A Fórmula Matemática do Hash Composto
-O Carbon Engine define a unicidade de uma tarefa de compilação através de uma assinatura imutável $H_{composite}$:
+### 5.1 The Mathematical Formula of the Composite Hash
+The Carbon Engine defines the uniqueness of a compilation task through an immutable signature $H_{composite}$:
 
 $$H_{composite} = \mathcal{H}\Big( H_{tree} \parallel H_{patches} \parallel H_{script} \parallel H_{env} \parallel H_{toolchain} \Big)$$
 
-Onde:
-* $\mathcal{H}$ é a função criptográfica $\text{SHA-256}$.
-* $\parallel$ denota concatenação binária sem delimitadores ambíguos.
-* $H_{tree}$ é o hash canônico ordenado do diretório do componente.
-* $H_{patches}$ é o hash SHA-256 sequencial dos arquivos de patch smali/diff vinculados.
-* $H_{script}$ é o hash do script de customização (ex: `customize.sh`).
-* $H_{env}$ é o hash JSON canônico (chaves ordenadas lexicograficamente) das variáveis de ambiente e flags CLI.
-* $H_{toolchain}$ é o hash SHA-256 do binário/JAR do compilador executado (`apktool.jar`, `aapt2`, `mkfs.erofs`).
+Where:
+* $\mathcal{H}$ is the cryptographic function $\text{SHA-256}$.
+* $\parallel$ denotes binary concatenation without ambiguous delimiters.
+* $H_{tree}$ is the ordered canonical hash of the component directory.
+* $H_{patches}$ is the sequential SHA-256 hash of the linked smali/diff patch files.
+* $H_{script}$ is the hash of the customization script (e.g.: `customize.sh`).
+* $H_{env}$ is the canonical JSON hash (keys ordered lexicographically) of the environment variables and CLI flags.
+* $H_{toolchain}$ is the SHA-256 hash of the compiler binary/JAR executed (`apktool.jar`, `aapt2`, `mkfs.erofs`).
 
-### 5.2 O Procedimento de Varredura Canônica de Diretórios (Canonical Tree Hashing)
-Para garantir que dois sistemas de arquivos diferentes (ex: ext4 local vs Btrfs em container) produzam a mesma digital sobre os mesmos arquivos, a travessia de diretórios obedece rigorosamente à seguinte rotina em pseudocódigo algorítmico:
+### 5.2 The Canonical Directory Scan Procedure (Canonical Tree Hashing)
+To guarantee that two different filesystems (e.g.: local ext4 vs Btrfs in a container) produce the same fingerprint over the same files, directory traversal strictly obeys the following algorithmic pseudocode routine:
 
 ```text
-Procedimento HashCanonicalTree(caminho_raiz):
-  1. Inicializar buffer OpenSSL EVP_MD_CTX para SHA-256.
-  2. Coletar todos os caminhos relativos de arquivos dentro de caminho_raiz.
-  3. Filtrar itens que correspondam à lista de exclusão fixa:
+Procedure HashCanonicalTree(root_path):
+  1. Initialize OpenSSL EVP_MD_CTX buffer for SHA-256.
+  2. Collect all relative file paths inside root_path.
+  3. Filter out items matching the fixed exclusion list:
      - .git/**
      - **/*.bak
      - **/*.orig
@@ -259,29 +259,29 @@ Procedimento HashCanonicalTree(caminho_raiz):
      - **/.DS_Store
      - build/**
      - dist/**
-  4. Ordenar a lista de caminhos relativos usando ordenação binária estrita (strcmp / LC_ALL=C).
-  5. Para cada caminho_relativo na lista ordenada:
-     a. Executar statx() para ler tamanho, modo de permissão e tipo de arquivo.
-     b. Atualizar Hash com caminho_relativo.
-     c. Atualizar Hash com modo (normalizado para 0755 ou 0644).
-     d. Se for Link Simbólico:
-        - Ler destino do link via readlinkat().
-        - Atualizar Hash com a string do destino.
-     e. Se for Arquivo Regular:
-        - Abrir arquivo com O_RDONLY | O_NOATIME.
-        - Ler arquivo em blocos de 64 KB (buffer alinhado).
-        - Para cada bloco: EVP_DigestUpdate(ctx, buffer, bytes_lidos).
-        - Fechar descritor de arquivo.
-  6. Finalizar EVP_DigestFinal_ex(ctx, digest).
-  7. Retornar hex_string(digest).
+  4. Sort the relative path list using strict binary ordering (strcmp / LC_ALL=C).
+  5. For each relative_path in the sorted list:
+     a. Run statx() to read size, permission mode and file type.
+     b. Update the Hash with relative_path.
+     c. Update the Hash with mode (normalized to 0755 or 0644).
+     d. If it is a Symbolic Link:
+        - Read the link target via readlinkat().
+        - Update the Hash with the target string.
+     e. If it is a Regular File:
+        - Open the file with O_RDONLY | O_NOATIME.
+        - Read the file in 64 KB blocks (aligned buffer).
+        - For each block: EVP_DigestUpdate(ctx, buffer, bytes_read).
+        - Close the file descriptor.
+  6. Finalize EVP_DigestFinal_ex(ctx, digest).
+  7. Return hex_string(digest).
 ```
 
 ---
 
 ## 6. DIRECTED ACYCLIC GRAPH (DAG) ARCHITECTURE & SCHEDULER
 
-### 6.1 Modelo de Dados dos Nós de Tarefa (`TaskNode`)
-Cada etapa da build é representada em memória como uma estrutura isolada com contratos explícitos:
+### 6.1 Task Node Data Model (`TaskNode`)
+Each build step is represented in memory as an isolated structure with explicit contracts:
 
 ```cpp
 namespace carbon::dag {
@@ -321,16 +321,16 @@ public:
     LayerLevel layer;
     std::string display_name;
     
-    // Dependências diretas
+    // Direct dependencies
     std::vector<std::string> upstream_dependencies;
     std::vector<std::string> downstream_dependents;
     
-    // Contratos de entrada e saída
+    // Input and output contracts
     std::vector<std::string> input_paths;
     std::vector<ArtifactMetadata> output_artifacts;
     std::unordered_map<std::string, std::string> environment_flags;
     
-    // Estado de execução
+    // Execution state
     std::atomic<NodeState> state{NodeState::PENDING};
     std::string calculated_fingerprint;
     uint64_t execution_duration_ms{0};
@@ -341,127 +341,127 @@ public:
 } // namespace carbon::dag
 ```
 
-### 6.2 Resolução Topológica e Detecção de Ciclos
-Antes do disparo de qualquer thread de compilação, o grafo passa por validação através do Algoritmo de Kahn:
-1. Identificam-se todos os nós com grau de entrada zero ($\text{in-degree} = 0$).
-2. Os nós são processados e removidos da fila, decrementando o grau de entrada de seus dependentes.
-3. Se a lista ordenada final não contiver todos os nós registrados, existe uma **dependência circular** no projeto. O Carbon Engine aborta imediatamente, emitindo erro `E_CYCLIC_DEPENDENCY` e listando os nós causadores do ciclo.
+### 6.2 Topological Resolution and Cycle Detection
+Before any compilation thread is launched, the graph undergoes validation through Kahn's Algorithm:
+1. All nodes with in-degree zero are identified ($\text{in-degree} = 0$).
+2. The nodes are processed and removed from the queue, decrementing the in-degree of their dependents.
+3. If the final ordered list does not contain all registered nodes, there is a **circular dependency** in the project. The Carbon Engine aborts immediately, emitting error `E_CYCLIC_DEPENDENCY` and listing the nodes that cause the cycle.
 
-### 6.3 O Mecanismo OOM Guard (Token Bucket de Concorrência JVM)
-O `apktool` e o `aapt2` utilizam máquinas virtuais Java que alocam entre 1.5 GB e 4 GB de memória Heap cada. Em uma máquina com 28 threads, disparar 28 instâncias simultâneas de `apktool b` resultaria em consumo de $\approx 80 \text{ GB}$ de RAM, acionando o temido **Linux OOM Killer**.
+### 6.3 The OOM Guard Mechanism (JVM Concurrency Token Bucket)
+`apktool` and `aapt2` use Java virtual machines that allocate between 1.5 GB and 4 GB of Heap memory each. On a machine with 28 threads, launching 28 simultaneous `apktool b` instances would result in a consumption of $\approx 80 \text{ GB}$ of RAM, triggering the dreaded **Linux OOM Killer**.
 
-Para impedir isso com determinismo, o Scheduler implementa um **Limitador de Carga por Tokens**:
-* O motor calcula a memória livre real do sistema via `/proc/meminfo` (`MemAvailable`).
-* Define uma cota máxima de memória permitida para instâncias concorrentes da JVM:
-  $$\text{MaxTokens} = \min\left(\text{ThreadsDisponíveis}, \frac{\text{MemóriaDisponível} \times 0.70}{2048 \text{ MB}}\right)$$
-* Um nó que vai rodar `apktool b` só inicia se conseguir retirar 1 token de execução pesado.
-* Nós leves de I/O puro (cópia de prebuilts, patches smali rápidos com sed/python, metadados) utilizam a fila normal de threads sem restrição de token.
+To prevent this deterministically, the Scheduler implements a **Token-Based Load Limiter**:
+* The engine calculates the actual free memory of the system via `/proc/meminfo` (`MemAvailable`).
+* It defines a maximum memory quota allowed for concurrent JVM instances:
+  $$\text{MaxTokens} = \min\left(\text{AvailableThreads}, \frac{\text{AvailableMemory} \times 0.70}{2048 \text{ MB}}\right)$$
+* A node that is going to run `apktool b` only starts if it manages to withdraw 1 heavy execution token.
+* Light pure-I/O nodes (copying prebuilts, quick smali patches with sed/python, metadata) use the normal thread queue without token restriction.
 
 ---
 
 ## 7. PROCESS SUPERVISOR SPECIFICATION (SUBPROCESS & I/O ENGINE)
 
-### 7.1 Criação de Processos com Isolamento de Grupo
-O `ProcessSupervisor` não utiliza `system(3)` ou `popen(3)`. Ele executa processos através de `posix_spawn` / `fork` configurado estritamente com `setpgid(0, 0)`:
-* Cada processo filho recebe um ID de Grupo de Processos (`PGID`) próprio.
-* Se o processo travar ou sofrer timeout, a interrupção é enviada para todo o grupo de processos (`kill(-pgid, SIGTERM)`), impedindo que processos zumbis ou ferramentas filhas do Java fiquem presas em segundo plano.
+### 7.1 Process Creation with Group Isolation
+`ProcessSupervisor` does not use `system(3)` or `popen(3)`. It executes processes through `posix_spawn` / `fork` configured strictly with `setpgid(0, 0)`:
+* Each child process receives its own Process Group ID (`PGID`).
+* If the process hangs or times out, the interruption is sent to the entire process group (`kill(-pgid, SIGTERM)`), preventing zombie processes or Java child tools from getting stuck in the background.
 
-### 7.2 I/O Assíncrono Não-Bloqueante com `epoll(7)`
-* O supervisor cria pipes unidirecionais para `stdout` e `stderr` do subprocesso com a flag `O_NONBLOCK`.
-* Um descritor `epoll` monitora a chegada de dados em tempo real.
-* Os dados lidos são transmitidos imediatamente para o arquivo de log central do Carbon Engine e para a janela de log do terminal em formato estruturado.
+### 7.2 Non-Blocking Asynchronous I/O with `epoll(7)`
+* The supervisor creates unidirectional pipes for the subprocess's `stdout` and `stderr` with the `O_NONBLOCK` flag.
+* An `epoll` descriptor monitors the arrival of data in real time.
+* The data read is transmitted immediately to the Carbon Engine's central log file and to the terminal log window in a structured format.
 
-### 7.3 Transações Atômicas de Saída (`AtomicFileStaging`)
-Para garantir integridade física no disco:
-1. O comando é instruído a gerar a saída em um diretório temporário isolado:
+### 7.3 Atomic Output Transactions (`AtomicFileStaging`)
+To guarantee physical integrity on disk:
+1. The command is instructed to generate the output in an isolated temporary directory:
    `out/.staging/<node_id>/<filename>.tmp`
-2. O supervisor verifica:
-   - Código de retorno do processo $== 0$.
-   - Tamanho do arquivo $> 0$ bytes.
-   - Assinatura mágica do arquivo (ex: PKzip magic `50 4B 03 04` para APKs e ZIPs).
-3. Efetua a promoção atômica via syscall Linux:
+2. The supervisor verifies:
+   - Process return code $== 0$.
+   - File size $> 0$ bytes.
+   - Magic signature of the file (e.g.: PKzip magic `50 4B 03 04` for APKs and ZIPs).
+3. Performs the atomic promotion via Linux syscall:
    ```c
    renameat2(AT_FDCWD, staging_path, AT_FDCWD, destination_path, 0);
    ```
-4. Se o processo falhar ou for interrompido, o diretório de staging é expurgado completamente. O destino final nunca recebe arquivos incompletos.
+4. If the process fails or is interrupted, the staging directory is purged completely. The final destination never receives incomplete files.
 
 ---
 
 ## 8. SECURITY ARCHITECTURE & KEY MANAGEMENT
 
-### 8.1 Padrão de Assinatura Criptográfica
-O Carbon Engine gerencia três perfis de assinatura do ecossistema Android:
-* **`platform`:** Privilégios máximos de sistema operacional (`UID 0` e `UID 1000`). Utilizada para assinar `SecSettings`, `SystemUI`, `framework-res`, `SettingsProvider`.
-* **`media`:** Privilégios de galeria e provedores de mídia do sistema.
-* **`releasekey` / `ota`:** Assinatura do pacote flashable ZIP final consumido pelo TWRP / Recovery.
+### 8.1 Cryptographic Signing Standard
+The Carbon Engine manages three signing profiles of the Android ecosystem:
+* **`platform`:** Maximum operating system privileges (`UID 0` and `UID 1000`). Used to sign `SecSettings`, `SystemUI`, `framework-res`, `SettingsProvider`.
+* **`media`:** Gallery and system media provider privileges.
+* **`releasekey` / `ota`:** Signing of the final flashable ZIP package consumed by TWRP / Recovery.
 
-### 8.2 Matriz de Resolução de Chaves
-O motor adota o seguinte algoritmo de decisão estrito:
+### 8.2 Key Resolution Matrix
+The engine adopts the following strict decision algorithm:
 
 ```text
 ┌────────────────────────────────────────────────────────┐
-│              Verificar se existe Flag CLI              │
-│                 --keys=<caminho_custom>                │
+│              Check whether a CLI Flag exists           │
+│                 --keys=<custom_path>                   │
 └───────────────────────────┬────────────────────────────┘
                             │
                ┌────────────┴────────────┐
                ▼                         ▼
-            [Existe]                [Não Existe]
-     Carregar chaves de         Buscar em:
-     <caminho_custom>           security/keys/platform.pk8
-                                         │
-                            ┌────────────┴────────────┐
-                            ▼                         ▼
-                         [Existe]                [Não Existe]
-                  Carregar chaves de          Fallback Seguro:
-                  security/keys/              carbon_ours/security_keys/aosp_*
-                  ro.build.tags =             ro.build.tags = "test-keys"
-                  "release-keys"              Emitir Warning Visual no Terminal
+            [Exists]                [Does Not Exist]
+     Load keys from            Look in:
+     <custom_path>             security/keys/platform.pk8
+                                          │
+                             ┌────────────┴────────────┐
+                             ▼                         ▼
+                          [Exists]                [Does Not Exist]
+                   Load keys from          Safe Fallback:
+                   security/keys/          carbon_ours/security_keys/aosp_*
+                   ro.build.tags =         ro.build.tags = "test-keys"
+                   "release-keys"          Emit Visual Warning in the Terminal
 ```
 
-### 8.3 Injeção Automática de Assinatura no `services.jar`
-No Android moderno da Samsung, o `PackageManagerService` valida se os apps do sistema possuem a mesma assinatura da plataforma antes de conceder acesso privilegiado.
-O Carbon Engine automatiza a injeção da chave do desenvolvedor:
-1. Lê o certificado `platform.x509.pem` ativo.
-2. Extrai a sequência binária DER do certificado:
+### 8.3 Automatic Signature Injection into `services.jar`
+In modern Samsung Android, `PackageManagerService` validates whether system apps have the same platform signature before granting privileged access.
+The Carbon Engine automates the injection of the developer key:
+1. Reads the active `platform.x509.pem` certificate.
+2. Extracts the binary DER sequence of the certificate:
    ```bash
    CERT_DER_HEX="$(openssl x509 -in platform.x509.pem -outform DER | xxd -p -c 0)"
    ```
-3. Localiza no código Smali do `services.jar` o método inicializador `InstallPackageHelper`:
+3. Locates in the Smali code of `services.jar` the initializer method `InstallPackageHelper`:
    ```smali
-   # Alvo de substituição
+   # Replacement target
    const-string v0, "CONFIG_CUSTOM_PLATFORM_SIGNATURE"
    ```
-4. Substitui a string pelo valor `CERT_DER_HEX` real da chave do desenvolvedor.
-5. **Resultado:** Qualquer aplicativo modificado ou recompilado com a chave do mantenedor é aceito como legítimo pelo Android no primeiro boot.
+4. Replaces the string with the actual `CERT_DER_HEX` value of the developer key.
+5. **Result:** Any application modified or recompiled with the maintainer's key is accepted as legitimate by Android on the first boot.
 
 ---
 
 ## 9. SYSTEM IMAGE COMPOSER (FS COMPOSER: EROFS & BROTLI)
 
-### 9.1 Validação de Inalterabilidade de Partições
-Uma partição inteira (ex: `vendor.img`) pesa entre 2 GB e 3 GB. Recompilar e comprimir uma partição inalterada custa de **5 a 7 minutos de CPU e disco**.
-O `FsComposer` do Carbon Engine resolve isso na raiz:
-* Toda a árvore de arquivos de `/system`, `/vendor`, `/product`, etc., possui uma **Digital de Partição Agregada**:
+### 9.1 Partition Immutability Validation
+An entire partition (e.g.: `vendor.img`) weighs between 2 GB and 3 GB. Recompiling and compressing an unchanged partition costs **5 to 7 minutes of CPU and disk**.
+The Carbon Engine's `FsComposer` solves this at the root:
+* The entire file tree of `/system`, `/vendor`, `/product`, etc., has an **Aggregate Partition Fingerprint**:
   $$H_{partition} = \mathcal{H}\left(\sum_{f \in \text{PartitionFiles}} \text{SHA256}(f) + \text{fs\_config} + \text{file\_contexts}\right)$$
-* Se $H_{partition}$ for idêntico à compilação anterior:
-  - **Pula** o `mkfs.erofs`.
-  - **Pula** a conversão para `.new.dat`.
-  - **Pula** a compressão multi-thread do Brotli (`.new.dat.br`).
-  - Reaproveita os blocos de transferência pré-existentes. Tempo gasto na partição: **0.00 segundos**.
+* If $H_{partition}$ is identical to the previous compilation:
+  - **Skips** `mkfs.erofs`.
+  - **Skips** the conversion to `.new.dat`.
+  - **Skips** the multi-threaded Brotli compression (`.new.dat.br`).
+  - Reuses the pre-existing transfer blocks. Time spent on the partition: **0.00 seconds**.
 
-### 9.2 Otimização Multi-Core de Compressão Brotli
-Quando uma partição realmente precisa ser recompilada:
-* O Carbon Engine implementa compressão concorrente por blocos (Chunked Multi-Stream Compression).
-* O arquivo `.new.dat` é fatiado em blocos lógicos proporcionais ao número de threads disponíveis (ex: 28 chunks no hardware atual).
-* Cada thread comprime seu chunk com nível de qualidade `brotli -q 6` (equilíbrio perfeito entre taxa de compressão e velocidade de descompressão no TWRP).
-* Os streams comprimidos são linkados sequencialmente no arquivo `.new.dat.br` final.
+### 9.2 Multi-Core Optimization of Brotli Compression
+When a partition actually needs to be recompiled:
+* The Carbon Engine implements concurrent block compression (Chunked Multi-Stream Compression).
+* The `.new.dat` file is sliced into logical blocks proportional to the number of available threads (e.g.: 28 chunks on the current hardware).
+* Each thread compresses its chunk with quality level `brotli -q 6` (a perfect balance between compression ratio and decompression speed in TWRP).
+* The compressed streams are linked sequentially into the final `.new.dat.br` file.
 
 ---
 
 ## 10. C++20 PROGRAMMING INTERFACES (HEADER SPECIFICATIONS)
 
-Abaixo estão os contratos formais de software que a equipe de engenharia deve implementar.
+Below are the formal software contracts that the engineering team must implement.
 
 ### 10.1 `include/carbon/fingerprint.hpp`
 ```cpp
@@ -487,17 +487,17 @@ public:
     explicit InputHasher(std::filesystem::path root_directory);
     ~InputHasher();
 
-    // Hashing ultra-rápido de metadados (Tier 1)
+    // Ultra-fast metadata hashing (Tier 1)
     CarbonResult<std::string> ComputeStatHash(const std::vector<std::string>& exclusions = {});
 
-    // Hashing criptográfico completo de conteúdo (Tier 2 - SHA-256)
+    // Full cryptographic content hashing (Tier 2 - SHA-256)
     CarbonResult<std::string> ComputeDeepContentHash(const std::vector<std::string>& exclusions = {});
 
-    // Adiciona flags de linha de comando ou variáveis de ambiente ao hash composto
+    // Adds command-line flags or environment variables to the composite hash
     void AppendEnvironmentVariable(const std::string& key, const std::string& value);
     void AppendToolchainChecksum(const std::string& tool_name, const std::string& sha256_hex);
 
-    // Retorna a digital final composta
+    // Returns the final composite fingerprint
     std::string FinalizeCompositeFingerprint();
 
 private:
@@ -524,21 +524,21 @@ public:
     DependencyGraph();
     ~DependencyGraph();
 
-    // Adiciona um nó ao grafo
+    // Adds a node to the graph
     CarbonResult<void> RegisterNode(std::shared_ptr<TaskNode> node);
 
-    // Cria uma aresta de dependência (consumer depende de provider)
+    // Creates a dependency edge (consumer depends on provider)
     CarbonResult<void> AddDependency(const std::string& consumer_id, 
                                      const std::string& provider_id, 
                                      bool is_hard_dependency = true);
 
-    // Executa o algoritmo de Kahn e retorna a ordem topológica de execução
+    // Runs Kahn's algorithm and returns the topological execution order
     CarbonResult<std::vector<std::shared_ptr<TaskNode>>> ResolveTopologicalOrder();
 
-    // Invalida em cascata todos os nós descendentes de um nó que sofreu alteração
+    // Cascades invalidation to all descendant nodes of a node that changed
     void InvalidateDownstreamCascade(const std::string& changed_node_id);
 
-    // Retorna todos os nós prontos para execução imediata (in-degree zero)
+    // Returns all nodes ready for immediate execution (in-degree zero)
     std::vector<std::shared_ptr<TaskNode>> GetExecutableNodes();
 
 private:
@@ -563,8 +563,8 @@ namespace carbon::scheduler {
 
 struct SchedulerConfig {
     uint32_t max_concurrency_threads{std::thread::hardware_concurrency()};
-    uint64_t max_jvm_memory_mb{16384}; // Limite total para processos Java
-    uint32_t jvm_token_capacity{4};    // Máximo de instâncias pesadas simultâneas de apktool
+    uint64_t max_jvm_memory_mb{16384}; // Total limit for Java processes
+    uint32_t jvm_token_capacity{4};    // Maximum simultaneous heavy apktool instances
 };
 
 class WorkStealingScheduler {
@@ -572,15 +572,15 @@ public:
     explicit WorkStealingScheduler(SchedulerConfig config);
     ~WorkStealingScheduler();
 
-    // Inicia a execução do grafo em paralelo
+    // Starts graph execution in parallel
     CarbonResult<void> ExecuteGraph(std::shared_ptr<dag::DependencyGraph> graph,
                                     std::function<void(const std::string& node_id, float progress)> progress_callback);
 
-    // Controle de tokens pesados para processos Java/Apktool
+    // Heavy token control for Java/Apktool processes
     bool TryAcquireJvmToken(uint32_t timeout_ms = 10000);
     void ReleaseJvmToken();
 
-    // Interrompe imediatamente todas as threads (usado em caso de erro fatal ou SIGINT)
+    // Immediately interrupts all threads (used on fatal error or SIGINT)
     void RequestEarlyAbort();
 
 private:
@@ -617,18 +617,18 @@ public:
 
     CarbonResult<void> InitializeDatabase();
 
-    // Consulta se uma tarefa já possui resultado válido em cache
+    // Queries whether a task already has a valid cached result
     CarbonResult<std::optional<CacheRecord>> QueryCache(const std::string& node_id, 
                                                         const std::string& input_fingerprint);
 
-    // Registra o sucesso de uma tarefa recém-compilada
+    // Records the success of a freshly compiled task
     CarbonResult<void> CommitExecution(const CacheRecord& record);
 
-    // Invalida explicitamente entradas de cache
+    // Explicitly invalidates cache entries
     CarbonResult<void> InvalidateNode(const std::string& node_id);
     CarbonResult<void> PurgeAll();
 
-    // Inicia e encerra sessão de compilação
+    // Starts and ends a build session
     CarbonResult<int64_t> BeginBuildRun(const std::string& target_device, const std::string& flags_json);
     CarbonResult<void> CompleteBuildRun(int64_t run_id, int exit_code, uint64_t time_saved_ms);
 
@@ -670,10 +670,10 @@ public:
     ProcessSupervisor();
     ~ProcessSupervisor();
 
-    // Executa comando de forma assíncrona com monitoramento de epoll e pipes
+    // Runs a command asynchronously with epoll and pipe monitoring
     CarbonResult<ExecutionOutput> ExecuteSynchronous(const CommandSpec& spec);
 
-    // Criação e promoção de arquivos atômicos
+    // Creation and promotion of atomic files
     static CarbonResult<void> AtomicRename(const std::filesystem::path& source_tmp, 
                                            const std::filesystem::path& final_destination);
 
@@ -714,15 +714,15 @@ public:
     explicit KeyManager(std::filesystem::path project_root);
     ~KeyManager();
 
-    // Localiza e determina as chaves a serem utilizadas
+    // Locates and determines the keys to be used
     CarbonResult<KeyBundle> DiscoverActiveKeys(const std::optional<std::filesystem::path>& custom_keys_dir = std::nullopt);
 
-    // Gera um novo par de chaves RSA 4096-bit no padrão Android
+    // Generates a new RSA 4096-bit key pair in the Android standard
     CarbonResult<void> GenerateNewKeyPair(const std::filesystem::path& output_dir, 
                                          const std::string& organization_name, 
                                          const std::string& common_name);
 
-    // Injeta a chave ativa diretamente no bytecode Smali do services.jar
+    // Injects the active key directly into the Smali bytecode of services.jar
     CarbonResult<void> InjectPlatformSignature(const std::filesystem::path& decoded_services_dir, 
                                               const std::string& platform_der_hex);
 
@@ -734,7 +734,7 @@ private:
 } // namespace carbon::security
 ```
 
-### 10.7 `include/carbon/recipe.hpp` (O Motor de Receita Declarativa)
+### 10.7 `include/carbon/recipe.hpp` (The Declarative Recipe Engine)
 ```cpp
 #pragma once
 #include <string>
@@ -814,67 +814,67 @@ private:
 
 ## 11. ERROR SYSTEM & FORENSIC DIAGNOSTIC CODES
 
-O Carbon Engine utiliza uma classe de tipo resultado monadic `CarbonResult<T>` inspirada no padrão `std::expected` (C++23) e `Result<T, E>` do Rust, eliminando exceções descontroladas em threads de compilação.
+The Carbon Engine uses a monadic result-type class `CarbonResult<T>` inspired by the `std::expected` pattern (C++23) and Rust's `Result<T, E>`, eliminating uncontrolled exceptions in compilation threads.
 
-### 11.1 Tabela de Códigos de Erro Padronizados
+### 11.1 Standardized Error Code Table
 
-| Código Enum | Valor Numérico | Categoria | Descrição / Ação Corretiva |
+| Enum Code | Numeric Value | Category | Description / Corrective Action |
 | :--- | :--- | :--- | :--- |
-| `E_SUCCESS` | `0` | Sucesso | Operação completada com sucesso. |
-| `E_STAT_SCAN_FAILED` | `101` | Fingerprint | Falha de syscall `statx` ao ler metadados do arquivo. |
-| `E_HASH_IO_ERROR` | `102` | Fingerprint | Arquivo desapareceu ou erro de leitura de bloco durante SHA-256. |
-| `E_CYCLE_DETECTED` | `201` | DAG | Dependência circular detectada entre nós da compilação. |
-| `E_NODE_NOT_FOUND` | `202` | DAG | Referência a nó inexistente no grafo de tarefas. |
-| `E_JVM_TOKEN_TIMEOUT`| `301` | Scheduler | Esgotamento de tempo aguardando token de memória da JVM. |
-| `E_SUBPROCESS_FAIL` | `302` | Supervisor | O comando compilador retornou código de saída diferente de zero. |
-| `E_SUBPROCESS_TIMEOUT`| `303`| Supervisor | Processo ultrapassou o tempo limite configurado e foi abortado. |
-| `E_ATOMIC_RENAME_FAIL`| `304`| Supervisor | Falha ao promover arquivo temporário via `renameat2`. |
-| `E_SQLITE_ERROR` | `401` | Ledger | Erro na execução de instrução SQL ou corrupção de banco de dados. |
-| `E_KEY_INVALID` | `501` | Security | Chave privada PKCS#8 ou certificado X.509 malformado/inválido. |
-| `E_EROFS_BUILD_FAIL` | `601` | Filesystem | Falha na ferramenta `mkfs.erofs` ao construir imagem de partição. |
-| `E_BROTLI_FAIL` | `602` | Filesystem | Erro de stream durante a compressão de blocos `.new.dat.br`. |
-| `E_SUPER_OVERFLOW` | `603` | Filesystem | Tamanho total das partições excede a partição física `super` do aparelho. |
+| `E_SUCCESS` | `0` | Success | Operation completed successfully. |
+| `E_STAT_SCAN_FAILED` | `101` | Fingerprint | `statx` syscall failure when reading file metadata. |
+| `E_HASH_IO_ERROR` | `102` | Fingerprint | File disappeared or block read error during SHA-256. |
+| `E_CYCLE_DETECTED` | `201` | DAG | Circular dependency detected between compilation nodes. |
+| `E_NODE_NOT_FOUND` | `202` | DAG | Reference to a nonexistent node in the task graph. |
+| `E_JVM_TOKEN_TIMEOUT`| `301` | Scheduler | Timeout while waiting for a JVM memory token. |
+| `E_SUBPROCESS_FAIL` | `302` | Supervisor | The compiler command returned a non-zero exit code. |
+| `E_SUBPROCESS_TIMEOUT`| `303`| Supervisor | The process exceeded the configured time limit and was aborted. |
+| `E_ATOMIC_RENAME_FAIL`| `304`| Supervisor | Failure to promote the temporary file via `renameat2`. |
+| `E_SQLITE_ERROR` | `401` | Ledger | Error executing an SQL statement or database corruption. |
+| `E_KEY_INVALID` | `501` | Security | Malformed/invalid PKCS#8 private key or X.509 certificate. |
+| `E_EROFS_BUILD_FAIL` | `601` | Filesystem | Failure in the `mkfs.erofs` tool when building the partition image. |
+| `E_BROTLI_FAIL` | `602` | Filesystem | Stream error during the compression of `.new.dat.br` blocks. |
+| `E_SUPER_OVERFLOW` | `603` | Filesystem | Total size of the partitions exceeds the device's physical `super` partition. |
 
 ---
 
 ## 12. COMMAND-LINE INTERFACE SPECIFICATION (CLI)
 
-O executável binário compilado chama-se `carbon-engine` e expõe a seguinte árvore de comandos:
+The compiled binary executable is named `carbon-engine` and exposes the following command tree:
 
 ```text
-USO:
-  carbon-engine [SUBCOMANDO] [OPÇÕES]
+USAGE:
+  carbon-engine [SUBCOMMAND] [OPTIONS]
 
-SUBCOMANDOS:
-  build       Inicia o pipeline de compilação da ROM (padrão)
-  clean       Limpa artefatos temporários e/ou banco de dados do cache
-  keys        Assistente de gerenciamento e geração de chaves criptográficas
-  inspect     Inspeciona o cache, fingerprints e histórico de componentes
-  diff        Compara a árvore atual com a fingerprint da última compilação
+SUBCOMMANDS:
+  build       Starts the ROM compilation pipeline (default)
+  clean       Clears temporary artifacts and/or the cache database
+  keys        Cryptographic key management and generation wizard
+  inspect     Inspects the cache, fingerprints and component history
+  diff        Compares the current tree with the fingerprint of the last build
 
-OPÇÕES DO SUBCOMANDO 'build':
-  -t, --target <device>        Define o codinome do aparelho alvo (padrão: "dm1q")
-  -j, --jobs <n>               Define o número de threads paralelas (padrão: CPU Cores)
-  --keys <path>                Caminho customizado para chaves de assinatura privadas
-  --clean-node <node_id>       Força a invalidação e recompilação de um nó específico
-  --no-cache                   Desativa completamente o cache (força cold build do zero)
-  --dry-run                    Calcula fingerprints e exibe ações sem executar comandos
-  --bootanim <carbon|rezoss>   Define a animação de boot padrão de fábrica (default: carbon)
-  --telemetry-debloat <bool>   Ativa ou desativa o módulo de debloat de telemetria (default: true)
-  --manifest-out <path>        Caminho customizado para gravação do build_manifest.json
+OPTIONS OF THE 'build' SUBCOMMAND:
+  -t, --target <device>        Sets the codename of the target device (default: "dm1q")
+  -j, --jobs <n>               Sets the number of parallel threads (default: CPU Cores)
+  --keys <path>                Custom path for private signing keys
+  --clean-node <node_id>       Forces invalidation and recompilation of a specific node
+  --no-cache                   Completely disables the cache (forces a cold build from scratch)
+  --dry-run                    Computes fingerprints and shows actions without running commands
+  --bootanim <carbon|rezoss>   Sets the factory default boot animation (default: carbon)
+  --telemetry-debloat <bool>   Enables or disables the telemetry debloat module (default: true)
+  --manifest-out <path>        Custom path for writing build_manifest.json
 
-OPÇÕES DO SUBCOMANDO 'keys':
-  --generate                   Dispara o assistente interativo de geração de chaves
-  --out <dir>                  Diretório de destino das novas chaves geradas
-  --org <nome>                 Nome da Organização (ex: "ALRI Development")
-  --cn <nome>                  Nome Comum do Certificado (ex: "AlexsAR")
+OPTIONS OF THE 'keys' SUBCOMMAND:
+  --generate                   Triggers the interactive key generation wizard
+  --out <dir>                  Destination directory for the newly generated keys
+  --org <name>                 Organization Name (e.g.: "ALRI Development")
+  --cn <name>                  Certificate Common Name (e.g.: "AlexsAR")
 ```
 
 ---
 
 ## 13. FORMAL BUILD MANIFEST SCHEMA (`build_manifest.json`)
 
-Toda compilação gera e preserva o arquivo `out/build_manifest.json`, estruturado segundo a seguinte especificação de schema JSON:
+Every compilation generates and preserves the `out/build_manifest.json` file, structured according to the following JSON schema specification:
 
 ```json
 {
@@ -944,31 +944,31 @@ Toda compilação gera e preserva o arquivo `out/build_manifest.json`, estrutura
 
 ## 14. THREE-PHASE IMPLEMENTATION ROADMAP
 
-A transição da infraestrutura atual em Bash para o motor nativo `carbon-engine` será executada de forma estritamente modular:
+The transition from the current Bash infrastructure to the native `carbon-engine` engine will be executed in a strictly modular fashion:
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│  FASE 1: O Wrapper Inteligente de Cache (Híbrido)      │
-│  - Binário Carbon Engine executa em C++ apenas:         │
-│    * Stat-Cache e Fingerprinting SHA-256               │
-│    * Cache de APKs individuais (SecSettings, etc.)     │
-│  - make_carbon.sh consome o cache chamando o binário.  │
-│  - Redução de tempo esperada: de 25 min para 8 min.    │
+│  PHASE 1: The Smart Cache Wrapper (Hybrid)             │
+│  - Carbon Engine binary runs in C++ only:              │
+│    * Stat-Cache and SHA-256 Fingerprinting             │
+│    * Per-APK cache (SecSettings, etc.)                 │
+│  - make_carbon.sh consumes the cache by calling it.    │
+│  - Expected time reduction: from 25 min to 8 min.      │
 └───────────────────────────┬────────────────────────────┘
                             │
 ┌───────────────────────────┴────────────────────────────┐
-│  FASE 2: Orquestração de Partições & Brotli Concorrente│
-│  - Carbon Engine assume a Camada 4 e 5:                │
-│    * Detecção de partições inalteradas (skip EROFS)    │
-│    * Compressão paralela Brotli multithread            │
-│  - Redução de tempo esperada: de 8 min para 2 min.     │
+│  PHASE 2: Partition Orchestration & Concurrent Brotli  │
+│  - Carbon Engine takes over Layers 4 and 5:            │
+│    * Detection of unchanged partitions (skip EROFS)    │
+│    * Multithreaded parallel Brotli compression         │
+│  - Expected time reduction: from 8 min to 2 min.       │
 └───────────────────────────┬────────────────────────────┘
                             │
 ┌───────────────────────────┴────────────────────────────┐
-│  FASE 3: Motor Nativo Autônomo Completo                │
-│  - Carbon Engine assume o Grafo Completo (DAG).        │
-│  - Elimina chamadas sequenciais legadas do make_rom.sh.│
-│  - Compilação incremental concluída em: < 60 segundos. │
+│  PHASE 3: Complete Autonomous Native Engine            │
+│  - Carbon Engine takes over the Complete Graph (DAG).  │
+│  - Eliminates legacy sequential calls in make_rom.sh.  │
+│  - Incremental compilation completed in: < 60 seconds. │
 └────────────────────────────────────────────────────────┘
 ```
 
@@ -976,61 +976,61 @@ A transição da infraestrutura atual em Bash para o motor nativo `carbon-engine
 
 ## 15. TEST PLAN & CONTINUOUS VERIFICATION PROTOCOL
 
-O Carbon Engine é acompanhado por uma suíte de testes de estresse e conformidade automatizada antes de cada liberação de versão:
+The Carbon Engine is accompanied by an automated stress and compliance test suite before each version release:
 
-### 15.1 Teste de Determinismo Criptográfico (Bit-for-Bit Determinism)
+### 15.1 Cryptographic Determinism Test (Bit-for-Bit Determinism)
 ```bash
-# Executa duas compilações idênticas consecutivas a partir do zero
+# Runs two consecutive identical builds from scratch
 carbon-engine build --target=dm1q --out=/tmp/build_A
 carbon-engine build --target=dm1q --out=/tmp/build_B
 
-# Valida se os hashes dos arquivos finais são 100% idênticos
+# Validates whether the hashes of the final files are 100% identical
 sha256sum /tmp/build_A/UN1CA_Carbon_IX_1.0_dm1q_ZZI8.zip
 sha256sum /tmp/build_B/UN1CA_Carbon_IX_1.0_dm1q_ZZI8.zip
-# Critério de Aceitação: Hashes devem coincidir exatamente.
+# Acceptance Criteria: Hashes must match exactly.
 ```
 
-### 15.2 Teste de Injeção de Falhas e Interrupção Abrupta (`Fault Injection`)
+### 15.2 Fault Injection and Abrupt Interruption Test (`Fault Injection`)
 ```bash
-# Inicia compilação em background
+# Starts the build in the background
 carbon-engine build --target=dm1q &
 PID=$!
 
-# Aguarda atingir a fase de escrita de APK mais pesada (SecSettings)
+# Waits until reaching the heaviest APK write phase (SecSettings)
 sleep 45
 
-# Envia interrupção violenta não tratável
+# Sends a violent, unhandleable interruption
 kill -9 $PID
 
-# Executa imediatamente nova compilação
+# Immediately runs a new build
 carbon-engine build --target=dm1q
-# Critério de Aceitação:
-# 1. O banco SQLite não pode acusar corrupção (PRAGMA integrity_check == OK).
-# 2. Nenhum arquivo .tmp órfão pode ser linkado como se fosse válido.
-# 3. A compilação é concluída com sucesso a partir do ponto de recuperação.
+# Acceptance Criteria:
+# 1. The SQLite database must not report corruption (PRAGMA integrity_check == OK).
+# 2. No orphan .tmp file may be linked as if it were valid.
+# 3. The build completes successfully from the recovery point.
 ```
 
-### 15.3 Teste de Invalidação Seletiva de Cache (Single-Node Invalidation)
+### 15.3 Selective Cache Invalidation Test (Single-Node Invalidation)
 ```bash
-# Modifica uma string em SecSettings
+# Modifies a string in SecSettings
 echo "<!-- test comment -->" >> carbon_ours/branding_settings/SecSettings.apk/res/values/strings.xml
 
-# Executa build incremental monitorando tempo
+# Runs an incremental build while monitoring time
 time carbon-engine build --target=dm1q
-# Critério de Aceitação:
-# - Apenas SecSettings.apk e system.img devem ser reconstruídos.
-# - vendor.img, product.img, odm.img, etc., devem registrar CACHE_HIT (0.00s).
-# - Tempo total de execução: < 45 segundos.
+# Acceptance Criteria:
+# - Only SecSettings.apk and system.img must be rebuilt.
+# - vendor.img, product.img, odm.img, etc., must record CACHE_HIT (0.00s).
+# - Total execution time: < 45 seconds.
 ```
 
 ---
 
 ## 16. IMPLEMENTATION ACCEPTANCE CRITERIA
 
-1. **Paridade Funcional Absoluta:** O arquivo `.zip` final produzido pelo `carbon-engine` deve ser bit-a-bit compatível com o instalador do TWRP e inicializar o sistema operacional com o mesmo comportamento do pipeline original.
-2. **Determinismo de Cache:** Duas execuções consecutivas de `carbon-engine build` sem nenhuma alteração nos arquivos fonte devem resultar em **$100\%$ de Cache HIT** e terminar em menos de **15 segundos**.
-3. **Isolamento de Segurança:** Nenhuma chave privada fornecida em `security/keys/` pode vazar em logs, manifestos públicos ou artefatos do repositório.
-4. **Resiliência a Falhas:** Interromper a compilação com `SIGINT` (`Ctrl+C`) em qualquer instante da execução não pode corromper o banco `ledger.db` nem deixar arquivos parciais utilizáveis na árvore de build.
+1. **Absolute Functional Parity:** The final `.zip` file produced by `carbon-engine` must be bit-for-bit compatible with the TWRP installer and boot the operating system with the same behavior as the original pipeline.
+2. **Cache Determinism:** Two consecutive executions of `carbon-engine build` with no changes to the source files must result in **$100\%$ Cache HIT** and finish in less than **15 seconds**.
+3. **Security Isolation:** No private key provided in `security/keys/` may leak into logs, public manifests, or repository artifacts.
+4. **Failure Resilience:** Interrupting the compilation with `SIGINT` (`Ctrl+C`) at any instant of execution must not corrupt the `ledger.db` database nor leave usable partial files in the build tree.
 
 ---
-*Fim da Especificação Técnica `specs.md` — Aprovado para Implementação pela Equipe de Plataforma ALRIGROUP.*
+*End of the Technical Specification `specs.md` — Approved for Implementation by the ALRIGROUP Platform Team.*
