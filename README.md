@@ -31,6 +31,8 @@
 
 ---
 
+> **Company:** ALRI Group | **Division:** ALRI Development | **Team:** Core Infrastructure | **Lead:** @alexsanderalri | **License:** ARGLP
+
 ## 📖 Overview
 
 **UN1CA Carbon** is a customized and stabilized distribution of **Samsung One UI 9.0 Stable (Android 17 / SDK 37)** designed specifically to bring Samsung's latest software generation to the **Galaxy S23 Base (`SM-S911B` / `SM-S9110` / `dm1q`)**.
@@ -66,7 +68,7 @@ Built from official Samsung firmware, UN1CA Carbon combines enterprise security 
 | **Base Firmware** | `S911BXXUAGZIF` (Official Samsung Production Base) |
 | **Target Package Filename** | `UN1CA_Carbon_IX_1.3_dm1q_GZIF.zip` |
 | **Development Branch** | `dev-carbon-ix-v1.3` |
-| **Official Release Folder**| 📂 **[Browse Official Google Drive Folder](https://drive.google.com/drive/folders/1tIanbf9x7SMK8xiY1DWQx99YI6BtCpRW?usp=sharing)** |
+| **Official Release Folder**| 📂 **[Browse Official Google Drive Folder](https://drive.google.com/drive/folders/1lWvasfMYxzV-fEZ3UvhUvL9PKS4u7G5J?usp=drive_link)** |
 | **Current Stable Release** | 📋 **[UN1CA Carbon IX v1.2.1 Hotfix Notes](docs/RELEASE_NOTES_v1.2.1.md)** |
 | **Previous Stable Release** | 📋 **[UN1CA Carbon IX v1.2 Notes](docs/RELEASE_NOTES_v1.2.md)** |
 | **Full Release Notes (v1.3)** | 📋 **[Read v1.3 Development Notes](docs/RELEASE_NOTES_v1.3.md)** |
