@@ -1,0 +1,14 @@
+ALRI-OPEN-RESPONSIBILITY 1
+
+# Canonical ownership record for this repository.
+# The README.md header and CODEOWNERS are generated from this file.
+
+repository: un1ca-carbon
+company: ALRI Group
+division: ALRI Development
+license: ARGLP
+
+team: core-infrastructure
+team-name: Core Infrastructure
+lead: @alexsanderalri
+maintainers: @alexsanderalri
