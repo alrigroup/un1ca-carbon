@@ -15,7 +15,7 @@
 **Next-Generation One UI 9 Custom ROM for Samsung Galaxy S23 Series**  
 *Release Version: **IX v1.3 (In Development)** (One UI 9.0 Stable • Android 17 • SDK 37)*
 *Engineered, Ported & Stabilized for Galaxy S23 Base (`SM-S911B` / `SM-S9110` / `dm1q`)*  
-*Official Base Firmware: `S911BXXUAGZIF` (SW REV: A • Binary A)*  
+*Official Base Firmware: `S911BXXSAGZK4` (SW REV: A • Binary A)*  
 *Cryptographic Signature: `OFFICIAL_CARBON_KEYS` (RSA 4096-bit ALRI GROUP)*
 
 <br>
@@ -65,8 +65,8 @@ Built from official Samsung firmware, UN1CA Carbon combines enterprise security 
 | **Target Device** | Samsung Galaxy S23 Base (`SM-S911B` & `SM-S9110` / `dm1q`) |
 | **OS Version** | One UI 9.0 Stable (Android 17 • SDK 37) |
 | **Required Firmware** | **FIRMWARE BIT A** (`SW REV: A` / Binary A) |
-| **Base Firmware** | `S911BXXUAGZIF` (Official Samsung Production Base) |
-| **Target Package Filename** | `UN1CA_Carbon_IX_1.3_dm1q_GZIF.zip` |
+| **Base Firmware** | `S911BXXSAGZK4` (Official Samsung Production Base) |
+| **Target Package Filename** | `UN1CA_Carbon_IX_1.3_dm1q_GZK4.zip` |
 | **Development Branch** | `dev-carbon-ix-v1.3` |
 | **Official Release Folder**| 📂 **[Browse Official Google Drive Folder](https://drive.google.com/drive/folders/1lWvasfMYxzV-fEZ3UvhUvL9PKS4u7G5J?usp=drive_link)** |
 | **Current Stable Release** | 📋 **[UN1CA Carbon IX v1.2.1 Hotfix Notes](docs/RELEASE_NOTES_v1.2.1.md)** |
