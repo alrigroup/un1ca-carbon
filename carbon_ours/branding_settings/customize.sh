@@ -78,6 +78,101 @@ done < <(find "$MODPATH/SecSettings.apk" -type f \
     ! -name "*.orig" \
     ! -name "*.rej")
 
+# Conditional Dynamic Island settings controller (0007)
+if [ -d "$SRC_DIR/unica/mods/island" ] && [ ! -f "$SRC_DIR/unica/mods/island/disable" ]; then
+    LOG "- Adding Dynamic Island settings controller to /system/system/priv-app/SecSettings.apk"
+    APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+        "$MODPATH/island/0007-Add-Dynamic-Island-settings-controller.patch" \
+        || ABORT "Failed to apply Dynamic Island settings controller"
+    [ -f "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/smali_classes4/io/mesalabs/unica/island/DynamicIslandPreferenceController.smali" ] \
+        || ABORT "Dynamic Island controller smali missing after patch"
+    cp -a "$MODPATH/island/res/"* "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/"
+
+    python3 - "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/AndroidManifest.xml" \
+        "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/xml/unica_ui_settings.xml" << 'PYEOF' || ABORT "Failed to wire Dynamic Island UI/manifest"
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+manifest_path = Path(sys.argv[1])
+ui_xml_path = Path(sys.argv[2])
+
+manifest = manifest_path.read_text()
+activity_name = "dev.android.dynamicisland.settings.SettingsActivity"
+if activity_name not in manifest:
+    activity_tag = (
+        '        <activity android:name="dev.android.dynamicisland.settings.SettingsActivity" '
+        'android:exported="false" '
+        'android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode" '
+        'android:theme="@android:style/Theme.DeviceDefault.DayNight"/>\n'
+    )
+    if "</application>" not in manifest:
+        raise SystemExit("Missing </application> in SecSettings AndroidManifest.xml")
+    manifest = manifest.replace("</application>", activity_tag + "    </application>", 1)
+    manifest_path.write_text(manifest)
+ET.parse(manifest_path)
+
+ui_xml = ui_xml_path.read_text()
+if 'android:key="unica_dynamic_island"' not in ui_xml:
+    pref_block = (
+        '\n    <Preference android:title="@string/unica_dynamic_island_title" '
+        'android:key="unica_dynamic_island" '
+        'android:summary="@string/unica_dynamic_island_summary" '
+        'settings:controller="io.mesalabs.unica.island.DynamicIslandPreferenceController">\n'
+        '        <intent android:targetPackage="com.android.settings" '
+        'android:targetClass="dev.android.dynamicisland.settings.SettingsActivity" />\n'
+        '    </Preference>\n'
+        '    <com.samsung.android.settings.widget.SecInsetCategoryPreference />'
+    )
+    ui_xml, count = re.subn(r'(<PreferenceScreen\b[^>]*>)', r'\1' + pref_block, ui_xml, count=1)
+    if count != 1:
+        raise SystemExit("Missing <PreferenceScreen> in unica_ui_settings.xml")
+    ui_xml_path.write_text(ui_xml)
+ET.parse(ui_xml_path)
+PYEOF
+fi
+
+# Conditional ViPER4Android audio controller (0016 adapted to unica_ui_settings.xml)
+if [ -d "$SRC_DIR/unica/mods/viper" ] && [ ! -f "$SRC_DIR/unica/mods/viper/disable" ]; then
+    LOG "- Adding ViPER4Android audio controller to /system/system/priv-app/SecSettings.apk"
+    APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+        "$MODPATH/viper/0016-Add-ViPER-audio-controller.patch" \
+        || ABORT "Failed to apply ViPER audio controller"
+    [ -f "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/smali_classes4/io/mesalabs/unica/viper/ViperPreferenceController.smali" ] \
+        || ABORT "ViPER controller smali missing after patch"
+    cp -a "$MODPATH/viper/res/"* "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/"
+
+    python3 - "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/xml/unica_ui_settings.xml" << 'PYEOF' || ABORT "Failed to wire ViPER preference"
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ui_xml_path = Path(sys.argv[1])
+ui_xml = ui_xml_path.read_text()
+if 'android:key="unica_viper_enabled"' not in ui_xml:
+    viper_block = (
+        '\n    <com.samsung.android.settings.widget.SecInsetCategoryPreference />\n'
+        '    <SecSwitchPreferenceScreen android:title="@string/unica_viper_title" '
+        'android:key="unica_viper_enabled" android:persistent="false" '
+        'android:summary="@string/unica_viper_off" '
+        'settings:controller="io.mesalabs.unica.viper.ViperPreferenceController">\n'
+        '        <intent android:targetPackage="com.llsl.viper4android" '
+        'android:targetClass="com.llsl.viper4android.ui.MainActivity" />\n'
+        '    </SecSwitchPreferenceScreen>'
+    )
+    anchor = 'android:key="unica_boot_sound" settings:controller="io.mesalabs.unica.settings.ui.BootSoundPreferenceController" />'
+    if anchor in ui_xml:
+        ui_xml = ui_xml.replace(anchor, anchor + viper_block, 1)
+    elif "</PreferenceScreen>" in ui_xml:
+        ui_xml = ui_xml.replace("</PreferenceScreen>", viper_block.lstrip("\n") + "\n</PreferenceScreen>", 1)
+    else:
+        raise SystemExit("Missing anchor in unica_ui_settings.xml")
+    ui_xml_path.write_text(ui_xml)
+ET.parse(ui_xml_path)
+PYEOF
+fi
+
 # Purge unsupported Privacy Display and badging artifacts on Galaxy S23 Base (Resolves Issues #2 & #5)
 LOG "- Purging unsupported Privacy Display preferences and badging layouts"
 sed -i '/privacy_display/d' "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/xml/sec_display_settings.xml" 2>/dev/null || true
