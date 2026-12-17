@@ -78,3 +78,11 @@ python3 carbon_ours/zz_speaker_profile26/calibrate_dm1q_gzk4.py \
 - [ ] **Lockscreen & UI:** Dressroom-Advanced + Dynamic Island / Now Bar sem crash no `SystemUI`/`AODService`.
 - [ ] **Áudio:** ViPER4Android + módulos do Ronan em speaker (inclusive 90%–100% sem distorção), chamadas e Bluetooth.
 - [ ] **Bateria / Debloat / Kernel / PIF:** confirmar ausência de `com.facebook.appmanager` / serviços Meta, estabilidade Wi-Fi/5G, e `MEETS_STRONG_INTEGRITY`.
+
+---
+
+## 6. Padrão de Segurança & Transparência ao Publicar a Release
+1. **Chaves separadas & offline:** assinar OTA com `unica_ota.pem` offline (separada de `platform.pk8` e da chave GPG de tags Git); o servidor `10.7.7.0` (`un1ca-carbon.alri.dev`) **nunca** armazena chave privada, apenas serve `dm1q.json` e o ZIP assinado. Manter anti-rollback por `timestamp`.
+2. **Auditabilidade por release:** publicar a partir de tag assinada (`git tag -s IX-v1.3`), anexando `build_manifest.json` + diff de arquivos modificados/adicionados entre versões (APKs, `.so`, `init.rc`, `privapp-permissions`, SELinux) e `SHA-256` de prebuilts.
+3. **Anti-ataque direcionado:** publicar o `SHA-256` oficial simultaneamente em `un1ca-carbon.alri.dev/ota/dm1q.json`, `/releases`, GitHub Releases e **Sigstore / Rekor** (log público imutável).
+4. **Zero update silencioso:** o updater apenas notifica e exige confirmação explícita do usuário exibindo changelog e `SHA-256`.
