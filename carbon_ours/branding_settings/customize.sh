@@ -102,20 +102,45 @@ if [ -f "$SP_DEFAULTS" ]; then
     sed -i 's/<string name="def_animator_duration_scale" translatable="false">1<\/string>/<string name="def_animator_duration_scale" translatable="false">0.85<\/string>/g' "$SP_DEFAULTS"
 fi
 
+# Bump versionCode on decoded/re-signed system APKs so Galaxy Store VAS returns
+# resultCode=1 ("Not necessary to update") instead of offering incompatible updates
+# that fail signature checks or overwrite Carbon/Rezoss patches.
+_BUMP_DECODED_APK_VERSION()
+{
+    local REL_APK="$1"
+    local TARGET_VERSION_CODE="$2"
+    local TARGET_VERSION_NAME="${3:-}"
+    local DECODED_DIR="$APKTOOL_DIR/$REL_APK"
+
+    [ -d "$DECODED_DIR" ] || return 0
+
+    LOG "- Bumping versionCode to $TARGET_VERSION_CODE in /$REL_APK"
+    if [ -f "$DECODED_DIR/apktool.yml" ]; then
+        sed -i -E "s/(versionCode:[[:space:]]*['\"]?)[0-9]+(['\"]?)/\1${TARGET_VERSION_CODE}\2/g" "$DECODED_DIR/apktool.yml"
+        if [ -n "$TARGET_VERSION_NAME" ]; then
+            sed -i -E "s/(versionName:[[:space:]]*['\"]?)[^'\"]+(['\"]?)/\1${TARGET_VERSION_NAME}\2/g" "$DECODED_DIR/apktool.yml"
+        fi
+    fi
+    if [ -f "$DECODED_DIR/AndroidManifest.xml" ]; then
+        sed -i -E "s/android:versionCode=\"[0-9]+\"/android:versionCode=\"${TARGET_VERSION_CODE}\"/g" "$DECODED_DIR/AndroidManifest.xml"
+        if [ -n "$TARGET_VERSION_NAME" ]; then
+            sed -i -E "s/android:versionName=\"[^\"]+\"/android:versionName=\"${TARGET_VERSION_NAME}\"/g" "$DECODED_DIR/AndroidManifest.xml"
+        fi
+    fi
+}
+
 # Ensure AODService versionCode is bumped to prevent failing Galaxy Store update (Resolves Issue #1)
-AOD_DIR="$APKTOOL_DIR/system/priv-app/AODService_v80/AODService_v80.apk"
-if [ -d "$AOD_DIR" ]; then
-    LOG "- Verifying AODService versionCode in branding_settings"
-    if [ -f "$AOD_DIR/apktool.yml" ]; then
-        sed -i -E "s/(versionCode:[[:space:]]*['\"]?)[0-9]+(['\"]?)/\1999999999\2/g" "$AOD_DIR/apktool.yml"
-        sed -i -E "s/(versionName:[[:space:]]*['\"]?)[^'\"]+(['\"]?)/\19.9.99\2/g" "$AOD_DIR/apktool.yml"
-    fi
-    if [ -f "$AOD_DIR/AndroidManifest.xml" ]; then
-        sed -i -E 's/android:versionCode="[0-9]+"/android:versionCode="999999999"/g' "$AOD_DIR/AndroidManifest.xml"
-        sed -i -E 's/android:versionName="[^"]+"/android:versionName="9.9.99"/g' "$AOD_DIR/AndroidManifest.xml"
-    fi
-fi
-unset AOD_DIR
+_BUMP_DECODED_APK_VERSION "system/priv-app/AODService_v80/AODService_v80.apk" "999999999" "9.9.99"
+
+# Prevent Galaxy Store update loops / signature mismatch failures on patched & re-signed AI APKs
+for _AI_APK in \
+    "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+    "system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk" \
+    "system/priv-app/SamsungAiCore/SamsungAiCore.apk"; do
+    _BUMP_DECODED_APK_VERSION "$_AI_APK" "999999999"
+done
+unset _AI_APK
+unset -f _BUMP_DECODED_APK_VERSION
 
 # Enable Samsung Now Brief / Moments (Resolves Issue #4)
 LOG "- Integrating Samsung Now Brief (Moments)"
@@ -151,6 +176,10 @@ ADD_TO_WORK_DIR "pa2qxxx" "system" \
     "system/priv-app/MediaSearch/MediaSearch.apk" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "pa2qxxx" "system" \
     "system/priv-app/SemanticSearchCore/SemanticSearchCore.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "$MODPATH" "system" \
+    "system/etc/permissions/privapp-permissions-com.samsung.android.ssco.xml" 0 0 644 "u:object_r:system_file:s0"
+SET_METADATA "system" \
+    "system/etc/permissions/privapp-permissions-com.samsung.android.ssco.xml" 0 0 644 "u:object_r:system_file:s0"
 
 DECODE_APK "system" "system/priv-app/SecSettingsIntelligence/SecSettingsIntelligence.apk"
 LOG "- Enabling Semantic search in SecSettingsIntelligence.apk"

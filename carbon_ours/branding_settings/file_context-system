@@ -1,5 +1,7 @@
 /system u:object_r:system_file:s0
 /system/etc u:object_r:system_file:s0
+/system/etc/permissions u:object_r:system_file:s0
+/system/etc/permissions/privapp-permissions-com\.samsung\.android\.ssco\.xml u:object_r:system_file:s0
 /system/etc/init u:object_r:system_file:s0
 /system/etc/init/unica_noti_ai_json\.rc u:object_r:system_file:s0
 /system/etc/init/unica_now_nudge\.rc u:object_r:system_file:s0

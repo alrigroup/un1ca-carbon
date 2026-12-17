@@ -1,5 +1,7 @@
 system 0 0 755 capabilities=0x0
 system/etc 0 0 755 capabilities=0x0
+system/etc/permissions 0 0 755 capabilities=0x0
+system/etc/permissions/privapp-permissions-com.samsung.android.ssco.xml 0 0 644 capabilities=0x0
 system/etc/init 0 0 755 capabilities=0x0
 system/etc/init/unica_noti_ai_json.rc 0 0 644 capabilities=0x0
 system/etc/init/unica_now_nudge.rc 0 0 644 capabilities=0x0
