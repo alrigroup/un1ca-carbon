@@ -1100,6 +1100,10 @@ LOG "- Guard null Privacy Display controller in services.jar"
 APPLY_PATCH "system" "system/framework/services.jar" \
     "$MODPATH/smali/system/framework/services.jar/0001-Guard-null-Privacy-Display-controller.patch"
 
+LOG "- Honor power sound toggle on shutdown in services.jar"
+APPLY_PATCH "system" "system/framework/services.jar" \
+    "$MODPATH/bootsound/services.jar/0001-Honor-power-sound-toggle-on-shutdown.patch"
+
 LOG "- Patch SettingsProvider notification priority/summary defaults"
 APPLY_PATCH "system" "system/priv-app/SettingsProvider/SettingsProvider.apk" \
     "$MODPATH/notification-priority/SettingsProvider.apk/0001-Enable-notification-priority-default.patch"
