@@ -1,0 +1,4 @@
+id=zzz_speaker_streams26
+name=S26 Speaker Streams & CoreFX (dm1q)
+author=Ronan (adapted for dm1q by ALRI Development)
+description=Applies S26 speaker stream stage_policy.conf and verified libcorefx.so mode1 selector patches calibrated from GZK4 stock.

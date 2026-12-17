@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "module": "zzz_legacy_compression",
+  "author": "Ronan (adapted for dm1q by ALRI Development)",
+  "target_codename": "dm1q",
+  "firmware_expected": "S911BXXSAGZK4",
+  "firmware_detected": "",
+  "calibrated": false,
+  "calibration_note": "Uncalibrated placeholder. Run python3 unica/mods/zz_speaker_profile26/calibrate_dm1q_gzk4.py --work-dir <FW_EXTRACTED> on the build PC after extracting S911BXXSAGZK4. Never apply dm3q hashes to dm1q.",
+  "depends_on": [
+    "zz_speaker_profile26"
+  ],
+  "files": {
+    "lib_SoundBooster_ver1100.so (arm64)": {
+      "partition": "system",
+      "relpath": "system/lib64/lib_SoundBooster_ver1100.so",
+      "stock_relpath": "system/system/lib64/lib_SoundBooster_ver1100.so",
+      "mode": "binary_patches",
+      "stock_source": "target_firmware",
+      "stock_sha256": "",
+      "payload_sha256": "",
+      "patches": []
+    },
+    "lib_SoundBooster_ver1100.so (arm32)": {
+      "partition": "system",
+      "relpath": "system/lib/lib_SoundBooster_ver1100.so",
+      "stock_relpath": "system/system/lib/lib_SoundBooster_ver1100.so",
+      "mode": "binary_patches",
+      "stock_source": "target_firmware",
+      "stock_sha256": "",
+      "payload_sha256": "",
+      "patches": []
+    }
+  }
+}

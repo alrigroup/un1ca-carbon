@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "module": "zzz_speaker_streams26",
+  "author": "Ronan (adapted for dm1q by ALRI Development)",
+  "target_codename": "dm1q",
+  "firmware_expected": "S911BXXSAGZK4",
+  "firmware_detected": "",
+  "calibrated": false,
+  "calibration_note": "Uncalibrated placeholder. Run python3 unica/mods/zz_speaker_profile26/calibrate_dm1q_gzk4.py --work-dir <FW_EXTRACTED> on the build PC after extracting S911BXXSAGZK4. Never apply dm3q hashes to dm1q.",
+  "depends_on": [
+    "zz_speaker_profile26",
+    "zzz_legacy_compression"
+  ],
+  "files": {
+    "stage_policy.conf": {
+      "partition": "vendor",
+      "relpath": "etc/stage_policy.conf",
+      "stock_relpath": "vendor/etc/stage_policy.conf",
+      "mode": "text_rules",
+      "stock_source": "target_firmware",
+      "stock_sha256": "",
+      "payload_sha256": "",
+      "rules": []
+    },
+    "libcorefx.so (64-bit)": {
+      "partition": "vendor",
+      "relpath": "lib64/soundfx/libcorefx.so",
+      "stock_relpath": "vendor/lib64/soundfx/libcorefx.so",
+      "mode": "binary_patches",
+      "stock_source": "target_firmware",
+      "stock_sha256": "",
+      "payload_sha256": "",
+      "patches": []
+    }
+  }
+}

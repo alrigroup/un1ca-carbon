@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Module: zz_speaker_profile26 (Author: Ronan, adapted for dm1q by ALRI Development)
+
+SKIPUNZIP=1
+
+if [[ ! "${TARGET_CODENAME:-}" =~ ^(dm1q|dm3q)$ ]]; then
+    LOG "- Skipping zz_speaker_profile26 (unsupported target: ${TARGET_CODENAME:-unknown})"
+    return 0 2>/dev/null || exit 0
+fi
+
+_CAL_CMD="python3 unica/mods/zz_speaker_profile26/calibrate_dm1q_gzk4.py --work-dir <FW_EXTRACTED>"
+
+if [ ! -f "$MODPATH/changes.json" ] || [ ! -d "$MODPATH/payload" ]; then
+    ABORT "zz_speaker_profile26 is not calibrated/generated yet! Run '$_CAL_CMD' on the build PC after extracting S911BXXSAGZK4 (never apply dm3q hashes to dm1q)." || return 1
+fi
+
+if [ ! -f "$MODPATH/payload/vendor/etc/SoundBoosterParam.txt" ] && [ ! -f "$MODPATH/payload/system/system/etc/SoundBoosterParam.txt" ]; then
+    ABORT "zz_speaker_profile26 payload is missing SoundBoosterParam.txt! Run '$_CAL_CMD' on the build PC after extracting S911BXXSAGZK4." || return 1
+fi
+
+if ! python3 "$MODPATH/prepare-profile.py" --check --codename "$TARGET_CODENAME"; then
+    ABORT "zz_speaker_profile26 calibration/hash check failed for $TARGET_CODENAME! Run '$_CAL_CMD' on the build PC after extracting S911BXXSAGZK4." || return 1
+fi
+
+while IFS=$'\t' read -r part relpath stock_sha payload_sha; do
+    [ -n "$part" ] || continue
+
+    if [ "$part" = "system" ]; then
+        work_file="$WORK_DIR/system/${relpath#system/}"
+        [ -d "$WORK_DIR/system/system" ] && work_file="$WORK_DIR/system/system/${relpath#system/}"
+        add_rel="system/${relpath#system/}"
+        uid=0; gid=0; mode=644; ctx="u:object_r:system_file:s0"
+    else
+        work_file="$WORK_DIR/$part/$relpath"
+        add_rel="$relpath"
+        uid=0; gid=2000; mode=644; ctx="u:object_r:vendor_configs_file:s0"
+    fi
+
+    if [ -f "$work_file" ] && [ -n "$stock_sha" ]; then
+        cur_sha="$(sha256sum "$work_file" | awk '{print $1}')"
+        if [ "$cur_sha" != "$stock_sha" ] && [ "$cur_sha" != "$payload_sha" ]; then
+            ABORT "zz_speaker_profile26: work dir $part/$relpath SHA ($cur_sha) does not match calibrated $TARGET_CODENAME stock SHA ($stock_sha)! Re-run '$_CAL_CMD'." || return 1
+        fi
+    fi
+
+    ADD_TO_WORK_DIR "$MODPATH/payload" "$part" "$add_rel" "$uid" "$gid" "$mode" "$ctx" || return 1
+done < <(python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1], encoding="utf-8"))
+for e in d.get("files", {}).values():
+    print(f"{e[\"partition\"]}\t{e[\"relpath\"]}\t{e.get(\"stock_sha256\",\"\")}\t{e.get(\"payload_sha256\",\"\")}")
+' "$MODPATH/changes.json")
+
+unset _CAL_CMD

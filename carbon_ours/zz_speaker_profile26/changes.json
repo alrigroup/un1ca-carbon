@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "module": "zz_speaker_profile26",
+  "author": "Ronan (adapted for dm1q by ALRI Development)",
+  "target_codename": "dm1q",
+  "firmware_expected": "S911BXXSAGZK4",
+  "firmware_detected": "",
+  "calibrated": false,
+  "calibration_note": "Uncalibrated placeholder. Run python3 unica/mods/zz_speaker_profile26/calibrate_dm1q_gzk4.py --work-dir <FW_EXTRACTED> on the build PC after extracting S911BXXSAGZK4. Never apply dm3q hashes to dm1q.",
+  "files": {
+    "SoundBoosterParam.txt": {
+      "partition": "vendor",
+      "relpath": "etc/SoundBoosterParam.txt",
+      "stock_relpath": "vendor/etc/SoundBoosterParam.txt",
+      "mode": "text_rules",
+      "stock_sha256": "",
+      "payload_sha256": "",
+      "rules": []
+    }
+  }
+}

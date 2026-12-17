@@ -65,6 +65,9 @@ _debloat_target() {
                 rm -rf "$WORK_DIR/system/system/system_ext/$rel_work_dir" 2>/dev/null || true
                 rm -rf "$WORK_DIR/system/system_ext/$rel_work_dir" 2>/dev/null || true
                 ;;
+            "vendor")
+                rm -rf "$WORK_DIR/vendor/$rel_work_dir" 2>/dev/null || true
+                ;;
         esac
     fi
 
@@ -100,6 +103,65 @@ _debloat_target "product" "priv-app/CarrierWifi" "Google Wi-Fi Carrier Auto-Prov
 _debloat_target "system_ext" "priv-app/QaiorScreenUnderstandingService" "Qualcomm AI Screen Understanding Service"
 _debloat_target "system_ext" "priv-app/screenunderstanding" "Qualcomm Screen Understanding Sample App"
 
+# --- Meta / Facebook Preloaded Bloat & Telemetry (Identified via ADB on dm1q) ---
+_debloat_target "system" "system/app/FBAppManager_NS" "Meta App Manager (com.facebook.appmanager)"
+_debloat_target "system" "system/priv-app/FBInstaller_NS" "Meta App Installer (com.facebook.system)"
+_debloat_target "system" "system/priv-app/FBServices" "Meta Services (com.facebook.services)"
+_debloat_target "system" "system/etc/permissions/privapp-permissions-com.facebook.system.xml" "Meta App Installer Privapp Permissions"
+_debloat_target "system" "system/etc/permissions/privapp-permissions-com.facebook.services.xml" "Meta Services Privapp Permissions"
+
+_debloat_matching_meta_dirs() {
+    [ -n "$WORK_DIR" ] || return 0
+
+    local part search_root rel_prefix sub entry rel_path
+    for part in "system" "product" "vendor" "system_ext"; do
+        case "$part" in
+            "system")
+                for search_root in "$WORK_DIR/system/system" "$WORK_DIR/system"; do
+                    [ -d "$search_root" ] || continue
+                    rel_prefix="system/"
+                    for sub in "app" "priv-app" "etc/permissions" "etc/sysconfig" "etc/default-permissions"; do
+                        [ -d "$search_root/$sub" ] || continue
+                        while IFS= read -r entry; do
+                            [ -n "$entry" ] || continue
+                            rel_path="${rel_prefix}${sub}/$(basename "$entry")"
+                            _debloat_target "$part" "$rel_path" "Meta/Facebook Variant ($part/$rel_path)"
+                        done < <(find "$search_root/$sub" -mindepth 1 -maxdepth 1 \( \
+                            -iname "FBAppManager*" -o \
+                            -iname "FBInstaller*" -o \
+                            -iname "FBServices*" -o \
+                            -iname "*com.facebook.appmanager*" -o \
+                            -iname "*com.facebook.system*" -o \
+                            -iname "*com.facebook.services*" \
+                        \) 2>/dev/null)
+                    done
+                done
+                ;;
+            "product"|"vendor"|"system_ext")
+                for search_root in "$WORK_DIR/$part" "$WORK_DIR/system/$part" "$WORK_DIR/system/system/$part"; do
+                    [ -d "$search_root" ] || continue
+                    for sub in "app" "priv-app" "etc/permissions" "etc/sysconfig" "etc/default-permissions"; do
+                        [ -d "$search_root/$sub" ] || continue
+                        while IFS= read -r entry; do
+                            [ -n "$entry" ] || continue
+                            rel_path="${sub}/$(basename "$entry")"
+                            _debloat_target "$part" "$rel_path" "Meta/Facebook Variant ($part/$rel_path)"
+                        done < <(find "$search_root/$sub" -mindepth 1 -maxdepth 1 \( \
+                            -iname "FBAppManager*" -o \
+                            -iname "FBInstaller*" -o \
+                            -iname "FBServices*" -o \
+                            -iname "*com.facebook.appmanager*" -o \
+                            -iname "*com.facebook.system*" -o \
+                            -iname "*com.facebook.services*" \
+                        \) 2>/dev/null)
+                    done
+                done
+                ;;
+        esac
+    done
+}
+_debloat_matching_meta_dirs
+
 # --- Sensor Wakelock & Standby Power Mitigations (Resolves Issue #11) ---
 if [ -n "$WORK_DIR" ]; then
     LOG "- Mitigating sdhms physical activity sensor wakelocks"
@@ -113,4 +175,4 @@ if [ -n "$WORK_DIR" ]; then
     done
 fi
 
-unset -f _debloat_target
+unset -f _debloat_target _debloat_matching_meta_dirs

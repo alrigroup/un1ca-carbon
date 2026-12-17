@@ -1,0 +1,4 @@
+id=zzz_legacy_compression
+name=Legacy SoundBooster Compression (dm1q)
+author=Ronan (adapted for dm1q by ALRI Development)
+description=Applies verified SetPar legacy SoundBooster compression patches on lib_SoundBooster_ver1100.so (32/64-bit) calibrated from GZK4 stock.
