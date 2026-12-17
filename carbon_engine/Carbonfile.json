@@ -1235,7 +1235,7 @@
       "action": "prop.set",
       "file": "${WORK_DIR}/system/system/build.prop",
       "key": "ro.build.display.id",
-      "value": "UN1CA Carbon IX v1.3 (GZIF)"
+      "value": "UN1CA Carbon IX v1.3 (GZK4)"
     },
     {
       "id": "prop_rom_version",

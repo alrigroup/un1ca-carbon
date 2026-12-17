@@ -8,7 +8,7 @@
 
 **Target Device:** Samsung Galaxy S23 Base Universal (`SM-S911B` & `SM-S9110` / `dm1q`)  
 **OS Version:** One UI 9.0 Stable (Android 17 • SDK 37)  
-**Base Firmware:** `S911BXXUAGZIF` (Official Production Base)  
+**Base Firmware:** `S911BXXSAGZK4` (Official Production Base)  
 **Firmware Bootloader Bit:** **FIRMWARE BIT A** (Binary A / SW REV A)  
 **Kernel:** GoRhanHee Linux 5.15.220 + KernelSU-Next (build 33452) + SuSFS v2.3.0 + NoMount v2.2.0  
 **Recovery:** Official TWRP 3.7.1_12-0 (`dm1q`) integrated  
@@ -37,20 +37,21 @@
 | UN1CA Carbon Settings | Software Information (One UI 9.0) |
 | :---: | :---: |
 | <img src="https://github.com/alrigroup/un1ca-carbon/releases/download/IX-v1.2/carbonsettings.jpg" width="250"/> | <img src="https://github.com/alrigroup/un1ca-carbon/releases/download/IX-v1.2/info.jpg" width="250"/> |
-| **Custom Controls & Performance Tuning** | **Android 17 • One UI 9.0 Stable (GZIF)** |
+| **Custom Controls & Performance Tuning** | **Android 17 • One UI 9.0 Stable (GZK4)** |
 
 ---
 
 ## 🚀 Complete Changelog: What's New in v1.3 (Active Development)
 
 ### 1. 🎛️ System, Features & Optimizations
+* **Firmware Base Update:** Upgraded target base from `S911BXXUAGZIF` to **`S911BXXSAGZK4`** (One UI 9.0 Stable • Binary A).
 * *(Work in progress — Tracking enhancements and community feedback for milestone v1.3)*
 
 ---
 
 ## 📲 Installation Instructions
 
-* **Coming from v1.1 / v1.2:** Flash `UN1CA_Carbon_IX_1.3_dm1q_GZIF.zip` via TWRP or `adb sideload` (Wipe Cache/Dalvik recommended; dirty flash supported).
+* **Coming from v1.1 / v1.2:** Flash `UN1CA_Carbon_IX_1.3_dm1q_GZK4.zip` via TWRP or `adb sideload` (Wipe Cache/Dalvik recommended; dirty flash supported).
 * **Clean Installation (Scenario A / Bit A Base):** Boot into TWRP > Wipe > Format Data (`yes`) > Flash ZIP > Reboot System.
 * **For detailed Odin Bit A upgrade instructions, refer to:** **[docs/INSTALLATION.md](INSTALLATION.md)**.
 
@@ -60,8 +61,8 @@
 
 | Artifact / File | Description | Official Download Link |
 | :--- | :--- | :--- |
-| **`UN1CA_Carbon_IX_1.3_dm1q_GZIF.zip`** | Full Signed Flashable Package | ⏳ *In Development / Cooking...* |
-| **`UN1CA_Carbon_IX_1.3_dm1q_GZIF.zip.sha256`** | Official Cryptographic Checksum Record | ⏳ *Pending Build* |
+| **`UN1CA_Carbon_IX_1.3_dm1q_GZK4.zip`** | Full Signed Flashable Package | ⏳ *In Development / Cooking...* |
+| **`UN1CA_Carbon_IX_1.3_dm1q_GZK4.zip.sha256`** | Official Cryptographic Checksum Record | ⏳ *Pending Build* |
 | **`build_manifest.json`** | Enterprise v2 Cryptographic Manifest (SLSA/SBOM) | ⏳ *Pending Build* |
 | **`build_forensic_audit.log`** | Human-Readable Forensic Audit Report | ⏳ *Pending Build* |
 | **`build_engine.log`** | Carbon Engine C++20 Full Execution Log | ⏳ *Pending Build* |
