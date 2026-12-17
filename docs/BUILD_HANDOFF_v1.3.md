@@ -68,11 +68,13 @@ python3 carbon_ours/zz_speaker_profile26/calibrate_dm1q_gzk4.py \
   --rom-version "IX-v1.3"
 ```
 
-### Notas sobre Ports do Rezoss (`SecSettings` & `bootsound`)
+### Notas sobre Ports do Rezoss (`SecSettings`, `bootsound`, Economia Máxima & Troubleshooting)
 - **Portados em `carbon_ours/branding_settings/` e `vendors_rezoss/mods_rezoss/`:**
   - Controller do **Dynamic Island (`0007`)** e **ViPER4Android (`0016`)** no menu UI Settings (`unica_ui_settings.xml`, condicionais à presença de `mods/island` e `mods/viper`).
+  - **Menu Troubleshooting (`0014`) + M3 Expressive UI kit (`0020`)** integrado no **Carbon Settings** (`unica_top_settings.xml`), com worker `/system/bin/unica-troubleshooting`, `unica_troubleshooting.rc`, SELinux policy (`install-policy.py`), `compile-catalog.py` (61 entradas / 115 regras root) e `registry.py` (63 targets HMA/PIF) adaptados à árvore UN1CA Carbon. *(Nota: `PrivateLM` é opcional; o Troubleshooting funciona normalmente e apenas avisa se o usuário tocar em "Ask Ai" sem `com.orailnoor.privatelm` instalado.)*
+  - **Economia Máxima (`SmartManagerCN.apk.00/.01` + `0001-Add-optional-Maximum-essential-app-switches.patch` + `services.jar/0004-Allow-selected-Maximum-essential-app-suspension.patch`):** switches opcionais de suspensão de apps essenciais na Economia Máxima do Device Care / Smart Manager CN.
   - Toggle de som no desligamento (`bootsound/services.jar/0001-Honor-power-sound-toggle-on-shutdown.patch`).
-- **Não portados por incompatibilidade factual com a árvore atual:** `0014-Add-Troubleshooting.patch` (depende de M3 `0020`, daemon `/system/bin/unica-troubleshooting` e `PrivateLm`), `SmartManagerCN 0001` (classes `yl/c`, `yl/i` e `MaximumSuspendPolicy` ausentes), `scheduled-power-on` (travado em `dm3q` / `sec_pon_alarm.ko` e dependente de M3 + SDK/NDK) e `native-now-nudge 0015/0016` (usa `OdiGatewayClient`/`detectOverOdi` ausentes no `SamsungSmartSuggestions.apk` local; mantidos `0024` e `0027`).
+- **Não portados por incompatibilidade factual ou sobreposição:** `0003-Add-Battery-Saving-controls` (sobrepõe ao `carbon_power_engine`), `scheduled-power-on` (travado em `dm3q` / `sec_pon_alarm.ko` e dependente de M3 + SDK/NDK externos) e `native-now-nudge 0015/0016` (usa `OdiGatewayClient`/`detectOverOdi` ausentes no `SamsungSmartSuggestions.apk` local; mantidos `0024` e `0027`).
 
 ---
 
