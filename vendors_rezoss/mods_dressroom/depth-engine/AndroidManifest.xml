@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dressroom-Advanced depth engine: on-device Depth Anything V2 Small (Apache-2.0) on the
+     SM8550 HTP V73 for the DressRoom Live effect. No launcher; DressRoom (system uid) calls
+     the provider. Native libs and the DLC are installed beside the APK by integrate.sh. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.mesalabs.dressroom.depth" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="36" android:targetSdkVersion="37" />
+    <application android:label="@string/app_name" android:allowBackup="false"
+        android:hasCode="true" android:extractNativeLibs="true">
+        <uses-native-library android:name="libcdsprpc.so" android:required="false" />
+        <provider android:name=".DepthProvider" android:authorities="io.mesalabs.dressroom.depth"
+            android:exported="true" android:multiprocess="false" />
+    </application>
+</manifest>

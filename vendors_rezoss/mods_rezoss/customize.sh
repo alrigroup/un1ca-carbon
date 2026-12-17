@@ -783,17 +783,31 @@ LOG "- Patch AODService stretch clock font type startup backfill"
 APPLY_PATCH "system" "system/priv-app/AODService_v80/AODService_v80.apk" \
     "$MODPATH/aodservice/AODService_v80.apk/0003-Backfill-AOD-stretch-font-type-on-startup.patch"
 
-LOG "- Patch AODService stretch clock font render normalization"
-APPLY_PATCH "system" "system/priv-app/AODService_v80/AODService_v80.apk" \
-    "$MODPATH/aodservice/AODService_v80.apk/0004-Normalize-stretch-font-data-before-AOD-render.patch"
+CARBON_DRESSROOM_FULL=false
+if [[ "$TARGET_CODENAME" =~ ^(dm1q|dm2q|dm3q)$ && "${TARGET_PLATFORM_SDK_VERSION:-37}" == "37" && \
+      -f "$SRC_DIR/unica/mods/dressroom/integrate.sh" && ! -f "$SRC_DIR/unica/mods/dressroom/disable" ]]; then
+    CARBON_DRESSROOM_FULL=true
+fi
 
-LOG "- Patch AODService AOD stretch font heights"
-APPLY_PATCH "system" "system/priv-app/AODService_v80/AODService_v80.apk" \
-    "$MODPATH/aodservice/AODService_v80.apk/0005-Preserve-AOD-stretch-font-heights.patch"
+if ! "$CARBON_DRESSROOM_FULL"; then
+    LOG "- Patch AODService stretch clock font render normalization"
+    APPLY_PATCH "system" "system/priv-app/AODService_v80/AODService_v80.apk" \
+        "$MODPATH/aodservice/AODService_v80.apk/0004-Normalize-stretch-font-data-before-AOD-render.patch"
 
-LOG "- Patch AODService AOD stretch renderer gate"
-APPLY_PATCH "system" "system/priv-app/AODService_v80/AODService_v80.apk" \
-    "$MODPATH/aodservice/AODService_v80.apk/0006-Allow-AOD-stretch-render-when-font-heights-exist.patch"
+    LOG "- Patch AODService AOD stretch font heights"
+    APPLY_PATCH "system" "system/priv-app/AODService_v80/AODService_v80.apk" \
+        "$MODPATH/aodservice/AODService_v80.apk/0005-Preserve-AOD-stretch-font-heights.patch"
+
+    LOG "- Patch AODService AOD stretch renderer gate"
+    APPLY_PATCH "system" "system/priv-app/AODService_v80/AODService_v80.apk" \
+        "$MODPATH/aodservice/AODService_v80.apk/0006-Allow-AOD-stretch-render-when-font-heights-exist.patch"
+else
+    source "$SRC_DIR/unica/mods/dressroom/integrate.sh" dressroom || return 1
+    source "$SRC_DIR/unica/mods/dressroom/integrate.sh" aod || return 1
+    source "$SRC_DIR/unica/mods/dressroom/integrate.sh" systemui || return 1
+    source "$SRC_DIR/unica/mods/dressroom/integrate.sh" wallpaper || return 1
+fi
+unset CARBON_DRESSROOM_FULL
 
 # Bump AODService versionCode to prevent Galaxy Store update mismatch & install failure (Resolves Issue #1)
 AOD_DIR="$APKTOOL_DIR/system/priv-app/AODService_v80/AODService_v80.apk"
