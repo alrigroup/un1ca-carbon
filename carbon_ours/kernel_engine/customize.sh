@@ -11,9 +11,159 @@
 SKIPUNZIP=1
 
 if [ "$TARGET_CODENAME" != "dm1q" ]; then
-    LOG "- Skipping GoRhanHee Kernel integration (target is not dm1q: ${TARGET_CODENAME:-unknown})"
+    LOG "- Skipping Carbon Kernel Engine (target is not dm1q: ${TARGET_CODENAME:-unknown})"
     return 0 2>/dev/null || exit 0
 fi
+
+# Select kernel provider:
+#   - "gorhanhee" (default): GoRhanHee 5.15.220 + SUSFS + vendor_boot/vendor_dlkm/system_dlkm
+#   - "s23-ksu-next": Rezoss-Reza/s23-ksu-next GKI 5.15.226+ Image.gz + KernelSU-Next LKM (init_boot)
+KERNEL_PROVIDER="${CARBON_KERNEL_PROVIDER:-gorhanhee}"
+
+# Locate magiskboot
+MAGISKBOOT=""
+for candidate in \
+    "$MODPATH/tools/magiskboot" \
+    "$SRC_DIR/prebuilts/tools/linux-x86/magiskboot" \
+    "$TOOLS_DIR/bin/magiskboot" \
+    "$(command -v magiskboot 2>/dev/null || true)"; do
+    if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+        MAGISKBOOT="$(realpath "$candidate")"
+        break
+    fi
+done
+
+_CARBON_APPLY_S23_KSU_NEXT() (
+    local CACHE_DIR="$MODPATH/ksu-next"
+    local KERNEL_VERSION KERNEL_ASSET KERNEL_ZIP TMP_DIR KSU_KSUD KSU_MODULE
+    local -a KERNEL_ZIPS PATCHED_IMAGES
+
+    [ -d "$CACHE_DIR" ] || {
+        LOGE "s23-ksu-next cache directory not found: $CACHE_DIR"
+        return 1
+    }
+    [ -n "$MAGISKBOOT" ] && [ -x "$MAGISKBOOT" ] || {
+        LOGE "magiskboot binary not found; required for s23-ksu-next boot.img repack"
+        return 1
+    }
+    if [ "$(uname -m)" != "x86_64" ]; then
+        LOGE "Cached ksud and magiskboot require an x86_64 build host"
+        return 1
+    fi
+
+    if [ "${CARBON_KERNEL_OFFLINE:-false}" != "true" ]; then
+        python3 "$CACHE_DIR/update.py" "$CACHE_DIR" || {
+            LOGE "Invalid KernelSU-Next cache/version configuration"
+            return 1
+        }
+    fi
+
+    KERNEL_VERSION="$(sed -n 's/^kernel=//p' "$CACHE_DIR/version" | tr -d '\r')"
+    KERNEL_VERSION="${KERNEL_VERSION#5.15.}"
+    if [[ ! "$KERNEL_VERSION" =~ ^[0-9]+$ ]]; then
+        LOGE "Invalid cached s23-ksu-next kernel version: $KERNEL_VERSION"
+        return 1
+    fi
+
+    KERNEL_ASSET="$(sed -n 's/^kernel_asset=//p' "$CACHE_DIR/version" | tr -d '\r')"
+    if [ -n "$KERNEL_ASSET" ]; then
+        if [[ "$KERNEL_ASSET" != "${KERNEL_ASSET##*/}" || "$KERNEL_ASSET" != common-5.15."$KERNEL_VERSION"-*.zip || ! -f "$CACHE_DIR/$KERNEL_ASSET" ]]; then
+            LOGE "Invalid selected s23-ksu-next kernel asset: $KERNEL_ASSET"
+            return 1
+        fi
+        KERNEL_ZIPS=("$CACHE_DIR/$KERNEL_ASSET")
+    else
+        mapfile -t KERNEL_ZIPS < <(find "$CACHE_DIR" -maxdepth 1 -type f -name "common-5.15.${KERNEL_VERSION}-*.zip" | sort)
+    fi
+    if [ "${#KERNEL_ZIPS[@]}" -ne 1 ]; then
+        LOGE "Expected exactly one cached kernel ZIP for 5.15.$KERNEL_VERSION"
+        return 1
+    fi
+    KERNEL_ZIP="${KERNEL_ZIPS[0]}"
+
+    TMP_DIR="$(mktemp -d "${TMP_DIR:-/tmp}/s23_ksu_next.XXXXXX")" || return 1
+    trap 'rm -rf -- "$TMP_DIR"' EXIT
+
+    python3 - "$CACHE_DIR" "$KERNEL_ZIP" <<'PY_CACHE' || return 1
+import importlib.util
+from pathlib import Path
+import sys
+sys.dont_write_bytecode = True
+cache = Path(sys.argv[1])
+spec = importlib.util.spec_from_file_location('ksu_update', cache / 'update.py')
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+module.validate(Path(sys.argv[2]), 'Image.gz')
+for name, member in module.ARTIFACTS.items():
+    module.validate(cache / (name + '.zip'), member)
+PY_CACHE
+
+    cp -f "$MAGISKBOOT" "$TMP_DIR/magiskboot" || return 1
+    chmod +x "$TMP_DIR/magiskboot" || return 1
+    unzip -p "$KERNEL_ZIP" Image.gz > "$TMP_DIR/replacement-kernel" || return 1
+
+    KSU_KSUD="$TMP_DIR/ksud"
+    KSU_MODULE="$TMP_DIR/android13-5.15_kernelsu.ko"
+    unzip -p "$CACHE_DIR/ksud-x86_64-unknown-linux-musl.zip" x86_64-unknown-linux-musl/release/ksud > "$KSU_KSUD" || return 1
+    unzip -p "$CACHE_DIR/aarch64-android13-5.15-ksu-lkm.zip" android13-5.15_kernelsu.ko > "$KSU_MODULE" || return 1
+    chmod +x "$KSU_KSUD" || return 1
+    "$KSU_KSUD" --help >/dev/null || return 1
+
+    [ -f "$WORK_DIR/kernel/boot.img" ] || {
+        LOGE "Target boot.img not found at $WORK_DIR/kernel/boot.img"
+        return 1
+    }
+    [ -f "$WORK_DIR/kernel/init_boot.img" ] || {
+        LOGE "Target init_boot.img not found at $WORK_DIR/kernel/init_boot.img"
+        return 1
+    }
+
+    # Note: common-5.15.*.zip ships dm3q driver/*.ko (Kiwi WCN7850) which are
+    # intentionally NOT injected on dm1q (stock qca6490); GKI KMI uses stock DLKMs.
+    LOG "- Replacing boot.img kernel with $(basename "$KERNEL_ZIP")"
+    cp -f "$WORK_DIR/kernel/boot.img" "$TMP_DIR/boot.img" || return 1
+    (
+        cd "$TMP_DIR" || exit 1
+        ./magiskboot unpack -n -h boot.img || exit 1
+        cp -f replacement-kernel kernel || exit 1
+        PATCHVBMETAFLAG=false ./magiskboot repack boot.img new-boot.img || exit 1
+        [ -s new-boot.img ] || exit 1
+        cp -f new-boot.img "$WORK_DIR/kernel/boot.img" || exit 1
+    ) || return 1
+
+    mkdir -p "$TMP_DIR/ksu" || return 1
+    cp -f "$WORK_DIR/kernel/init_boot.img" "$TMP_DIR/ksu/init_boot.img" || return 1
+    (
+        cd "$TMP_DIR/ksu" || exit 1
+        LOG "- Patching init_boot.img with KernelSU-Next $(sed -n 's/^ksu-next-CI=//p' "$CACHE_DIR/version" | tr -d '\r')"
+        "$KSU_KSUD" boot-patch -b init_boot.img --module "$KSU_MODULE" --kmi android13-5.15 || exit 1
+        mapfile -t PATCHED_IMAGES < <(find . -maxdepth 1 -type f -name '*.img' ! -name init_boot.img)
+        if [ "${#PATCHED_IMAGES[@]}" -ne 1 ] || [ ! -s "${PATCHED_IMAGES[0]}" ]; then
+            LOGE "Expected exactly one newly patched init_boot image"
+            exit 1
+        fi
+        cp -f "${PATCHED_IMAGES[0]}" "$WORK_DIR/kernel/init_boot.img" || exit 1
+        cmp -s "${PATCHED_IMAGES[0]}" "$WORK_DIR/kernel/init_boot.img" || exit 1
+    ) || return 1
+
+    LOG "  ✔ s23-ksu-next Image.gz and KernelSU-Next LKM applied (SHA-256 init_boot: $(sha256sum "$WORK_DIR/kernel/init_boot.img" | cut -d ' ' -f 1))"
+    return 0
+)
+
+case "$KERNEL_PROVIDER" in
+    s23-ksu-next)
+        LOG_STEP_IN "- Integrating Rezoss s23-ksu-next GKI Kernel + KernelSU-Next LKM for dm1q"
+        _CARBON_APPLY_S23_KSU_NEXT || ABORT "Failed to integrate s23-ksu-next kernel"
+        LOG_STEP_OUT
+        LOG "✔ s23-ksu-next Kernel integrated successfully for dm1q."
+        return 0 2>/dev/null || exit 0
+        ;;
+    gorhanhee)
+        ;;
+    *)
+        ABORT "Unsupported CARBON_KERNEL_PROVIDER: $KERNEL_PROVIDER (expected gorhanhee or s23-ksu-next)"
+        ;;
+esac
 
 LOG_STEP_IN "- Integrating GoRhanHee Kernel (Linux 5.15.220 + KernelSU-Next + SUSFS) for Galaxy S23 (dm1q)"
 
@@ -40,22 +190,8 @@ fi
 [ -f "$SYSTEM_DLKM_SRC" ] || ABORT "GoRhanHee system_dlkm.img not found at $SYSTEM_DLKM_SRC"
 [ -d "$RAMDISK_MODULES_SRC" ] || ABORT "GoRhanHee ramdisk modules not found at $RAMDISK_MODULES_SRC"
 
-# Locate magiskboot
-MAGISKBOOT=""
-for candidate in \
-    "$MODPATH/tools/magiskboot" \
-    "$SRC_DIR/prebuilts/tools/linux-x86/magiskboot" \
-    "$TOOLS_DIR/bin/magiskboot" \
-    "$(command -v magiskboot 2>/dev/null || true)"; do
-    if [ -n "$candidate" ] && [ -x "$candidate" ]; then
-        MAGISKBOOT="$(realpath "$candidate")"
-        break
-    fi
-done
-
 mkdir -p "${TMP_DIR:-/tmp}"
 ENGINE_TMP="$(mktemp -d "${TMP_DIR:-/tmp}/kernel_engine.XXXXXX")"
-trap 'rm -rf "$ENGINE_TMP"' EXIT INT TERM
 
 # =============================================================================
 # 1. REPACK BOOT.IMG WITH GORHANHEE IMAGE
@@ -292,5 +428,6 @@ REBUILD_PARTITION_CONFIGS() {
 REBUILD_PARTITION_CONFIGS "vendor_dlkm"
 REBUILD_PARTITION_CONFIGS "system_dlkm"
 
+rm -rf "$ENGINE_TMP"
 LOG_STEP_OUT
 LOG "✔ GoRhanHee Kernel and matching DLKMs integrated successfully for dm1q."

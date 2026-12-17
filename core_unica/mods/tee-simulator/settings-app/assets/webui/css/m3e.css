@@ -1,0 +1,106 @@
+/* Copyright (c) 2026 Rezoss
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * UN1CA M3 Expressive layer for the TEE Simulator settings UI. Loaded after
+ * app.css; it only restyles. Colour roles come from css/dynamic.css, which
+ * RomSettingsActivity generates from the system (wallpaper) palette; the
+ * values below are the fallback when that file is absent (host tests).
+ */
+:root {
+  --m3-primary: #415f91; --m3-on-primary: #ffffff;
+  --m3-pc: #d6e3ff; --m3-on-pc: #001b3e;
+  --m3-sc: #dae2f9; --m3-on-sc: #131c2b;
+  --m3-tc: #fad8fd; --m3-on-tc: #28132e;
+  --m3-page: #f0f0f7; --m3-row: #ffffff; --m3-high: #e7e8ee;
+  --m3-on: #191c20; --m3-on-var: #44474e; --m3-outline: #74777f; --m3-outline-var: #c4c6d0;
+  --m3-error: #ba1a1a; --m3-ec: #ffdad6; --m3-on-ec: #410002;
+  --m3-ok: #2e6b30; --m3-okc: #b1f1a9; --m3-on-okc: #002204;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --m3-primary: #aac7ff; --m3-on-primary: #0a305f;
+    --m3-pc: #284777; --m3-on-pc: #d6e3ff;
+    --m3-sc: #3e4759; --m3-on-sc: #dae2f9;
+    --m3-tc: #573e5c; --m3-on-tc: #fad8fd;
+    --m3-page: #111318; --m3-row: #1f2227; --m3-high: #282a2f;
+    --m3-on: #e2e2e9; --m3-on-var: #c4c6d0; --m3-outline: #8e9099; --m3-outline-var: #44474e;
+    --m3-error: #ffb4ab; --m3-ec: #93000a; --m3-on-ec: #ffdad6;
+    --m3-ok: #96d68f; --m3-okc: #155220; --m3-on-okc: #b1f1a9;
+  }
+}
+
+/* Existing tokens follow the M3 roles, so every upstream component picks them up. */
+:root:root:root {
+  --bg: var(--m3-page); --card: var(--m3-row); --fg: var(--m3-on); --muted: var(--m3-on-var);
+  --line: var(--m3-outline-var); --accent: var(--m3-primary); --accent-fg: var(--m3-on-primary);
+  --accent-weak: var(--m3-sc); --chip: var(--m3-high);
+  --ok: var(--m3-ok); --off: var(--m3-error); --danger: var(--m3-error); --danger-fg: var(--m3-on-primary);
+  --radius: 24px; --radius-sm: 16px;
+}
+
+body { font-family: "Samsung One", Roboto, "Segoe UI", sans-serif; }
+
+/* Top app bar: title-led, no hairline. */
+.topbar { border-bottom: 0; padding: 12px 20px; background: var(--m3-page); }
+.topbar-title { font-size: 22px; font-weight: 700; letter-spacing: -0.2px; }
+.healthpill { min-height: 32px; border-radius: 16px; padding: 0 12px; background: var(--m3-high); color: var(--m3-on-var); }
+
+/* Cards: tonal surfaces without borders; section labels in the primary colour. */
+.card { border: 0; border-radius: 28px; padding: 20px; background: var(--m3-row); }
+.card h2 { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; color: var(--m3-primary); }
+.card h3 { font-size: 17px; font-weight: 600; }
+.group { border: 0; border-radius: 24px; background: var(--m3-page); }
+.group legend { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; color: var(--m3-primary); }
+
+/* Buttons: full pills; filled = primary, default = tonal, ghost = outlined. */
+.btn { border-radius: 999px; min-height: 48px; padding: 10px 22px; background: var(--m3-sc); color: var(--m3-on-sc); }
+.btn.primary { background: var(--m3-primary); color: var(--m3-on-primary); }
+.btn.ghost { border: 1px solid var(--m3-outline-var); color: var(--m3-primary); }
+.btn.danger { background: var(--m3-error); color: var(--m3-on-primary); }
+.btn.danger.ghost { background: transparent; color: var(--m3-error); border-color: var(--m3-outline-var); }
+.btn.small { min-height: 44px; padding: 6px 16px; }
+.btn.block.primary { min-height: 56px; font-size: 16px; }
+.btn:focus-visible, .chip.clickable:focus-visible, .navitem:focus-visible { outline: 3px solid var(--m3-primary); outline-offset: 2px; }
+
+/* Chips: 8 px corners; a selected choice chip squares off further and shows the container colour. */
+.chip { border-radius: 8px; background: var(--m3-high); }
+.chip.clickable { border-radius: 12px; padding: 6px 14px; }
+.chip.clickable.selected { border-radius: 8px; background: var(--m3-sc); color: var(--m3-on-sc); box-shadow: inset 0 0 0 1px var(--m3-on-sc); }
+.chip.good { background: var(--m3-okc); color: var(--m3-on-okc); }
+.chip.danger { background: var(--m3-ec); color: var(--m3-on-ec); }
+
+/* Banners: tinted containers instead of outlined boxes. */
+.banner { border: 0; border-radius: 20px; padding: 14px 16px; background: var(--m3-high); }
+.banner.warn { background: var(--m3-tc); color: var(--m3-on-tc); }
+.banner.warn > div:first-child { color: var(--m3-on-tc); }
+.banner.error { background: var(--m3-ec); color: var(--m3-on-ec); }
+.banner.error > div:first-child { color: var(--m3-on-ec); }
+
+/* Inputs: filled fields with a primary focus ring. */
+.input { background: var(--m3-high); border: 1px solid transparent; border-radius: 16px; min-height: 52px; padding: 12px 16px; }
+.input:focus { outline: 2px solid var(--m3-primary); outline-offset: 0; }
+.input.invalid { border-color: var(--m3-error); }
+
+/* Keybox list rows read as one connected group. */
+.kb-row { border-top: 2px solid var(--m3-page); padding: 14px 0; }
+
+/* Bottom navigation: M3 bar with a pill indicator behind the active icon. */
+.bottomnav { background: var(--m3-high); border-top: 0; gap: 0; }
+.navitem { color: var(--m3-on-var); font-size: 12px; font-weight: 500; gap: 4px; padding: 12px 0 16px; }
+.navitem .navicon { box-sizing: content-box; padding: 4px 18px; border-radius: 16px; transition: background-color 200ms ease; }
+.navitem[aria-current="page"], .navitem.active { color: var(--m3-on); font-weight: 700; }
+.navitem[aria-current="page"] .navicon, .navitem.active .navicon { background: var(--m3-sc); color: var(--m3-on-sc); }
+@media (prefers-reduced-motion: reduce) { .navitem .navicon { transition: none; } }
+
+/* Full-screen drill-ins share the page surface. */
+.drill { background: var(--m3-page); }
+
+/* Remaining outlined surfaces become tonal (list rows, disclosures, sheets, search fields). */
+.disclosure { border: 0; border-radius: 24px; background: var(--m3-row); }
+.scope-row, .sort-opt { border: 0; border-radius: 20px; }
+.filter-field, .scope-search-field { border: 0; border-radius: 28px; background: var(--m3-high); min-height: 52px; }
+.modal { border: 0; border-radius: 28px; }
+.code, .md-code { border: 0; background: var(--m3-high); }
+.list-row { border: 0; border-radius: 24px; background: var(--m3-row); }
+.sheet { border: 0; border-radius: 28px 28px 0 0; background: var(--m3-row); }
+.logs-pane { border: 0; border-radius: 20px; }

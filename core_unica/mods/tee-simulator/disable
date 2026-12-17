@@ -1,0 +1,6 @@
+# Disabled by default in UN1CA Carbon while core_unica/mods/keybox and
+# carbon_ours/branding_settings use the legacy KeyboxPreferenceController flow.
+# To enable native TEE Simulator (95100e3+) on dm1q/dm2q/dm3q:
+#   1. Create core_unica/mods/keybox/disable
+#   2. Remove this file (core_unica/mods/tee-simulator/disable)
+# Note: core_unica/mods/pif/customize.sh automatically detects this toggle.
