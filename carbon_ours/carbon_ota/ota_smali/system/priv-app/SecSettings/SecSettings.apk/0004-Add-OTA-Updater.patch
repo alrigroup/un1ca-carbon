@@ -1,0 +1,4033 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: UN1CA <unica@local>
+Subject: [PATCH] Add signed OTA updater
+
+Generated from settings/ota/java.
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaActivity$0.smali b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$0.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$0.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/ota/OtaActivity$0;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/ota/OtaActivity;"
++    method = "lambda$drawSteps$2"
++    proto = "()V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity$0;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 2
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity$0;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    invoke-virtual {v0}, Lio/mesalabs/unica/ota/OtaActivity;->lambda$drawSteps$2$io-mesalabs-unica-ota-OtaActivity()V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaActivity$1.smali b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$1.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$1.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/ota/OtaActivity$1;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/ota/OtaActivity;"
++    method = "lambda$drawSteps$3"
++    proto = "()V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity$1;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 2
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity$1;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    invoke-virtual {v0}, Lio/mesalabs/unica/ota/OtaActivity;->lambda$drawSteps$3$io-mesalabs-unica-ota-OtaActivity()V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaActivity$10.smali b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$10.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$10.smali
+@@ -0,0 +1,50 @@
++.class public final synthetic Lio/mesalabs/unica/ota/OtaActivity$10;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/ota/OtaActivity;"
++    method = "lambda$show$7"
++    proto = "(Ljava/lang/String;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++.field public final synthetic f$1:Ljava/lang/String;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/ota/OtaActivity;Ljava/lang/String;)V
++    .registers 3
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity$10;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    iput-object p2, p0, Lio/mesalabs/unica/ota/OtaActivity$10;->f$1:Ljava/lang/String;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 3
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity$10;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    iget-object v1, p0, Lio/mesalabs/unica/ota/OtaActivity$10;->f$1:Ljava/lang/String;
++
++    invoke-virtual {v0, v1}, Lio/mesalabs/unica/ota/OtaActivity;->lambda$show$7$io-mesalabs-unica-ota-OtaActivity(Ljava/lang/String;)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaActivity$2.smali b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$2.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$2.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/ota/OtaActivity$2;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/ota/OtaActivity;"
++    method = "lambda$drawSteps$6"
++    proto = "()V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity$2;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 2
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity$2;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    invoke-virtual {v0}, Lio/mesalabs/unica/ota/OtaActivity;->lambda$drawSteps$6$io-mesalabs-unica-ota-OtaActivity()V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaActivity$3.smali b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$3.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$3.smali
+@@ -0,0 +1,50 @@
++.class public final synthetic Lio/mesalabs/unica/ota/OtaActivity$3;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Lio/mesalabs/unica/ota/OtaActivity$Work;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/ota/OtaActivity;"
++    method = "lambda$onActivityResult$10"
++    proto = "(Landroid/net/Uri;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++.field public final synthetic f$1:Landroid/net/Uri;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/ota/OtaActivity;Landroid/net/Uri;)V
++    .registers 3
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity$3;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    iput-object p2, p0, Lio/mesalabs/unica/ota/OtaActivity$3;->f$1:Landroid/net/Uri;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final go()V
++    .registers 3
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity$3;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    iget-object v1, p0, Lio/mesalabs/unica/ota/OtaActivity$3;->f$1:Landroid/net/Uri;
++
++    invoke-virtual {v0, v1}, Lio/mesalabs/unica/ota/OtaActivity;->lambda$onActivityResult$10$io-mesalabs-unica-ota-OtaActivity(Landroid/net/Uri;)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaActivity$4.smali b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$4.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$4.smali
+@@ -0,0 +1,38 @@
++.class public final synthetic Lio/mesalabs/unica/ota/OtaActivity$4;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/view/View$OnApplyWindowInsetsListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/ota/OtaActivity;"
++    method = "lambda$settingsRoot$0"
++    proto = "(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;"
++.end annotation
++
++
++# direct methods
++.method public synthetic constructor <init>()V
++    .registers 1
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
++    .registers 3
++
++    .line 0
++    invoke-static {p1, p2}, Lio/mesalabs/unica/ota/OtaActivity;->lambda$settingsRoot$0(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
++
++    move-result-object p1
++
++    return-object p1
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaActivity$5.smali b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$5.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$5.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/ota/OtaActivity$5;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/view/View$OnClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/ota/OtaActivity;"
++    method = "lambda$settingsRoot$1"
++    proto = "(Landroid/view/View;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity$5;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onClick(Landroid/view/View;)V
++    .registers 3
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity$5;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    invoke-virtual {v0, p1}, Lio/mesalabs/unica/ota/OtaActivity;->lambda$settingsRoot$1$io-mesalabs-unica-ota-OtaActivity(Landroid/view/View;)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaActivity$6.smali b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$6.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$6.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/ota/OtaActivity$6;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Lio/mesalabs/unica/ota/OtaActivity$Work;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/ota/OtaActivity;"
++    method = "lambda$drawSteps$4"
++    proto = "()V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity$6;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final go()V
++    .registers 2
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity$6;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    invoke-virtual {v0}, Lio/mesalabs/unica/ota/OtaActivity;->lambda$drawSteps$4$io-mesalabs-unica-ota-OtaActivity()V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaActivity$7.smali b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$7.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$7.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/ota/OtaActivity$7;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/ota/OtaActivity;"
++    method = "lambda$run$8"
++    proto = "()V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity$7;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 2
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity$7;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    invoke-virtual {v0}, Lio/mesalabs/unica/ota/OtaActivity;->lambda$run$8$io-mesalabs-unica-ota-OtaActivity()V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaActivity$8.smali b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$8.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$8.smali
+@@ -0,0 +1,50 @@
++.class public final synthetic Lio/mesalabs/unica/ota/OtaActivity$8;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/ota/OtaActivity;"
++    method = "lambda$run$9"
++    proto = "(Lio/mesalabs/unica/ota/OtaActivity$Work;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++.field public final synthetic f$1:Lio/mesalabs/unica/ota/OtaActivity$Work;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/ota/OtaActivity;Lio/mesalabs/unica/ota/OtaActivity$Work;)V
++    .registers 3
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity$8;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    iput-object p2, p0, Lio/mesalabs/unica/ota/OtaActivity$8;->f$1:Lio/mesalabs/unica/ota/OtaActivity$Work;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 3
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity$8;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    iget-object v1, p0, Lio/mesalabs/unica/ota/OtaActivity$8;->f$1:Lio/mesalabs/unica/ota/OtaActivity$Work;
++
++    invoke-virtual {v0, v1}, Lio/mesalabs/unica/ota/OtaActivity;->lambda$run$9$io-mesalabs-unica-ota-OtaActivity(Lio/mesalabs/unica/ota/OtaActivity$Work;)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaActivity$9.smali b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$9.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$9.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/ota/OtaActivity$9;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/content/DialogInterface$OnClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/ota/OtaActivity;"
++    method = "lambda$drawSteps$5"
++    proto = "(Landroid/content/DialogInterface;I)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity$9;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onClick(Landroid/content/DialogInterface;I)V
++    .registers 4
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity$9;->f$0:Lio/mesalabs/unica/ota/OtaActivity;
++
++    invoke-virtual {v0, p1, p2}, Lio/mesalabs/unica/ota/OtaActivity;->lambda$drawSteps$5$io-mesalabs-unica-ota-OtaActivity(Landroid/content/DialogInterface;I)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaActivity$Work.smali b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$Work.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaActivity$Work.smali
+@@ -0,0 +1,24 @@
++.class interface abstract Lio/mesalabs/unica/ota/OtaActivity$Work;
++.super Ljava/lang/Object;
++.source "OtaActivity.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Lio/mesalabs/unica/ota/OtaActivity;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x60a
++    name = "Work"
++.end annotation
++
++
++# virtual methods
++.method public abstract go()V
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaActivity.smali b/smali_classes4/io/mesalabs/unica/ota/OtaActivity.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaActivity.smali
+@@ -0,0 +1,2484 @@
++.class public final Lio/mesalabs/unica/ota/OtaActivity;
++.super Landroid/app/Activity;
++.source "OtaActivity.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/MemberClasses;
++    value = {
++        Lio/mesalabs/unica/ota/OtaActivity$Work;
++    }
++.end annotation
++
++
++# static fields
++.field private static final FOLDER:Ljava/lang/String; = "1AwB5M1gD24vCJm97u0CtZSdWzF0Vus7B"
++
++.field private static final REQUEST:Ljava/io/File;
++
++.field private static final ZIP:Ljava/io/File;
++
++
++# instance fields
++.field private final actions:Ljava/util/List;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/util/List<",
++            "Landroid/view/View;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++.field private busy:Z
++
++.field private m:Lio/mesalabs/unica/m3e/M3;
++
++.field private page:Landroid/widget/LinearLayout;
++
++.field private status:Landroid/widget/TextView;
++
++.field private steps:Landroid/widget/LinearLayout;
++
++.field private final worker:Ljava/util/concurrent/ExecutorService;
++
++
++# direct methods
++.method static constructor <clinit>()V
++    .registers 3
++
++    .line 31
++    new-instance v0, Ljava/io/File;
++
++    const-string v1, "/data/misc/unica_ota/request"
++
++    invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
++
++    sput-object v0, Lio/mesalabs/unica/ota/OtaActivity;->REQUEST:Ljava/io/File;
++
++    new-instance v0, Ljava/io/File;
++
++    sget-object v1, Lio/mesalabs/unica/ota/OtaActivity;->REQUEST:Ljava/io/File;
++
++    const-string v2, "update.zip"
++
++    invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
++
++    sput-object v0, Lio/mesalabs/unica/ota/OtaActivity;->ZIP:Ljava/io/File;
++
++    return-void
++.end method
++
++.method public constructor <init>()V
++    .registers 2
++
++    .line 7
++    invoke-direct {p0}, Landroid/app/Activity;-><init>()V
++
++    .line 32
++    invoke-static {}, Ljava/util/concurrent/Executors;->newSingleThreadExecutor()Ljava/util/concurrent/ExecutorService;
++
++    move-result-object v0
++
++    iput-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->worker:Ljava/util/concurrent/ExecutorService;
++
++    .line 34
++    new-instance v0, Ljava/util/ArrayList;
++
++    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
++
++    iput-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->actions:Ljava/util/List;
++
++    return-void
++.end method
++
++.method private copy(Ljava/io/InputStream;Ljava/io/OutputStream;)V
++    .registers 12
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 107
++    if-eqz p1, :cond_59
++
++    const/high16 v0, 0x100000
++
++    new-array v0, v0, [B
++
++    const-wide/16 v1, 0x0
++
++    move-wide v3, v1
++
++    :cond_9
++    :goto_9
++    invoke-virtual {p1, v0}, Ljava/io/InputStream;->read([B)I
++
++    move-result v5
++
++    const/4 v6, -0x1
++
++    if-eq v5, v6, :cond_58
++
++    int-to-long v6, v5
++
++    add-long/2addr v1, v6
++
++    const-wide v6, 0x400000000L
++
++    cmp-long v6, v1, v6
++
++    if-gtz v6, :cond_50
++
++    const/4 v6, 0x0
++
++    invoke-virtual {p2, v0, v6, v5}, Ljava/io/OutputStream;->write([BII)V
++
++    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
++
++    move-result-wide v5
++
++    sub-long/2addr v5, v3
++
++    const-wide/16 v7, 0x3e8
++
++    cmp-long v5, v5, v7
++
++    if-lez v5, :cond_9
++
++    new-instance v3, Ljava/lang/StringBuilder;
++
++    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v4, "Reading OTA: "
++
++    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v3
++
++    const-wide/32 v4, 0x100000
++
++    div-long v4, v1, v4
++
++    invoke-virtual {v3, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
++
++    move-result-object v3
++
++    const-string v4, " MiB"
++
++    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v3
++
++    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v3
++
++    invoke-direct {p0, v3}, Lio/mesalabs/unica/ota/OtaActivity;->show(Ljava/lang/String;)V
++
++    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
++
++    move-result-wide v3
++
++    goto :goto_9
++
++    :cond_50
++    new-instance p1, Ljava/io/IOException;
++
++    const-string p2, "Update exceeds size limit"
++
++    invoke-direct {p1, p2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw p1
++
++    :cond_58
++    return-void
++
++    :cond_59
++    new-instance p1, Ljava/io/IOException;
++
++    const-string p2, "Cannot open update"
++
++    invoke-direct {p1, p2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw p1
++.end method
++
++.method private dp(I)I
++    .registers 3
++
++    .line 35
++    int-to-float p1, p1
++
++    invoke-virtual {p0}, Lio/mesalabs/unica/ota/OtaActivity;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
++
++    move-result-object v0
++
++    iget v0, v0, Landroid/util/DisplayMetrics;->density:F
++
++    mul-float/2addr p1, v0
++
++    invoke-static {p1}, Ljava/lang/Math;->round(F)I
++
++    move-result p1
++
++    return p1
++.end method
++
++.method private drawSteps()V
++    .registers 10
++
++    .line 58
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->steps:Landroid/widget/LinearLayout;
++
++    invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
++
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->actions:Ljava/util/List;
++
++    invoke-interface {v0}, Ljava/util/List;->clear()V
++
++    .line 59
++    sget-object v0, Lio/mesalabs/unica/ota/OtaActivity;->ZIP:Ljava/io/File;
++
++    invoke-virtual {v0}, Ljava/io/File;->exists()Z
++
++    move-result v6
++
++    invoke-direct {p0}, Lio/mesalabs/unica/ota/OtaActivity;->matchedOta()Ljava/lang/String;
++
++    move-result-object v0
++
++    .line 60
++    if-eqz v0, :cond_17
++
++    goto :goto_19
++
++    :cond_17
++    const-string v0, "Open the release folder and download the update for this build"
++
++    :goto_19
++    move-object v4, v0
++
++    new-instance v8, Lio/mesalabs/unica/ota/OtaActivity$0;
++
++    invoke-direct {v8, p0}, Lio/mesalabs/unica/ota/OtaActivity$0;-><init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++
++    const/4 v2, 0x1
++
++    const-string v3, "Download the OTA"
++
++    const/4 v5, 0x0
++
++    const-string v7, "Open download folder"
++
++    move-object v1, p0
++
++    invoke-direct/range {v1 .. v8}, Lio/mesalabs/unica/ota/OtaActivity;->step(ILjava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/Runnable;)V
++
++    .line 61
++    xor-int/lit8 v5, v6, 0x1
++
++    new-instance v8, Lio/mesalabs/unica/ota/OtaActivity$1;
++
++    invoke-direct {v8, p0}, Lio/mesalabs/unica/ota/OtaActivity$1;-><init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++
++    const/4 v2, 0x2
++
++    const-string v3, "Select and verify"
++
++    const-string v4, "Checks the ZIP matches this build before anything changes"
++
++    const-string v7, "Select OTA ZIP"
++
++    move-object v1, p0
++
++    invoke-direct/range {v1 .. v8}, Lio/mesalabs/unica/ota/OtaActivity;->step(ILjava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/Runnable;)V
++
++    .line 62
++    new-instance v8, Lio/mesalabs/unica/ota/OtaActivity$2;
++
++    invoke-direct {v8, p0}, Lio/mesalabs/unica/ota/OtaActivity$2;-><init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++
++    const/4 v2, 0x3
++
++    const-string v3, "Install"
++
++    const-string v4, "Restarts into OrangeFox to install the verified update"
++
++    move v5, v6
++
++    const/4 v6, 0x0
++
++    const-string v7, "Install and reboot"
++
++    invoke-direct/range {v1 .. v8}, Lio/mesalabs/unica/ota/OtaActivity;->step(ILjava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/Runnable;)V
++
++    .line 63
++    iget-boolean v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->busy:Z
++
++    xor-int/lit8 v0, v0, 0x1
++
++    invoke-direct {p0, v0}, Lio/mesalabs/unica/ota/OtaActivity;->setActionsEnabled(Z)V
++
++    .line 64
++    return-void
++.end method
++
++.method private install()V
++    .registers 10
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 108
++    const-string v0, "UTF-8"
++
++    const-string v1, "Verifying OTA before reboot\u2026"
++
++    invoke-direct {p0, v1}, Lio/mesalabs/unica/ota/OtaActivity;->show(Ljava/lang/String;)V
++
++    sget-object v1, Lio/mesalabs/unica/ota/OtaActivity;->ZIP:Ljava/io/File;
++
++    invoke-static {v1}, Lio/mesalabs/unica/ota/OtaPackage;->verify(Ljava/io/File;)Lorg/json/JSONObject;
++
++    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
++
++    move-result-wide v1
++
++    invoke-static {v1, v2}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
++
++    move-result-object v1
++
++    new-instance v2, Ljava/io/FileOutputStream;
++
++    new-instance v3, Ljava/io/File;
++
++    sget-object v4, Lio/mesalabs/unica/ota/OtaActivity;->REQUEST:Ljava/io/File;
++
++    const-string v5, "id"
++
++    invoke-direct {v3, v4, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
++
++    invoke-direct {v2, v3}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
++
++    :try_start_22
++    invoke-virtual {v1, v0}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
++
++    move-result-object v3
++
++    invoke-virtual {v2, v3}, Ljava/io/FileOutputStream;->write([B)V
++
++    invoke-virtual {v2}, Ljava/io/FileOutputStream;->getFD()Ljava/io/FileDescriptor;
++
++    move-result-object v3
++
++    const/16 v4, 0x1a0
++
++    invoke-static {v3, v4}, Landroid/system/Os;->fchmod(Ljava/io/FileDescriptor;I)V
++
++    invoke-virtual {v2}, Ljava/io/FileOutputStream;->getFD()Ljava/io/FileDescriptor;
++
++    move-result-object v3
++
++    invoke-virtual {v3}, Ljava/io/FileDescriptor;->sync()V
++    :try_end_39
++    .catchall {:try_start_22 .. :try_end_39} :catchall_100
++
++    invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
++
++    .line 109
++    const-string v2, "android.os.SystemProperties"
++
++    invoke-static {v2}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
++
++    move-result-object v2
++
++    const/4 v3, 0x2
++
++    new-array v3, v3, [Ljava/lang/Class;
++
++    const/4 v4, 0x0
++
++    const-class v5, Ljava/lang/String;
++
++    aput-object v5, v3, v4
++
++    const-class v4, Ljava/lang/String;
++
++    const/4 v5, 0x1
++
++    aput-object v4, v3, v5
++
++    const-string v4, "set"
++
++    invoke-virtual {v2, v4, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v2
++
++    const-string v3, "sys.unica.ota.request"
++
++    filled-new-array {v3, v1}, [Ljava/lang/Object;
++
++    move-result-object v3
++
++    const/4 v4, 0x0
++
++    invoke-virtual {v2, v4, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    .line 110
++    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
++
++    move-result-wide v2
++
++    const-wide/32 v6, 0x927c0
++
++    add-long/2addr v2, v6
++
++    new-instance v4, Ljava/io/File;
++
++    const-string v6, "/data/misc/unica_ota/staged/response"
++
++    invoke-direct {v4, v6}, Ljava/io/File;-><init>(Ljava/lang/String;)V
++
++    :goto_6e
++    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
++
++    move-result-wide v6
++
++    cmp-long v6, v6, v2
++
++    if-gez v6, :cond_f8
++
++    invoke-virtual {v4}, Ljava/io/File;->exists()Z
++
++    move-result v6
++
++    if-eqz v6, :cond_f1
++
++    new-instance v6, Ljava/io/FileInputStream;
++
++    invoke-direct {v6, v4}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
++
++    :try_start_81
++    new-instance v7, Ljava/lang/String;
++
++    const/16 v8, 0x1000
++
++    invoke-static {v6, v8}, Lio/mesalabs/unica/ota/OtaPackage;->read(Ljava/io/InputStream;I)[B
++
++    move-result-object v8
++
++    invoke-direct {v7, v8, v0}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
++
++    invoke-virtual {v7}, Ljava/lang/String;->trim()Ljava/lang/String;
++
++    move-result-object v7
++    :try_end_90
++    .catchall {:try_start_81 .. :try_end_90} :catchall_e7
++
++    invoke-virtual {v6}, Ljava/io/InputStream;->close()V
++
++    new-instance v6, Ljava/lang/StringBuilder;
++
++    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v6, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v6
++
++    const-string v8, " "
++
++    invoke-virtual {v6, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v6
++
++    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v6
++
++    invoke-virtual {v7, v6}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++
++    move-result v6
++
++    if-eqz v6, :cond_f1
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    const-string v2, " ready"
++
++    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-virtual {v7, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_d8
++
++    const-string v0, "Rebooting into OrangeFox\u2026"
++
++    invoke-direct {p0, v0}, Lio/mesalabs/unica/ota/OtaActivity;->show(Ljava/lang/String;)V
++
++    const-string v0, "power"
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/ota/OtaActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/os/PowerManager;
++
++    const-string v1, "recovery"
++
++    invoke-virtual {v0, v1}, Landroid/os/PowerManager;->reboot(Ljava/lang/String;)V
++
++    return-void
++
++    :cond_d8
++    new-instance v0, Ljava/io/IOException;
++
++    invoke-virtual {v1}, Ljava/lang/String;->length()I
++
++    move-result v1
++
++    add-int/2addr v1, v5
++
++    invoke-virtual {v7, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw v0
++
++    :catchall_e7
++    move-exception v0
++
++    :try_start_e8
++    invoke-virtual {v6}, Ljava/io/InputStream;->close()V
++    :try_end_eb
++    .catchall {:try_start_e8 .. :try_end_eb} :catchall_ec
++
++    goto :goto_f0
++
++    :catchall_ec
++    move-exception v1
++
++    invoke-virtual {v0, v1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
++
++    :goto_f0
++    throw v0
++
++    :cond_f1
++    const-wide/16 v6, 0x3e8
++
++    invoke-static {v6, v7}, Ljava/lang/Thread;->sleep(J)V
++
++    goto/16 :goto_6e
++
++    :cond_f8
++    new-instance v0, Ljava/io/IOException;
++
++    const-string v1, "Recovery staging timed out. Do not reboot until the request is checked."
++
++    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw v0
++
++    .line 108
++    :catchall_100
++    move-exception v0
++
++    :try_start_101
++    invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
++    :try_end_104
++    .catchall {:try_start_101 .. :try_end_104} :catchall_105
++
++    goto :goto_109
++
++    :catchall_105
++    move-exception v1
++
++    invoke-virtual {v0, v1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
++
++    :goto_109
++    throw v0
++.end method
++
++.method static synthetic lambda$settingsRoot$0(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
++    .registers 6
++
++    .line 15
++    invoke-static {}, Landroid/view/WindowInsets$Type;->systemBars()I
++
++    move-result v0
++
++    invoke-static {}, Landroid/view/WindowInsets$Type;->displayCutout()I
++
++    move-result v1
++
++    or-int/2addr v0, v1
++
++    invoke-virtual {p1, v0}, Landroid/view/WindowInsets;->getInsets(I)Landroid/graphics/Insets;
++
++    move-result-object v0
++
++    .line 16
++    iget v1, v0, Landroid/graphics/Insets;->left:I
++
++    iget v2, v0, Landroid/graphics/Insets;->top:I
++
++    iget v3, v0, Landroid/graphics/Insets;->right:I
++
++    iget v0, v0, Landroid/graphics/Insets;->bottom:I
++
++    invoke-virtual {p0, v1, v2, v3, v0}, Landroid/view/View;->setPadding(IIII)V
++
++    return-object p1
++.end method
++
++.method private matchedOta()Ljava/lang/String;
++    .registers 5
++
++    .line 56
++    const/4 v0, 0x0
++
++    :try_start_1
++    const-string v1, "unica_dashboard"
++
++    const/4 v2, 0x0
++
++    invoke-virtual {p0, v1, v2}, Lio/mesalabs/unica/ota/OtaActivity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
++
++    move-result-object v1
++
++    const-string v2, "available"
++
++    const-string v3, "ota_state"
++
++    invoke-interface {v1, v3, v0}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v3
++
++    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_1c
++
++    const-string v2, "ota_file"
++
++    invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++    :try_end_1c
++    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1c} :catch_1d
++
++    :cond_1c
++    return-object v0
++
++    :catch_1d
++    move-exception v1
++
++    return-object v0
++.end method
++
++.method private openDownloadFolder()V
++    .registers 4
++
++    .line 102
++    new-instance v0, Landroid/content/Intent;
++
++    const-string v1, "https://un1ca-carbon.alri.dev/ota/dm1q.json"
++
++    invoke-static {v1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
++
++    move-result-object v1
++
++    const-string v2, "android.intent.action.VIEW"
++
++    invoke-direct {v0, v2, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
++
++    .line 103
++    const-string v1, "android.intent.category.BROWSABLE"
++
++    invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
++
++    .line 104
++    :try_start_12
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/ota/OtaActivity;->startActivity(Landroid/content/Intent;)V
++
++    const-string v0, "Download the latest OTA from the folder, then return here and select its ZIP."
++
++    invoke-direct {p0, v0}, Lio/mesalabs/unica/ota/OtaActivity;->show(Ljava/lang/String;)V
++    :try_end_1a
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_12 .. :try_end_1a} :catch_1b
++
++    .line 105
++    goto :goto_21
++
++    :catch_1b
++    move-exception v0
++
++    const-string v0, "No app can open the download folder. Install a browser, or select an OTA ZIP downloaded elsewhere."
++
++    invoke-direct {p0, v0}, Lio/mesalabs/unica/ota/OtaActivity;->show(Ljava/lang/String;)V
++
++    .line 106
++    :goto_21
++    return-void
++.end method
++
++.method private run(Lio/mesalabs/unica/ota/OtaActivity$Work;)V
++    .registers 4
++
++    .line 83
++    iget-boolean v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->busy:Z
++
++    if-eqz v0, :cond_5
++
++    return-void
++
++    :cond_5
++    const/4 v0, 0x1
++
++    iput-boolean v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->busy:Z
++
++    const/4 v0, 0x0
++
++    invoke-direct {p0, v0}, Lio/mesalabs/unica/ota/OtaActivity;->setActionsEnabled(Z)V
++
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->worker:Ljava/util/concurrent/ExecutorService;
++
++    new-instance v1, Lio/mesalabs/unica/ota/OtaActivity$8;
++
++    invoke-direct {v1, p0, p1}, Lio/mesalabs/unica/ota/OtaActivity$8;-><init>(Lio/mesalabs/unica/ota/OtaActivity;Lio/mesalabs/unica/ota/OtaActivity$Work;)V
++
++    invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
++
++    return-void
++.end method
++
++.method private selectZip(Landroid/net/Uri;)V
++    .registers 7
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 89
++    new-instance v0, Ljava/io/File;
++
++    sget-object v1, Lio/mesalabs/unica/ota/OtaActivity;->REQUEST:Ljava/io/File;
++
++    const-string v2, "local.part"
++
++    invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
++
++    const-string v1, "Opening selected OTA"
++
++    .line 91
++    :try_start_b
++    invoke-virtual {p0}, Lio/mesalabs/unica/ota/OtaActivity;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v2
++
++    invoke-virtual {v2, p1}, Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;
++
++    move-result-object p1
++    :try_end_13
++    .catch Ljava/lang/Exception; {:try_start_b .. :try_end_13} :catch_74
++    .catchall {:try_start_b .. :try_end_13} :catchall_72
++
++    .line 92
++    :try_start_13
++    const-string v1, "Creating OTA staging file"
++
++    .line 93
++    new-instance v2, Ljava/io/FileOutputStream;
++
++    invoke-direct {v2, v0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
++    :try_end_1a
++    .catchall {:try_start_13 .. :try_end_1a} :catchall_66
++
++    :try_start_1a
++    const-string v1, "Copying selected OTA"
++
++    invoke-direct {p0, p1, v2}, Lio/mesalabs/unica/ota/OtaActivity;->copy(Ljava/io/InputStream;Ljava/io/OutputStream;)V
++
++    invoke-virtual {v2}, Ljava/io/FileOutputStream;->getFD()Ljava/io/FileDescriptor;
++
++    move-result-object v3
++
++    const/16 v4, 0x1a0
++
++    invoke-static {v3, v4}, Landroid/system/Os;->fchmod(Ljava/io/FileDescriptor;I)V
++
++    invoke-virtual {v2}, Ljava/io/FileOutputStream;->getFD()Ljava/io/FileDescriptor;
++
++    move-result-object v3
++
++    invoke-virtual {v3}, Ljava/io/FileDescriptor;->sync()V
++    :try_end_2f
++    .catchall {:try_start_1a .. :try_end_2f} :catchall_5c
++
++    :try_start_2f
++    invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
++    :try_end_32
++    .catchall {:try_start_2f .. :try_end_32} :catchall_66
++
++    .line 94
++    if-eqz p1, :cond_37
++
++    :try_start_34
++    invoke-virtual {p1}, Ljava/io/InputStream;->close()V
++
++    .line 95
++    :cond_37
++    const-string v1, "Verifying selected OTA"
++
++    const-string p1, "Verifying selected OTA\u2026"
++
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/ota/OtaActivity;->show(Ljava/lang/String;)V
++
++    invoke-static {v0}, Lio/mesalabs/unica/ota/OtaPackage;->verify(Ljava/io/File;)Lorg/json/JSONObject;
++
++    .line 96
++    const-string v1, "Saving verified OTA"
++
++    sget-object p1, Lio/mesalabs/unica/ota/OtaActivity;->ZIP:Ljava/io/File;
++
++    invoke-virtual {v0, p1}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
++
++    move-result p1
++
++    if-eqz p1, :cond_54
++
++    .line 97
++    const-string p1, "OTA verified. Ready to install."
++
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/ota/OtaActivity;->show(Ljava/lang/String;)V
++    :try_end_50
++    .catch Ljava/lang/Exception; {:try_start_34 .. :try_end_50} :catch_74
++    .catchall {:try_start_34 .. :try_end_50} :catchall_72
++
++    .line 99
++    invoke-virtual {v0}, Ljava/io/File;->delete()Z
++
++    .line 100
++    return-void
++
++    .line 96
++    :cond_54
++    :try_start_54
++    new-instance p1, Ljava/io/IOException;
++
++    const-string v2, "Cannot save selected update"
++
++    invoke-direct {p1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw p1
++    :try_end_5c
++    .catch Ljava/lang/Exception; {:try_start_54 .. :try_end_5c} :catch_74
++    .catchall {:try_start_54 .. :try_end_5c} :catchall_72
++
++    .line 93
++    :catchall_5c
++    move-exception v3
++
++    :try_start_5d
++    invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
++    :try_end_60
++    .catchall {:try_start_5d .. :try_end_60} :catchall_61
++
++    goto :goto_65
++
++    :catchall_61
++    move-exception v2
++
++    :try_start_62
++    invoke-virtual {v3, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
++
++    :goto_65
++    throw v3
++    :try_end_66
++    .catchall {:try_start_62 .. :try_end_66} :catchall_66
++
++    .line 91
++    :catchall_66
++    move-exception v2
++
++    if-eqz p1, :cond_71
++
++    :try_start_69
++    invoke-virtual {p1}, Ljava/io/InputStream;->close()V
++    :try_end_6c
++    .catchall {:try_start_69 .. :try_end_6c} :catchall_6d
++
++    goto :goto_71
++
++    :catchall_6d
++    move-exception p1
++
++    :try_start_6e
++    invoke-virtual {v2, p1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
++
++    :cond_71
++    :goto_71
++    throw v2
++    :try_end_72
++    .catch Ljava/lang/Exception; {:try_start_6e .. :try_end_72} :catch_74
++    .catchall {:try_start_6e .. :try_end_72} :catchall_72
++
++    .line 99
++    :catchall_72
++    move-exception p1
++
++    goto :goto_a5
++
++    .line 98
++    :catch_74
++    move-exception p1
++
++    :try_start_75
++    new-instance v2, Ljava/io/IOException;
++
++    new-instance v3, Ljava/lang/StringBuilder;
++
++    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    const-string v3, ": "
++
++    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {p1}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
++
++    move-result-object v3
++
++    if-nez v3, :cond_95
++
++    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v3
++
++    invoke-virtual {v3}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
++
++    move-result-object v3
++
++    goto :goto_99
++
++    :cond_95
++    invoke-virtual {p1}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
++
++    move-result-object v3
++
++    :goto_99
++    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-direct {v2, v1, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
++
++    throw v2
++    :try_end_a5
++    .catchall {:try_start_75 .. :try_end_a5} :catchall_72
++
++    .line 99
++    :goto_a5
++    invoke-virtual {v0}, Ljava/io/File;->delete()Z
++
++    throw p1
++.end method
++
++.method private setActionsEnabled(Z)V
++    .registers 5
++
++    .line 82
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->actions:Ljava/util/List;
++
++    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v0
++
++    :goto_6
++    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_20
++
++    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Landroid/view/View;
++
++    invoke-virtual {v1, p1}, Landroid/view/View;->setEnabled(Z)V
++
++    if-eqz p1, :cond_1a
++
++    const/high16 v2, 0x3f800000    # 1.0f
++
++    goto :goto_1c
++
++    :cond_1a
++    const/high16 v2, 0x3f000000    # 0.5f
++
++    :goto_1c
++    invoke-virtual {v1, v2}, Landroid/view/View;->setAlpha(F)V
++
++    goto :goto_6
++
++    :cond_20
++    return-void
++.end method
++
++.method private settingsRoot(Ljava/lang/String;)Landroid/widget/LinearLayout;
++    .registers 11
++
++    .line 11
++    invoke-virtual {p0}, Lio/mesalabs/unica/ota/OtaActivity;->getActionBar()Landroid/app/ActionBar;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_d
++
++    invoke-virtual {p0}, Lio/mesalabs/unica/ota/OtaActivity;->getActionBar()Landroid/app/ActionBar;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/app/ActionBar;->hide()V
++
++    .line 12
++    :cond_d
++    invoke-virtual {p0}, Lio/mesalabs/unica/ota/OtaActivity;->getWindow()Landroid/view/Window;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    invoke-virtual {v0, v1}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
++
++    .line 13
++    new-instance v0, Landroid/widget/LinearLayout;
++
++    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    const/4 v2, 0x1
++
++    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
++
++    .line 14
++    new-instance v3, Lio/mesalabs/unica/ota/OtaActivity$4;
++
++    invoke-direct {v3}, Lio/mesalabs/unica/ota/OtaActivity$4;-><init>()V
++
++    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setOnApplyWindowInsetsListener(Landroid/view/View$OnApplyWindowInsetsListener;)V
++
++    .line 18
++    new-instance v3, Landroid/widget/LinearLayout;
++
++    invoke-direct {v3, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    const/16 v4, 0x10
++
++    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
++
++    .line 19
++    const/16 v4, 0x8
++
++    invoke-direct {p0, v4}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v4
++
++    const/4 v5, 0x4
++
++    invoke-direct {p0, v5}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v6
++
++    const/16 v7, 0x18
++
++    invoke-direct {p0, v7}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v7
++
++    invoke-direct {p0, v5}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v8
++
++    invoke-virtual {v3, v4, v6, v7, v8}, Landroid/widget/LinearLayout;->setPaddingRelative(IIII)V
++
++    const/16 v4, 0x40
++
++    invoke-direct {p0, v4}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v4
++
++    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
++
++    .line 20
++    iget-object v4, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    invoke-virtual {p0}, Lio/mesalabs/unica/ota/OtaActivity;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v6
++
++    invoke-virtual {v6}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
++
++    move-result-object v6
++
++    invoke-virtual {v6}, Landroid/content/res/Configuration;->getLayoutDirection()I
++
++    move-result v6
++
++    if-ne v6, v2, :cond_64
++
++    const-string v6, "\u203a"
++
++    goto :goto_66
++
++    :cond_64
++    const-string v6, "\u2039"
++
++    :goto_66
++    iget-object v7, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget v7, v7, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    const/high16 v8, 0x42100000    # 36.0f
++
++    invoke-virtual {v4, v6, v8, v7, v1}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v4
++
++    .line 21
++    const/16 v6, 0x11
++
++    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setGravity(I)V
++
++    const-string v6, "Navigate up"
++
++    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
++
++    invoke-virtual {v4, v2}, Landroid/widget/TextView;->setFocusable(Z)V
++
++    .line 22
++    new-instance v6, Landroid/util/TypedValue;
++
++    invoke-direct {v6}, Landroid/util/TypedValue;-><init>()V
++
++    .line 23
++    invoke-virtual {p0}, Lio/mesalabs/unica/ota/OtaActivity;->getTheme()Landroid/content/res/Resources$Theme;
++
++    move-result-object v7
++
++    const v8, 0x101045c
++
++    invoke-virtual {v7, v8, v6, v2}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
++
++    move-result v7
++
++    if-eqz v7, :cond_98
++
++    iget v7, v6, Landroid/util/TypedValue;->resourceId:I
++
++    if-eqz v7, :cond_98
++
++    iget v6, v6, Landroid/util/TypedValue;->resourceId:I
++
++    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setBackgroundResource(I)V
++
++    .line 24
++    :cond_98
++    new-instance v6, Lio/mesalabs/unica/ota/OtaActivity$5;
++
++    invoke-direct {v6, p0}, Lio/mesalabs/unica/ota/OtaActivity$5;-><init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++
++    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
++    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/16 v7, 0x30
++
++    invoke-direct {p0, v7}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v8
++
++    invoke-direct {p0, v7}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v7
++
++    invoke-direct {v6, v8, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {v3, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 25
++    iget-object v4, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v6, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget v6, v6, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    const/high16 v7, 0x41c00000    # 24.0f
++
++    invoke-virtual {v4, p1, v7, v6, v2}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object p1
++
++    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setAccessibilityHeading(Z)V
++
++    invoke-direct {p0, v5}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v2
++
++    invoke-virtual {p1, v2, v1, v1, v1}, Landroid/widget/TextView;->setPaddingRelative(IIII)V
++
++    .line 26
++    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/high16 v4, 0x3f800000    # 1.0f
++
++    const/4 v5, -0x2
++
++    invoke-direct {v2, v1, v5, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
++
++    invoke-virtual {v3, p1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/4 v1, -0x1
++
++    invoke-direct {p1, v1, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {v0, v3, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 27
++    return-object v0
++.end method
++
++.method private show(Ljava/lang/String;)V
++    .registers 3
++
++    .line 81
++    new-instance v0, Lio/mesalabs/unica/ota/OtaActivity$10;
++
++    invoke-direct {v0, p0, p1}, Lio/mesalabs/unica/ota/OtaActivity$10;-><init>(Lio/mesalabs/unica/ota/OtaActivity;Ljava/lang/String;)V
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/ota/OtaActivity;->runOnUiThread(Ljava/lang/Runnable;)V
++
++    return-void
++.end method
++
++.method private step(ILjava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/Runnable;)V
++    .registers 24
++
++    .line 67
++    move-object/from16 v0, p0
++
++    move/from16 v1, p1
++
++    move-object/from16 v2, p2
++
++    move-object/from16 v3, p6
++
++    move-object/from16 v4, p7
++
++    iget-object v5, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v6, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    if-eqz p4, :cond_13
++
++    iget v6, v6, Lio/mesalabs/unica/m3e/M3;->pc:I
++
++    goto :goto_15
++
++    :cond_13
++    iget v6, v6, Lio/mesalabs/unica/m3e/M3;->row:I
++
++    :goto_15
++    const/high16 v7, 0x41c00000    # 24.0f
++
++    invoke-virtual {v5, v6, v7}, Lio/mesalabs/unica/m3e/M3;->card(IF)Landroid/widget/LinearLayout;
++
++    move-result-object v5
++
++    const/16 v6, 0x10
++
++    invoke-direct {v0, v6}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v7
++
++    invoke-direct {v0, v6}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v8
++
++    invoke-direct {v0, v6}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v9
++
++    invoke-direct {v0, v6}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v6
++
++    invoke-virtual {v5, v7, v8, v9, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
++
++    iget-object v6, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v7, v0, Lio/mesalabs/unica/ota/OtaActivity;->steps:Landroid/widget/LinearLayout;
++
++    const/4 v8, 0x0
++
++    const/4 v9, 0x1
++
++    if-ne v1, v9, :cond_3a
++
++    move v10, v8
++
++    goto :goto_3c
++
++    :cond_3a
++    const/16 v10, 0x8
++
++    :goto_3c
++    invoke-virtual {v6, v7, v5, v10}, Lio/mesalabs/unica/m3e/M3;->stack(Landroid/view/ViewGroup;Landroid/view/View;I)Landroid/view/View;
++
++    .line 68
++    iget-object v6, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    if-eqz p4, :cond_46
++
++    iget v6, v6, Lio/mesalabs/unica/m3e/M3;->onPc:I
++
++    goto :goto_48
++
++    :cond_46
++    iget v6, v6, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    .line 69
++    :goto_48
++    new-instance v7, Landroid/widget/FrameLayout;
++
++    invoke-direct {v7, v0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
++
++    .line 70
++    nop
++
++    .line 71
++    iget-object v10, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    .line 70
++    const/4 v11, 0x2
++
++    const/16 v12, 0x11
++
++    const/high16 v13, 0x41900000    # 18.0f
++
++    if-eqz p5, :cond_83
++
++    iget-object v14, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget v14, v14, Lio/mesalabs/unica/m3e/M3;->okc:I
++
++    invoke-virtual {v10, v14, v13}, Lio/mesalabs/unica/m3e/M3;->shape(IF)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object v10
++
++    invoke-virtual {v7, v10}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    iget-object v10, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v13, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget v13, v13, Lio/mesalabs/unica/m3e/M3;->onOkc:I
++
++    const/high16 v14, 0x41a00000    # 20.0f
++
++    const-string v15, "check"
++
++    invoke-virtual {v10, v15, v13, v14}, Lio/mesalabs/unica/m3e/M3;->iconView(Ljava/lang/String;IF)Landroid/widget/ImageView;
++
++    move-result-object v10
++
++    new-instance v13, Landroid/widget/FrameLayout$LayoutParams;
++
++    const/16 v14, 0x14
++
++    invoke-direct {v0, v14}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v15
++
++    invoke-direct {v0, v14}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v14
++
++    invoke-direct {v13, v15, v14, v12}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
++
++    invoke-virtual {v7, v10, v13}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    goto :goto_c7
++
++    .line 71
++    :cond_83
++    invoke-static {v1}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
++
++    move-result-object v14
++
++    iget-object v15, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    if-eqz p4, :cond_8e
++
++    iget v15, v15, Lio/mesalabs/unica/m3e/M3;->onPrimary:I
++
++    goto :goto_90
++
++    :cond_8e
++    iget v15, v15, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    :goto_90
++    const/high16 v13, 0x41700000    # 15.0f
++
++    invoke-virtual {v10, v14, v13, v15, v9}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v10
++
++    invoke-virtual {v10, v12}, Landroid/widget/TextView;->setGravity(I)V
++
++    new-instance v12, Landroid/widget/FrameLayout$LayoutParams;
++
++    const/4 v13, -0x1
++
++    invoke-direct {v12, v13, v13}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {v7, v10, v12}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 72
++    iget-object v10, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    if-eqz p4, :cond_ab
++
++    iget-object v12, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget v12, v12, Lio/mesalabs/unica/m3e/M3;->primary:I
++
++    goto :goto_ac
++
++    :cond_ab
++    move v12, v8
++
++    :goto_ac
++    if-eqz p4, :cond_b1
++
++    const/high16 v13, 0x41400000    # 12.0f
++
++    goto :goto_b3
++
++    :cond_b1
++    const/high16 v13, 0x41900000    # 18.0f
++
++    :goto_b3
++    invoke-virtual {v10, v12, v13}, Lio/mesalabs/unica/m3e/M3;->shape(IF)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object v10
++
++    if-nez p4, :cond_c4
++
++    invoke-direct {v0, v11}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v12
++
++    iget-object v13, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget v13, v13, Lio/mesalabs/unica/m3e/M3;->outVar:I
++
++    invoke-virtual {v10, v12, v13}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
++
++    :cond_c4
++    invoke-virtual {v7, v10}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    .line 73
++    :goto_c7
++    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/16 v12, 0x24
++
++    invoke-direct {v0, v12}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v13
++
++    invoke-direct {v0, v12}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v12
++
++    invoke-direct {v10, v13, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {v7, v10}, Landroid/widget/FrameLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 74
++    new-instance v10, Landroid/widget/LinearLayout;
++
++    invoke-direct {v10, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    invoke-virtual {v10, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
++
++    iget-object v12, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    const/high16 v13, 0x41880000    # 17.0f
++
++    invoke-virtual {v12, v2, v13, v6, v9}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v6
++
++    invoke-virtual {v10, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    iget-object v6, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v12, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    if-eqz p4, :cond_f5
++
++    iget v12, v12, Lio/mesalabs/unica/m3e/M3;->onPc:I
++
++    goto :goto_f7
++
++    :cond_f5
++    iget v12, v12, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    :goto_f7
++    const/high16 v13, 0x41600000    # 14.0f
++
++    move-object/from16 v14, p3
++
++    invoke-virtual {v6, v14, v13, v12, v8}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v6
++
++    invoke-virtual {v10, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 75
++    iget-object v6, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    new-array v11, v11, [Landroid/view/View;
++
++    aput-object v7, v11, v8
++
++    aput-object v10, v11, v9
++
++    const/16 v7, 0xe
++
++    invoke-virtual {v6, v7, v11}, Lio/mesalabs/unica/m3e/M3;->line(I[Landroid/view/View;)Landroid/widget/LinearLayout;
++
++    move-result-object v6
++
++    invoke-virtual {v10}, Landroid/widget/LinearLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
++
++    move-result-object v7
++
++    check-cast v7, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/high16 v11, 0x3f800000    # 1.0f
++
++    iput v11, v7, Landroid/widget/LinearLayout$LayoutParams;->weight:F
++
++    invoke-virtual {v10}, Landroid/widget/LinearLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
++
++    move-result-object v7
++
++    iput v8, v7, Landroid/view/ViewGroup$LayoutParams;->width:I
++
++    invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 76
++    iget-object v6, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    if-eqz p4, :cond_12c
++
++    invoke-virtual {v6, v3, v8, v9, v4}, Lio/mesalabs/unica/m3e/M3;->button(Ljava/lang/String;IZLjava/lang/Runnable;)Landroid/widget/TextView;
++
++    move-result-object v3
++
++    goto :goto_130
++
++    :cond_12c
++    invoke-virtual {v6, v3, v9, v8, v4}, Lio/mesalabs/unica/m3e/M3;->button(Ljava/lang/String;IZLjava/lang/Runnable;)Landroid/widget/TextView;
++
++    move-result-object v3
++
++    .line 77
++    :goto_130
++    iget-object v4, v0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    const/16 v6, 0xc
++
++    invoke-virtual {v4, v5, v3, v6}, Lio/mesalabs/unica/m3e/M3;->stack(Landroid/view/ViewGroup;Landroid/view/View;I)Landroid/view/View;
++
++    iget-object v0, v0, Lio/mesalabs/unica/ota/OtaActivity;->actions:Ljava/util/List;
++
++    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    .line 78
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v3, "Step "
++
++    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    const-string v1, ", "
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    if-eqz p5, :cond_15a
++
++    const-string v1, ", done"
++
++    goto :goto_161
++
++    :cond_15a
++    if-eqz p4, :cond_15f
++
++    const-string v1, ", current step"
++
++    goto :goto_161
++
++    :cond_15f
++    const-string v1, ""
++
++    :goto_161
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-virtual {v5, v0}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
++
++    .line 79
++    return-void
++.end method
++
++
++# virtual methods
++.method synthetic lambda$drawSteps$2$io-mesalabs-unica-ota-OtaActivity()V
++    .registers 1
++
++    .line 60
++    invoke-direct {p0}, Lio/mesalabs/unica/ota/OtaActivity;->openDownloadFolder()V
++
++    return-void
++.end method
++
++.method synthetic lambda$drawSteps$3$io-mesalabs-unica-ota-OtaActivity()V
++    .registers 3
++
++    .line 61
++    new-instance v0, Landroid/content/Intent;
++
++    const-string v1, "android.intent.action.OPEN_DOCUMENT"
++
++    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
++
++    const-string v1, "application/zip"
++
++    invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
++
++    move-result-object v0
++
++    const-string v1, "android.intent.category.OPENABLE"
++
++    invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
++
++    move-result-object v0
++
++    const/4 v1, 0x1
++
++    invoke-virtual {p0, v0, v1}, Lio/mesalabs/unica/ota/OtaActivity;->startActivityForResult(Landroid/content/Intent;I)V
++
++    return-void
++.end method
++
++.method synthetic lambda$drawSteps$4$io-mesalabs-unica-ota-OtaActivity()V
++    .registers 1
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 62
++    invoke-direct {p0}, Lio/mesalabs/unica/ota/OtaActivity;->install()V
++
++    return-void
++.end method
++
++.method synthetic lambda$drawSteps$5$io-mesalabs-unica-ota-OtaActivity(Landroid/content/DialogInterface;I)V
++    .registers 3
++
++    .line 62
++    new-instance p1, Lio/mesalabs/unica/ota/OtaActivity$6;
++
++    invoke-direct {p1, p0}, Lio/mesalabs/unica/ota/OtaActivity$6;-><init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/ota/OtaActivity;->run(Lio/mesalabs/unica/ota/OtaActivity$Work;)V
++
++    return-void
++.end method
++
++.method synthetic lambda$drawSteps$6$io-mesalabs-unica-ota-OtaActivity()V
++    .registers 4
++
++    .line 62
++    sget-object v0, Lio/mesalabs/unica/ota/OtaActivity;->ZIP:Ljava/io/File;
++
++    invoke-virtual {v0}, Ljava/io/File;->exists()Z
++
++    move-result v0
++
++    if-nez v0, :cond_e
++
++    const-string v0, "Select the downloaded OTA ZIP first."
++
++    invoke-direct {p0, v0}, Lio/mesalabs/unica/ota/OtaActivity;->show(Ljava/lang/String;)V
++
++    return-void
++
++    :cond_e
++    new-instance v0, Landroid/app/AlertDialog$Builder;
++
++    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
++
++    const-string v1, "Install OTA update?"
++
++    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
++
++    move-result-object v0
++
++    const-string v1, "The phone will restart into OrangeFox. Press Volume Down during its initial 5-second countdown to cancel."
++
++    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
++
++    move-result-object v0
++
++    const-string v1, "Cancel"
++
++    const/4 v2, 0x0
++
++    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
++
++    move-result-object v0
++
++    new-instance v1, Lio/mesalabs/unica/ota/OtaActivity$9;
++
++    invoke-direct {v1, p0}, Lio/mesalabs/unica/ota/OtaActivity$9;-><init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++
++    const-string v2, "Install"
++
++    invoke-virtual {v0, v2, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
++
++    return-void
++.end method
++
++.method synthetic lambda$onActivityResult$10$io-mesalabs-unica-ota-OtaActivity(Landroid/net/Uri;)V
++    .registers 2
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 87
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/ota/OtaActivity;->selectZip(Landroid/net/Uri;)V
++
++    return-void
++.end method
++
++.method synthetic lambda$run$8$io-mesalabs-unica-ota-OtaActivity()V
++    .registers 2
++
++    .line 83
++    const/4 v0, 0x0
++
++    iput-boolean v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->busy:Z
++
++    invoke-virtual {p0}, Lio/mesalabs/unica/ota/OtaActivity;->isDestroyed()Z
++
++    move-result v0
++
++    if-nez v0, :cond_c
++
++    invoke-direct {p0}, Lio/mesalabs/unica/ota/OtaActivity;->drawSteps()V
++
++    :cond_c
++    return-void
++.end method
++
++.method synthetic lambda$run$9$io-mesalabs-unica-ota-OtaActivity(Lio/mesalabs/unica/ota/OtaActivity$Work;)V
++    .registers 4
++
++    .line 83
++    const-string v0, "Update operation failed"
++
++    :try_start_2
++    invoke-interface {p1}, Lio/mesalabs/unica/ota/OtaActivity$Work;->go()V
++    :try_end_5
++    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_5} :catch_10
++    .catchall {:try_start_2 .. :try_end_5} :catchall_e
++
++    new-instance p1, Lio/mesalabs/unica/ota/OtaActivity$7;
++
++    invoke-direct {p1, p0}, Lio/mesalabs/unica/ota/OtaActivity$7;-><init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++
++    :goto_a
++    invoke-virtual {p0, p1}, Lio/mesalabs/unica/ota/OtaActivity;->runOnUiThread(Ljava/lang/Runnable;)V
++
++    goto :goto_2a
++
++    :catchall_e
++    move-exception p1
++
++    goto :goto_2b
++
++    :catch_10
++    move-exception p1
++
++    :try_start_11
++    const-string v1, "UnicaOTA"
++
++    invoke-static {v1, v0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    invoke-virtual {p1}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
++
++    move-result-object v1
++
++    if-nez v1, :cond_1d
++
++    goto :goto_21
++
++    :cond_1d
++    invoke-virtual {p1}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
++
++    move-result-object v0
++
++    :goto_21
++    invoke-direct {p0, v0}, Lio/mesalabs/unica/ota/OtaActivity;->show(Ljava/lang/String;)V
++    :try_end_24
++    .catchall {:try_start_11 .. :try_end_24} :catchall_e
++
++    new-instance p1, Lio/mesalabs/unica/ota/OtaActivity$7;
++
++    invoke-direct {p1, p0}, Lio/mesalabs/unica/ota/OtaActivity$7;-><init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++
++    goto :goto_a
++
++    :goto_2a
++    return-void
++
++    :goto_2b
++    new-instance v0, Lio/mesalabs/unica/ota/OtaActivity$7;
++
++    invoke-direct {v0, p0}, Lio/mesalabs/unica/ota/OtaActivity$7;-><init>(Lio/mesalabs/unica/ota/OtaActivity;)V
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/ota/OtaActivity;->runOnUiThread(Ljava/lang/Runnable;)V
++
++    throw p1
++.end method
++
++.method synthetic lambda$settingsRoot$1$io-mesalabs-unica-ota-OtaActivity(Landroid/view/View;)V
++    .registers 2
++
++    .line 24
++    invoke-virtual {p0}, Lio/mesalabs/unica/ota/OtaActivity;->onBackPressed()V
++
++    return-void
++.end method
++
++.method synthetic lambda$show$7$io-mesalabs-unica-ota-OtaActivity(Ljava/lang/String;)V
++    .registers 3
++
++    .line 81
++    invoke-virtual {p0}, Lio/mesalabs/unica/ota/OtaActivity;->isFinishing()Z
++
++    move-result v0
++
++    if-nez v0, :cond_b
++
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->status:Landroid/widget/TextView;
++
++    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++
++    :cond_b
++    return-void
++.end method
++
++.method protected onActivityResult(IILandroid/content/Intent;)V
++    .registers 5
++
++    .line 87
++    invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
++
++    const/4 v0, 0x1
++
++    if-ne p1, v0, :cond_17
++
++    const/4 p1, -0x1
++
++    if-ne p2, p1, :cond_17
++
++    if-eqz p3, :cond_17
++
++    invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
++
++    move-result-object p1
++
++    new-instance p2, Lio/mesalabs/unica/ota/OtaActivity$3;
++
++    invoke-direct {p2, p0, p1}, Lio/mesalabs/unica/ota/OtaActivity$3;-><init>(Lio/mesalabs/unica/ota/OtaActivity;Landroid/net/Uri;)V
++
++    invoke-direct {p0, p2}, Lio/mesalabs/unica/ota/OtaActivity;->run(Lio/mesalabs/unica/ota/OtaActivity$Work;)V
++
++    :cond_17
++    return-void
++.end method
++
++.method public onBackPressed()V
++    .registers 3
++
++    .line 85
++    iget-boolean v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->busy:Z
++
++    if-eqz v0, :cond_f
++
++    const-string v0, "Wait for the update operation to finish"
++
++    const/4 v1, 0x0
++
++    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
++
++    goto :goto_12
++
++    :cond_f
++    invoke-super {p0}, Landroid/app/Activity;->onBackPressed()V
++
++    :goto_12
++    return-void
++.end method
++
++.method public onCreate(Landroid/os/Bundle;)V
++    .registers 10
++
++    .line 36
++    invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
++
++    const-string p1, "OTA Update"
++
++    invoke-virtual {p0, p1}, Lio/mesalabs/unica/ota/OtaActivity;->setTitle(Ljava/lang/CharSequence;)V
++
++    new-instance p1, Lio/mesalabs/unica/m3e/M3;
++
++    invoke-direct {p1, p0}, Lio/mesalabs/unica/m3e/M3;-><init>(Landroid/app/Activity;)V
++
++    iput-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    .line 37
++    const-string p1, "OTA update"
++
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/ota/OtaActivity;->settingsRoot(Ljava/lang/String;)Landroid/widget/LinearLayout;
++
++    move-result-object p1
++
++    invoke-virtual {p0, p1}, Lio/mesalabs/unica/ota/OtaActivity;->setContentView(Landroid/view/View;)V
++
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    invoke-virtual {v0}, Lio/mesalabs/unica/m3e/M3;->applyWindow()V
++
++    .line 38
++    new-instance v0, Landroid/widget/ScrollView;
++
++    invoke-direct {v0, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
++
++    const/4 v1, 0x1
++
++    invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->setFillViewport(Z)V
++
++    const/4 v2, 0x0
++
++    invoke-virtual {v0, v2}, Landroid/widget/ScrollView;->setClipToPadding(Z)V
++
++    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/4 v4, -0x1
++
++    const/high16 v5, 0x3f800000    # 1.0f
++
++    invoke-direct {v3, v4, v2, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
++
++    invoke-virtual {p1, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 39
++    new-instance p1, Landroid/widget/LinearLayout;
++
++    invoke-direct {p1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    iput-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity;->page:Landroid/widget/LinearLayout;
++
++    iget-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity;->page:Landroid/widget/LinearLayout;
++
++    invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
++
++    iget-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity;->page:Landroid/widget/LinearLayout;
++
++    const/16 v3, 0xc
++
++    invoke-direct {p0, v3}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v4
++
++    const/16 v5, 0x8
++
++    invoke-direct {p0, v5}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v6
++
++    invoke-direct {p0, v3}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v3
++
++    const/16 v7, 0x1c
++
++    invoke-direct {p0, v7}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v7
++
++    invoke-virtual {p1, v4, v6, v3, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
++
++    iget-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity;->page:Landroid/widget/LinearLayout;
++
++    invoke-virtual {v0, p1}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
++
++    .line 41
++    iget-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget v0, v0, Lio/mesalabs/unica/m3e/M3;->row:I
++
++    const/high16 v3, 0x41e00000    # 28.0f
++
++    invoke-virtual {p1, v0, v3}, Lio/mesalabs/unica/m3e/M3;->card(IF)Landroid/widget/LinearLayout;
++
++    move-result-object p1
++
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->page:Landroid/widget/LinearLayout;
++
++    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 42
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v3, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget v3, v3, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    const-string v4, "Installed software"
++
++    const/high16 v6, 0x41500000    # 13.0f
++
++    invoke-virtual {v0, v4, v6, v3, v2}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v0
++
++    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 43
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v3, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget v3, v3, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    const-string v4, ""
++
++    const/high16 v7, 0x41900000    # 18.0f
++
++    invoke-virtual {v0, v4, v7, v3, v1}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v0
++
++    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 44
++    iget-object v3, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v7, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget v7, v7, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    invoke-virtual {v3, v4, v6, v7, v2}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v2
++
++    invoke-virtual {p1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 46
++    iget-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v3, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget v3, v3, Lio/mesalabs/unica/m3e/M3;->pc:I
++
++    const/high16 v4, 0x41a00000    # 20.0f
++
++    invoke-virtual {p1, v3, v4}, Lio/mesalabs/unica/m3e/M3;->card(IF)Landroid/widget/LinearLayout;
++
++    move-result-object p1
++
++    const/16 v3, 0x10
++
++    invoke-direct {p0, v3}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v4
++
++    const/16 v6, 0xe
++
++    invoke-direct {p0, v6}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v7
++
++    invoke-direct {p0, v3}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v3
++
++    invoke-direct {p0, v6}, Lio/mesalabs/unica/ota/OtaActivity;->dp(I)I
++
++    move-result v6
++
++    invoke-virtual {p1, v4, v7, v3, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
++
++    iget-object v3, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v4, p0, Lio/mesalabs/unica/ota/OtaActivity;->page:Landroid/widget/LinearLayout;
++
++    invoke-virtual {v3, v4, p1, v5}, Lio/mesalabs/unica/m3e/M3;->stack(Landroid/view/ViewGroup;Landroid/view/View;I)Landroid/view/View;
++
++    .line 47
++    iget-object v3, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v4, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget v4, v4, Lio/mesalabs/unica/m3e/M3;->onPc:I
++
++    const-string v5, "Select an OTA ZIP to check for an update."
++
++    const/high16 v6, 0x41600000    # 14.0f
++
++    invoke-virtual {v3, v5, v6, v4, v1}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v3
++
++    iput-object v3, p0, Lio/mesalabs/unica/ota/OtaActivity;->status:Landroid/widget/TextView;
++
++    iget-object v3, p0, Lio/mesalabs/unica/ota/OtaActivity;->status:Landroid/widget/TextView;
++
++    invoke-virtual {v3, v1}, Landroid/widget/TextView;->setAccessibilityLiveRegion(I)V
++
++    iget-object v3, p0, Lio/mesalabs/unica/ota/OtaActivity;->status:Landroid/widget/TextView;
++
++    invoke-virtual {p1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 48
++    iget-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v3, p0, Lio/mesalabs/unica/ota/OtaActivity;->page:Landroid/widget/LinearLayout;
++
++    const-string v4, "Steps"
++
++    invoke-virtual {p1, v3, v4}, Lio/mesalabs/unica/m3e/M3;->header(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/widget/TextView;
++
++    new-instance p1, Landroid/widget/LinearLayout;
++
++    invoke-direct {p1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    iput-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity;->steps:Landroid/widget/LinearLayout;
++
++    iget-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity;->steps:Landroid/widget/LinearLayout;
++
++    invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
++
++    iget-object p1, p0, Lio/mesalabs/unica/ota/OtaActivity;->page:Landroid/widget/LinearLayout;
++
++    iget-object v1, p0, Lio/mesalabs/unica/ota/OtaActivity;->steps:Landroid/widget/LinearLayout;
++
++    invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 49
++    invoke-direct {p0}, Lio/mesalabs/unica/ota/OtaActivity;->drawSteps()V
++
++    .line 50
++    :try_start_104
++    const-string p1, "ro.unica.version"
++
++    invoke-static {p1}, Lio/mesalabs/unica/ota/OtaPackage;->prop(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++
++    new-instance p1, Ljava/lang/StringBuilder;
++
++    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v0, "Release: "
++
++    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    const-string v0, "ro.unica.timestamp"
++
++    invoke-static {v0}, Lio/mesalabs/unica/ota/OtaPackage;->prop(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-virtual {v2, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++
++    .line 51
++    new-instance p1, Ljava/io/File;
++
++    const-string v0, "/data/misc/unica_ota/staged/result"
++
++    invoke-direct {p1, v0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {p1}, Ljava/io/File;->exists()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_16c
++
++    new-instance v0, Ljava/io/FileInputStream;
++
++    invoke-direct {v0, p1}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
++    :try_end_13b
++    .catch Ljava/lang/Exception; {:try_start_104 .. :try_end_13b} :catch_16d
++
++    :try_start_13b
++    new-instance p1, Ljava/lang/StringBuilder;
++
++    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "Last installation: "
++
++    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    new-instance v1, Ljava/lang/String;
++
++    const/16 v2, 0x1000
++
++    invoke-static {v0, v2}, Lio/mesalabs/unica/ota/OtaPackage;->read(Ljava/io/InputStream;I)[B
++
++    move-result-object v2
++
++    const-string v3, "UTF-8"
++
++    invoke-direct {v1, v2, v3}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
++
++    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/ota/OtaActivity;->show(Ljava/lang/String;)V
++    :try_end_15e
++    .catchall {:try_start_13b .. :try_end_15e} :catchall_162
++
++    :try_start_15e
++    invoke-virtual {v0}, Ljava/io/InputStream;->close()V
++    :try_end_161
++    .catch Ljava/lang/Exception; {:try_start_15e .. :try_end_161} :catch_16d
++
++    goto :goto_16c
++
++    :catchall_162
++    move-exception p1
++
++    :try_start_163
++    invoke-virtual {v0}, Ljava/io/InputStream;->close()V
++    :try_end_166
++    .catchall {:try_start_163 .. :try_end_166} :catchall_167
++
++    goto :goto_16b
++
++    :catchall_167
++    move-exception v0
++
++    :try_start_168
++    invoke-virtual {p1, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
++
++    :goto_16b
++    throw p1
++    :try_end_16c
++    .catch Ljava/lang/Exception; {:try_start_168 .. :try_end_16c} :catch_16d
++
++    .line 52
++    :cond_16c
++    :goto_16c
++    goto :goto_188
++
++    :catch_16d
++    move-exception p1
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "Updater setup: "
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {p1}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/ota/OtaActivity;->show(Ljava/lang/String;)V
++
++    .line 53
++    :goto_188
++    return-void
++.end method
++
++.method protected onDestroy()V
++    .registers 2
++
++    .line 86
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->worker:Ljava/util/concurrent/ExecutorService;
++
++    invoke-interface {v0}, Ljava/util/concurrent/ExecutorService;->shutdown()V
++
++    invoke-super {p0}, Landroid/app/Activity;->onDestroy()V
++
++    return-void
++.end method
++
++.method public onOptionsItemSelected(Landroid/view/MenuItem;)Z
++    .registers 4
++
++    .line 84
++    invoke-interface {p1}, Landroid/view/MenuItem;->getItemId()I
++
++    move-result v0
++
++    const v1, 0x102002c
++
++    if-ne v0, v1, :cond_12
++
++    iget-boolean p1, p0, Lio/mesalabs/unica/ota/OtaActivity;->busy:Z
++
++    if-nez p1, :cond_10
++
++    invoke-virtual {p0}, Lio/mesalabs/unica/ota/OtaActivity;->finish()V
++
++    :cond_10
++    const/4 p1, 0x1
++
++    return p1
++
++    :cond_12
++    invoke-super {p0, p1}, Landroid/app/Activity;->onOptionsItemSelected(Landroid/view/MenuItem;)Z
++
++    move-result p1
++
++    return p1
++.end method
++
++.method protected onResume()V
++    .registers 2
++
++    .line 54
++    invoke-super {p0}, Landroid/app/Activity;->onResume()V
++
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    if-eqz v0, :cond_c
++
++    iget-object v0, p0, Lio/mesalabs/unica/ota/OtaActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    invoke-virtual {v0}, Lio/mesalabs/unica/m3e/M3;->applyWindow()V
++
++    :cond_c
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaPackage.smali b/smali_classes4/io/mesalabs/unica/ota/OtaPackage.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaPackage.smali
+@@ -0,0 +1,793 @@
++.class final Lio/mesalabs/unica/ota/OtaPackage;
++.super Ljava/lang/Object;
++.source "OtaPackage.java"
++
++
++# direct methods
++.method constructor <init>()V
++    .registers 1
++
++    .line 11
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method static compatible(Lorg/json/JSONObject;)V
++    .registers 5
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 32
++    const-string v0, "ro.unica.device"
++
++    invoke-static {v0}, Lio/mesalabs/unica/ota/OtaPackage;->prop(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "ro.unica.timestamp"
++
++    invoke-static {v1}, Lio/mesalabs/unica/ota/OtaPackage;->prop(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v1
++
++    const-string v2, "base_timestamp"
++
++    invoke-virtual {p0, v2}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v2
++
++    const-string v3, "target_timestamp"
++
++    invoke-virtual {p0, v3}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {v0, v1, v2, p0}, Lio/mesalabs/unica/ota/OtaRules;->compatible(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++
++    .line 33
++    return-void
++.end method
++
++.method static hash(Ljava/io/InputStream;)Ljava/lang/String;
++    .registers 7
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 28
++    const-string v0, "SHA-256"
++
++    invoke-static {v0}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
++
++    move-result-object v0
++
++    const/high16 v1, 0x100000
++
++    new-array v1, v1, [B
++
++    :goto_a
++    invoke-virtual {p0, v1}, Ljava/io/InputStream;->read([B)I
++
++    move-result v2
++
++    const/4 v3, -0x1
++
++    const/4 v4, 0x0
++
++    if-eq v2, v3, :cond_16
++
++    invoke-virtual {v0, v1, v4, v2}, Ljava/security/MessageDigest;->update([BII)V
++
++    goto :goto_a
++
++    .line 29
++    :cond_16
++    new-instance p0, Ljava/lang/StringBuilder;
++
++    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v0}, Ljava/security/MessageDigest;->digest()[B
++
++    move-result-object v0
++
++    array-length v1, v0
++
++    :goto_20
++    if-ge v4, v1, :cond_3c
++
++    aget-byte v2, v0, v4
++
++    sget-object v3, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    and-int/lit16 v2, v2, 0xff
++
++    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v2
++
++    filled-new-array {v2}, [Ljava/lang/Object;
++
++    move-result-object v2
++
++    const-string v5, "%02x"
++
++    invoke-static {v3, v5, v2}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object v2
++
++    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    add-int/lit8 v4, v4, 0x1
++
++    goto :goto_20
++
++    :cond_3c
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method static prop(Ljava/lang/String;)Ljava/lang/String;
++    .registers 5
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 12
++    const-string v0, "android.os.SystemProperties"
++
++    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
++
++    move-result-object v0
++
++    const/4 v1, 0x1
++
++    new-array v1, v1, [Ljava/lang/Class;
++
++    const/4 v2, 0x0
++
++    const-class v3, Ljava/lang/String;
++
++    aput-object v3, v1, v2
++
++    const-string v2, "get"
++
++    invoke-virtual {v0, v2, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    filled-new-array {p0}, [Ljava/lang/Object;
++
++    move-result-object p0
++
++    invoke-virtual {v0, v1, p0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    check-cast p0, Ljava/lang/String;
++
++    return-object p0
++.end method
++
++.method static read(Ljava/io/InputStream;I)[B
++    .registers 6
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 24
++    new-instance v0, Ljava/io/ByteArrayOutputStream;
++
++    invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
++
++    const/16 v1, 0x2000
++
++    new-array v1, v1, [B
++
++    .line 25
++    :goto_9
++    invoke-virtual {p0, v1}, Ljava/io/InputStream;->read([B)I
++
++    move-result v2
++
++    const/4 v3, -0x1
++
++    if-eq v2, v3, :cond_24
++
++    invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->size()I
++
++    move-result v3
++
++    add-int/2addr v3, v2
++
++    if-gt v3, p1, :cond_1c
++
++    const/4 v3, 0x0
++
++    invoke-virtual {v0, v1, v3, v2}, Ljava/io/ByteArrayOutputStream;->write([BII)V
++
++    goto :goto_9
++
++    :cond_1c
++    new-instance p0, Ljava/io/IOException;
++
++    const-string p1, "Metadata is too large"
++
++    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++
++    :cond_24
++    invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method static signatureFile(Ljava/lang/String;)Z
++    .registers 2
++
++    .line 49
++    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {p0, v0}, Ljava/lang/String;->toUpperCase(Ljava/util/Locale;)Ljava/lang/String;
++
++    move-result-object p0
++
++    const-string v0, "META-INF/"
++
++    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_38
++
++    const-string v0, ".SF"
++
++    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_36
++
++    const-string v0, ".RSA"
++
++    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_36
++
++    const-string v0, ".DSA"
++
++    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_36
++
++    const-string v0, ".EC"
++
++    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_36
++
++    const-string v0, "META-INF/MANIFEST.MF"
++
++    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_38
++
++    :cond_36
++    const/4 p0, 0x1
++
++    goto :goto_39
++
++    :cond_38
++    const/4 p0, 0x0
++
++    :goto_39
++    return p0
++.end method
++
++.method static signed([B)Lorg/json/JSONObject;
++    .registers 7
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 14
++    new-instance v0, Lorg/json/JSONObject;
++
++    new-instance v1, Ljava/lang/String;
++
++    const-string v2, "UTF-8"
++
++    invoke-direct {v1, p0, v2}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
++
++    invoke-direct {v0, v1}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
++
++    .line 15
++    const-string p0, "payload"
++
++    invoke-virtual {v0, p0}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object p0
++
++    const/4 v1, 0x0
++
++    invoke-static {p0, v1}, Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
++
++    move-result-object p0
++
++    .line 16
++    const-string v3, "RSA"
++
++    invoke-static {v3}, Ljava/security/KeyFactory;->getInstance(Ljava/lang/String;)Ljava/security/KeyFactory;
++
++    move-result-object v3
++
++    new-instance v4, Ljava/security/spec/X509EncodedKeySpec;
++
++    const-string v5, "CONFIG_CARBON_OTA_TRUST_KEY_BASE64"
++
++    invoke-static {v5, v1}, Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
++
++    move-result-object v5
++
++    invoke-direct {v4, v5}, Ljava/security/spec/X509EncodedKeySpec;-><init>([B)V
++
++    invoke-virtual {v3, v4}, Ljava/security/KeyFactory;->generatePublic(Ljava/security/spec/KeySpec;)Ljava/security/PublicKey;
++
++    move-result-object v3
++
++    .line 17
++    const-string v4, "SHA256withRSA"
++
++    invoke-static {v4}, Ljava/security/Signature;->getInstance(Ljava/lang/String;)Ljava/security/Signature;
++
++    move-result-object v4
++
++    invoke-virtual {v4, v3}, Ljava/security/Signature;->initVerify(Ljava/security/PublicKey;)V
++
++    invoke-virtual {v4, p0}, Ljava/security/Signature;->update([B)V
++
++    .line 18
++    const-string v3, "signature"
++
++    invoke-virtual {v0, v3}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {v0, v1}, Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
++
++    move-result-object v0
++
++    invoke-virtual {v4, v0}, Ljava/security/Signature;->verify([B)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_72
++
++    .line 19
++    new-instance v0, Lorg/json/JSONObject;
++
++    new-instance v1, Ljava/lang/String;
++
++    invoke-direct {v1, p0, v2}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
++
++    invoke-direct {v0, v1}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
++
++    .line 20
++    const-string p0, "schema"
++
++    invoke-virtual {v0, p0}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
++
++    move-result p0
++
++    const/4 v1, 0x1
++
++    if-ne p0, v1, :cond_6a
++
++    const-string p0, "device"
++
++    invoke-virtual {v0, p0}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object p0
++
++    const-string v1, "dm1q"
++
++    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_6a
++
++    .line 21
++    return-object v0
++
++    .line 20
++    :cond_6a
++    new-instance p0, Ljava/io/IOException;
++
++    const-string v0, "This update is for a different device"
++
++    invoke-direct {p0, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++
++    .line 18
++    :cond_72
++    new-instance p0, Ljava/io/IOException;
++
++    const-string v0, "Update publisher signature is invalid"
++
++    invoke-direct {p0, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++.end method
++
++.method static verify(Ljava/io/File;)Lorg/json/JSONObject;
++    .registers 10
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 35
++    const-string v0, "unica/ota/update.json"
++
++    new-instance v1, Ljava/util/zip/ZipFile;
++
++    invoke-direct {v1, p0}, Ljava/util/zip/ZipFile;-><init>(Ljava/io/File;)V
++
++    .line 36
++    :try_start_7
++    invoke-virtual {v1, v0}, Ljava/util/zip/ZipFile;->getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry;
++
++    move-result-object p0
++
++    if-eqz p0, :cond_ed
++
++    .line 37
++    invoke-virtual {v1, p0}, Ljava/util/zip/ZipFile;->getInputStream(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;
++
++    move-result-object p0
++    :try_end_11
++    .catchall {:try_start_7 .. :try_end_11} :catchall_f5
++
++    const/high16 v2, 0x400000
++
++    :try_start_13
++    invoke-static {p0, v2}, Lio/mesalabs/unica/ota/OtaPackage;->read(Ljava/io/InputStream;I)[B
++
++    move-result-object v2
++
++    invoke-static {v2}, Lio/mesalabs/unica/ota/OtaPackage;->signed([B)Lorg/json/JSONObject;
++
++    move-result-object v2
++    :try_end_1b
++    .catchall {:try_start_13 .. :try_end_1b} :catchall_e1
++
++    if-eqz p0, :cond_20
++
++    :try_start_1d
++    invoke-virtual {p0}, Ljava/io/InputStream;->close()V
++
++    :cond_20
++    invoke-static {v2}, Lio/mesalabs/unica/ota/OtaPackage;->compatible(Lorg/json/JSONObject;)V
++
++    .line 38
++    const-string p0, "entries"
++
++    invoke-virtual {v2, p0}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
++
++    move-result-object p0
++
++    new-instance v3, Ljava/util/HashSet;
++
++    invoke-direct {v3}, Ljava/util/HashSet;-><init>()V
++
++    invoke-virtual {v1}, Ljava/util/zip/ZipFile;->entries()Ljava/util/Enumeration;
++
++    move-result-object v4
++
++    .line 39
++    :cond_32
++    :goto_32
++    invoke-interface {v4}, Ljava/util/Enumeration;->hasMoreElements()Z
++
++    move-result v5
++
++    if-eqz v5, :cond_bf
++
++    .line 40
++    invoke-interface {v4}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
++
++    move-result-object v5
++
++    check-cast v5, Ljava/util/zip/ZipEntry;
++
++    invoke-virtual {v5}, Ljava/util/zip/ZipEntry;->getName()Ljava/lang/String;
++
++    move-result-object v6
++
++    invoke-interface {v3, v6}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
++
++    move-result v7
++
++    if-eqz v7, :cond_b7
++
++    .line 41
++    invoke-virtual {v5}, Ljava/util/zip/ZipEntry;->isDirectory()Z
++
++    move-result v7
++
++    if-nez v7, :cond_32
++
++    invoke-virtual {v6, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v7
++
++    if-nez v7, :cond_32
++
++    invoke-static {v6}, Lio/mesalabs/unica/ota/OtaPackage;->signatureFile(Ljava/lang/String;)Z
++
++    move-result v7
++
++    if-eqz v7, :cond_5b
++
++    goto :goto_32
++
++    .line 42
++    :cond_5b
++    invoke-virtual {p0, v6}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
++
++    move-result v7
++
++    if-eqz v7, :cond_9e
++
++    .line 43
++    invoke-virtual {v1, v5}, Ljava/util/zip/ZipFile;->getInputStream(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;
++
++    move-result-object v5
++    :try_end_65
++    .catchall {:try_start_1d .. :try_end_65} :catchall_f5
++
++    :try_start_65
++    invoke-static {v5}, Lio/mesalabs/unica/ota/OtaPackage;->hash(Ljava/io/InputStream;)Ljava/lang/String;
++
++    move-result-object v7
++
++    invoke-virtual {p0, v6}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v8
++
++    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v7
++    :try_end_71
++    .catchall {:try_start_65 .. :try_end_71} :catchall_92
++
++    if-eqz v7, :cond_79
++
++    if-eqz v5, :cond_78
++
++    :try_start_75
++    invoke-virtual {v5}, Ljava/io/InputStream;->close()V
++    :try_end_78
++    .catchall {:try_start_75 .. :try_end_78} :catchall_f5
++
++    .line 44
++    :cond_78
++    goto :goto_32
++
++    .line 43
++    :cond_79
++    :try_start_79
++    new-instance p0, Ljava/io/IOException;
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v2, "Package checksum failed: "
++
++    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-direct {p0, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++    :try_end_92
++    .catchall {:try_start_79 .. :try_end_92} :catchall_92
++
++    :catchall_92
++    move-exception p0
++
++    if-eqz v5, :cond_9d
++
++    :try_start_95
++    invoke-virtual {v5}, Ljava/io/InputStream;->close()V
++    :try_end_98
++    .catchall {:try_start_95 .. :try_end_98} :catchall_99
++
++    goto :goto_9d
++
++    :catchall_99
++    move-exception v0
++
++    :try_start_9a
++    invoke-virtual {p0, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
++
++    :cond_9d
++    :goto_9d
++    throw p0
++
++    .line 42
++    :cond_9e
++    new-instance p0, Ljava/io/IOException;
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v2, "Unsigned package entry: "
++
++    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-direct {p0, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++
++    .line 40
++    :cond_b7
++    new-instance p0, Ljava/io/IOException;
++
++    const-string v0, "Duplicate package entry"
++
++    invoke-direct {p0, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++
++    .line 45
++    :cond_bf
++    invoke-virtual {p0}, Lorg/json/JSONObject;->keys()Ljava/util/Iterator;
++
++    move-result-object p0
++
++    :goto_c3
++    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_dc
++
++    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v0
++
++    invoke-interface {v3, v0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_d4
++
++    goto :goto_c3
++
++    :cond_d4
++    new-instance p0, Ljava/io/IOException;
++
++    const-string v0, "Missing signed package entry"
++
++    invoke-direct {p0, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++    :try_end_dc
++    .catchall {:try_start_9a .. :try_end_dc} :catchall_f5
++
++    .line 46
++    :cond_dc
++    nop
++
++    .line 47
++    invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
++
++    .line 46
++    return-object v2
++
++    .line 37
++    :catchall_e1
++    move-exception v0
++
++    if-eqz p0, :cond_ec
++
++    :try_start_e4
++    invoke-virtual {p0}, Ljava/io/InputStream;->close()V
++    :try_end_e7
++    .catchall {:try_start_e4 .. :try_end_e7} :catchall_e8
++
++    goto :goto_ec
++
++    :catchall_e8
++    move-exception p0
++
++    :try_start_e9
++    invoke-virtual {v0, p0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
++
++    :cond_ec
++    :goto_ec
++    throw v0
++
++    .line 36
++    :cond_ed
++    new-instance p0, Ljava/io/IOException;
++
++    const-string v0, "This ZIP has no signed updater metadata. Use a newly generated OTA."
++
++    invoke-direct {p0, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++    :try_end_f5
++    .catchall {:try_start_e9 .. :try_end_f5} :catchall_f5
++
++    .line 35
++    :catchall_f5
++    move-exception p0
++
++    :try_start_f6
++    invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
++    :try_end_f9
++    .catchall {:try_start_f6 .. :try_end_f9} :catchall_fa
++
++    goto :goto_fe
++
++    :catchall_fa
++    move-exception v0
++
++    invoke-virtual {p0, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
++
++    :goto_fe
++    throw p0
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaRules.smali b/smali_classes4/io/mesalabs/unica/ota/OtaRules.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaRules.smali
+@@ -0,0 +1,116 @@
++.class final Lio/mesalabs/unica/ota/OtaRules;
++.super Ljava/lang/Object;
++.source "OtaRules.java"
++
++
++# direct methods
++.method constructor <init>()V
++    .registers 1
++
++    .line 3
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method static compatible(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++    .registers 8
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/io/IOException;
++        }
++    .end annotation
++
++    .line 5
++    const-string v0, "dm1q"
++
++    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_47
++
++    .line 6
++    const-string p0, "[0-9]+"
++
++    invoke-virtual {p2, p0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_3f
++
++    invoke-virtual {p3, p0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_3f
++
++    invoke-static {p3}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
++
++    move-result-wide v0
++
++    invoke-static {p2}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
++
++    move-result-wide v2
++
++    cmp-long p0, v0, v2
++
++    if-lez p0, :cond_3f
++
++    .line 7
++    invoke-virtual {p1, p3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_37
++
++    .line 8
++    invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_2f
++
++    .line 9
++    return-void
++
++    .line 8
++    :cond_2f
++    new-instance p0, Ljava/io/IOException;
++
++    const-string p1, "This update requires a different base ROM. Install the full ROM instead."
++
++    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++
++    .line 7
++    :cond_37
++    new-instance p0, Ljava/io/IOException;
++
++    const-string p1, "This update is already applied"
++
++    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++
++    .line 6
++    :cond_3f
++    new-instance p0, Ljava/io/IOException;
++
++    const-string p1, "Invalid update release identity"
++
++    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++
++    .line 5
++    :cond_47
++    new-instance p0, Ljava/io/IOException;
++
++    const-string p1, "OTA installation is supported only on dm1q"
++
++    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaTrust.smali b/smali_classes4/io/mesalabs/unica/ota/OtaTrust.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/ota/OtaTrust.smali
+@@ -0,0 +1,18 @@
++.class final Lio/mesalabs/unica/ota/OtaTrust;
++.super Ljava/lang/Object;
++.source "OtaTrust.java"
++
++
++# static fields
++.field static final KEY:Ljava/lang/String; = "CONFIG_CARBON_OTA_TRUST_KEY_BASE64"
++
++
++# direct methods
++.method constructor <init>()V
++    .registers 1
++
++    .line 2
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
+

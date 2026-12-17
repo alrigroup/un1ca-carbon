@@ -1,0 +1,4 @@
+id=carbon_ota
+name=UN1CA Carbon OTA
+author=ALRI Development, Rezoss
+description=Native signed OTA staging, SELinux policy, and recovery hooks for Galaxy S23 (dm1q) targeting https://un1ca-carbon.alri.dev/ota/dm1q.json.

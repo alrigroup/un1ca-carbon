@@ -8,6 +8,8 @@
 #include "carbon/dag.hpp"
 #include "carbon/supervisor.hpp"
 #include "carbon/key_manager.hpp"
+#include "carbon/ota_manifest.hpp"
+#include "nlohmann/json.hpp"
 
 namespace fs = std::filesystem;
 using namespace carbon;
@@ -205,6 +207,42 @@ static void test_key_manager_generation() {
     std::cout << "\033[1;32mPASSED\033[0m\n";
 }
 
+static void test_ota_manifest_generation() {
+    std::cout << "[TEST] 7. Testando OtaManifestGenerator (dm1q OTA JSON)... ";
+    fs::path tmp_dir = fs::temp_directory_path() / "carbon_test_ota";
+    fs::remove_all(tmp_dir);
+    fs::create_directories(tmp_dir);
+
+    fs::path fake_zip = tmp_dir / "UN1CA_Carbon_IX_1.3_dm1q.zip";
+    {
+        std::ofstream zf(fake_zip, std::ios::binary);
+        zf << "PK\x05\x06" << std::string(18, '\0');
+    }
+
+    ota::OtaManifestOptions opts;
+    opts.target_device = "dm1q";
+    opts.zip_path = fake_zip;
+    opts.output_path = tmp_dir / "dm1q.json";
+    opts.version = "UN1CA_Carbon_IX_1.3";
+    opts.security_patch = "2026-12-01";
+    opts.datetime = 1797465600;
+
+    auto res = ota::OtaManifestGenerator::Generate(tmp_dir, opts);
+    assert(res.is_ok());
+    assert(fs::exists(opts.output_path));
+    auto parsed = nlohmann::json::parse(res.value().manifest_json);
+    assert(parsed["device"] == "dm1q");
+    assert(parsed["manifest_url"] == "https://un1ca-carbon.alri.dev/ota/dm1q.json");
+    assert(parsed["response"].size() == 1);
+    assert(parsed["response"][0]["device"] == "dm1q");
+    assert(parsed["response"][0]["datetime"] == 1797465600);
+    assert(parsed["response"][0]["size"] == 22);
+    assert(parsed["response"][0]["sha256"].get<std::string>().size() == 64);
+
+    fs::remove_all(tmp_dir);
+    std::cout << "\033[1;32mPASSED\033[0m\n";
+}
+
 int main() {
     std::cout << "\033[1;35m============================================================\n"
               << "       CARBON ENGINE — SUÍTE DE TESTES E VALIDAÇÃO          \n"
@@ -216,6 +254,7 @@ int main() {
     test_dag_cycle_and_order();
     test_process_supervisor_and_atomic_rename();
     test_key_manager_generation();
+    test_ota_manifest_generation();
 
     std::cout << "\n\033[1;32m✔ TODOS OS TESTES PASSARAM COM 100% DE SUCESSO!\033[0m\n\n";
     return 0;

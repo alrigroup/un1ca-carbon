@@ -105,18 +105,29 @@ rm -f "$ROOT_DIR/target/dm1q"
 ln -s "$ROOT_DIR/carbon_ours/target_dm1q" "$ROOT_DIR/target/dm1q"
 
 # 3. Vendors modules links
-rm -f "$ROOT_DIR/unica/mods/rezoss" "$ROOT_DIR/unica/mods/hma" "$ROOT_DIR/unica/patches/signature" "$ROOT_DIR/unica/mods/cosine"
+rm -f "$ROOT_DIR/unica/mods/rezoss" "$ROOT_DIR/unica/mods/hma" "$ROOT_DIR/unica/patches/signature" "$ROOT_DIR/unica/mods/cosine" \
+      "$ROOT_DIR/unica/mods/dressroom" "$ROOT_DIR/unica/mods/island" "$ROOT_DIR/unica/mods/viper"
 ln -s "$ROOT_DIR/vendors_rezoss/mods_rezoss" "$ROOT_DIR/unica/mods/rezoss"
 ln -s "$ROOT_DIR/vendors_rezoss/mods_hma" "$ROOT_DIR/unica/mods/hma"
 ln -s "$ROOT_DIR/vendors_rezoss/patches_signature" "$ROOT_DIR/unica/patches/signature"
 ln -s "$ROOT_DIR/vendors_npl/mods_cosine" "$ROOT_DIR/unica/mods/cosine"
+ln -s "$ROOT_DIR/vendors_rezoss/mods_dressroom" "$ROOT_DIR/unica/mods/dressroom"
+ln -s "$ROOT_DIR/vendors_rezoss/mods_island" "$ROOT_DIR/unica/mods/island"
+ln -s "$ROOT_DIR/vendors_rezoss/mods_viper" "$ROOT_DIR/unica/mods/viper"
 
 # 4. Carbon ours modules links
-rm -f "$ROOT_DIR/unica/mods/settings" "$ROOT_DIR/unica/mods/telemetry_debloat" "$ROOT_DIR/unica/mods/carbon_bootanim" "$ROOT_DIR/unica/mods/kernel_engine"
+rm -f "$ROOT_DIR/unica/mods/settings" "$ROOT_DIR/unica/mods/telemetry_debloat" "$ROOT_DIR/unica/mods/carbon_bootanim" \
+      "$ROOT_DIR/unica/mods/kernel_engine" "$ROOT_DIR/unica/mods/camera_hdr_audio_eraser" "$ROOT_DIR/unica/mods/carbon_ota" \
+      "$ROOT_DIR/unica/mods/zz_speaker_profile26" "$ROOT_DIR/unica/mods/zzz_legacy_compression" "$ROOT_DIR/unica/mods/zzz_speaker_streams26"
 ln -s "$ROOT_DIR/carbon_ours/branding_settings" "$ROOT_DIR/unica/mods/settings"
 ln -s "$ROOT_DIR/carbon_ours/telemetry_debloat" "$ROOT_DIR/unica/mods/telemetry_debloat"
 ln -s "$ROOT_DIR/carbon_ours/bootanimation" "$ROOT_DIR/unica/mods/carbon_bootanim"
 ln -s "$ROOT_DIR/carbon_ours/kernel_engine" "$ROOT_DIR/unica/mods/kernel_engine"
+ln -s "$ROOT_DIR/carbon_ours/camera_hdr_audio_eraser" "$ROOT_DIR/unica/mods/camera_hdr_audio_eraser"
+ln -s "$ROOT_DIR/carbon_ours/carbon_ota" "$ROOT_DIR/unica/mods/carbon_ota"
+ln -s "$ROOT_DIR/carbon_ours/zz_speaker_profile26" "$ROOT_DIR/unica/mods/zz_speaker_profile26"
+ln -s "$ROOT_DIR/carbon_ours/zzz_legacy_compression" "$ROOT_DIR/unica/mods/zzz_legacy_compression"
+ln -s "$ROOT_DIR/carbon_ours/zzz_speaker_streams26" "$ROOT_DIR/unica/mods/zzz_speaker_streams26"
 
 echo "✔ Architecture tree verified and linked."
 echo "Starting ROM build for $TARGET_DEVICE..."

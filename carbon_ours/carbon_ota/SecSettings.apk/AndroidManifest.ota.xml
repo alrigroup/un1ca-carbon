@@ -1,0 +1,1 @@
+        <activity android:name="io.mesalabs.unica.ota.OtaActivity" android:exported="false" android:configChanges="keyboardHidden|orientation|screenSize" android:label="@string/unica_ota_title"/>

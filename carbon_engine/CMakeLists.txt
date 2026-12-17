@@ -20,6 +20,7 @@ set(CARBON_LIB_SOURCES
     src/dag/dependency_graph.cpp
     src/supervisor/process_supervisor.cpp
     src/security/key_manager.cpp
+    src/core/ota_manifest.cpp
     src/core/pipeline.cpp
     src/core/recipe_executor.cpp
 )

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_ota_title">OTA Update</string>
+    <string name="unica_ota_summary">Check for updates or install a local OTA package</string>
+    <string name="unica_ota_url" translatable="false">https://un1ca-carbon.alri.dev/ota/dm1q.json</string>
+</resources>

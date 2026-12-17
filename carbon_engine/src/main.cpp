@@ -11,6 +11,7 @@
 #include "carbon/key_manager.hpp"
 #include "carbon/pipeline.hpp"
 #include "carbon/recipe.hpp"
+#include "carbon/ota_manifest.hpp"
 #include "nlohmann/json.hpp"
 
 using json = nlohmann::json;
@@ -32,6 +33,7 @@ static void print_help() {
               << "SUBCOMMANDS:\n"
               << "  build       Execute the incremental build pipeline (default)\n"
               << "  recipe      Execute declarative Carbonfile.json step by step\n"
+              << "  ota-manifest Generate Carbon OTA JSON manifest (dm1q.json)\n"
               << "  keys        Manage and inspect cryptographic keys (PKCS#8)\n"
               << "  inspect     Display cache fingerprint history and metrics\n"
               << "  clean       Purge cache database and transient staging data\n"
@@ -40,7 +42,16 @@ static void print_help() {
               << "  -t, --target <device>        Target device codename (default: dm1q)\n"
               << "  --no-cache                   Force rebuild ignoring ledger cache\n"
               << "  --clean-node <id>            Invalidate cache for specific component\n"
-              << "  --bootanim <carbon|rezoss>   Set default boot animation (default: carbon)\n\n";
+              << "  --bootanim <carbon|rezoss>   Set default boot animation (default: carbon)\n\n"
+              << "OPTIONS FOR 'ota-manifest':\n"
+              << "  -z, --zip <path>             Release/OTA ZIP file path\n"
+              << "  -o, --output <path|->        Output JSON path (default: out/<target>.json)\n"
+              << "  --url <download_url>         Package download URL\n"
+              << "  --manifest-url <url>         Manifest URL (default: https://un1ca-carbon.alri.dev/ota/<target>.json)\n"
+              << "  --rom-version <ver>          ROM version string\n"
+              << "  --patch <YYYY-MM-DD>         Security patch level\n"
+              << "  --datetime <unix_ts>         Build unix timestamp\n"
+              << "  --incremental                Mark release as incremental OTA\n\n";
 }
 
 static fs::path find_project_root() {
@@ -63,18 +74,35 @@ int main(int argc, char* argv[]) {
     bool force_no_cache = false;
     std::string clean_node_id;
     std::string bootanim_style = "carbon";
+    ota::OtaManifestOptions ota_opts;
 
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
         if (arg == "-h" || arg == "--help") {
             print_help();
             return 0;
-        } else if (arg == "build" || arg == "recipe" || arg == "keys" || arg == "inspect" || arg == "clean" || arg == "verify") {
+        } else if (arg == "build" || arg == "recipe" || arg == "ota-manifest" || arg == "keys" || arg == "inspect" || arg == "clean" || arg == "verify") {
             subcommand = arg;
         } else if (arg == "-t" || arg == "--target") {
             if (i + 1 < argc) target_device = argv[++i];
         } else if (arg.rfind("--target=", 0) == 0) {
             target_device = arg.substr(9);
+        } else if (arg == "-z" || arg == "--zip") {
+            if (i + 1 < argc) ota_opts.zip_path = argv[++i];
+        } else if (arg == "-o" || arg == "--output") {
+            if (i + 1 < argc) ota_opts.output_path = argv[++i];
+        } else if (arg == "--url") {
+            if (i + 1 < argc) ota_opts.download_url = argv[++i];
+        } else if (arg == "--manifest-url") {
+            if (i + 1 < argc) ota_opts.manifest_url = argv[++i];
+        } else if (arg == "--rom-version") {
+            if (i + 1 < argc) ota_opts.version = argv[++i];
+        } else if (arg == "--patch") {
+            if (i + 1 < argc) ota_opts.security_patch = argv[++i];
+        } else if (arg == "--datetime") {
+            if (i + 1 < argc) ota_opts.datetime = std::stoll(argv[++i]);
+        } else if (arg == "--incremental") {
+            ota_opts.incremental = true;
         } else if (arg == "--no-cache" || arg == "--force" || arg == "-f" || arg == "--clean") {
             force_no_cache = true;
         } else if (arg == "--clean-node") {
@@ -115,6 +143,29 @@ int main(int argc, char* argv[]) {
         if (!res) {
             std::cerr << "\033[1;31m[ERRO] " << res.error().to_string() << "\033[0m\n";
             return 1;
+        }
+        return 0;
+    }
+
+    // =========================================================================
+    // SUBCOMMAND: OTA-MANIFEST
+    // =========================================================================
+    if (subcommand == "ota-manifest") {
+        ota_opts.target_device = target_device;
+        auto ota_res = ota::OtaManifestGenerator::Generate(project_root, ota_opts);
+        if (!ota_res) {
+            std::cerr << "\033[1;31m[ERROR] " << ota_res.error().to_string() << "\033[0m\n";
+            return 1;
+        }
+        const auto& val = ota_res.value();
+        if (val.output_path == "-") {
+            std::cout << val.manifest_json;
+        } else {
+            std::cout << "\033[1;32m[OTA] Generated manifest:\033[0m " << val.output_path << "\n"
+                      << "• Device:  " << target_device << "\n"
+                      << "• Size:    " << val.zip_size << " bytes\n"
+                      << "• SHA-256: " << val.zip_sha256 << "\n"
+                      << "• ID:      " << val.release_id << "\n";
         }
         return 0;
     }

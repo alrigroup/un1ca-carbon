@@ -1,0 +1,2 @@
+system/bin/unica-ota-stage 0 0 755 capabilities=0x0
+system/etc/init/unica_ota.rc 0 0 644 capabilities=0x0
