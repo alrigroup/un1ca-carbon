@@ -58,14 +58,21 @@ python3 carbon_ours/zz_speaker_profile26/calibrate_dm1q_gzk4.py \
 ./make_carbon.sh
 
 # Gerar manifesto OTA JSON após gerar o ZIP assinado
+# (.zip hospedado no Google Drive; dm1q.json + .sha256 + manifest no GitHub e un1ca-carbon.alri.dev)
 ./carbon_engine/build/carbon-engine ota-manifest \
   -t dm1q \
   -z out/UN1CA_Carbon_IX_1.3_dm1q_GZK4.zip \
   -o out/dm1q.json \
-  --url "<URL_DOWNLOAD_DO_ZIP>" \
+  --url "<URL_GOOGLE_DRIVE_DO_ZIP>" \
   --manifest-url "https://un1ca-carbon.alri.dev/ota/dm1q.json" \
   --rom-version "IX-v1.3"
 ```
+
+### Notas sobre Ports do Rezoss (`SecSettings` & `bootsound`)
+- **Portados em `carbon_ours/branding_settings/` e `vendors_rezoss/mods_rezoss/`:**
+  - Controller do **Dynamic Island (`0007`)** e **ViPER4Android (`0016`)** no menu UI Settings (`unica_ui_settings.xml`, condicionais à presença de `mods/island` e `mods/viper`).
+  - Toggle de som no desligamento (`bootsound/services.jar/0001-Honor-power-sound-toggle-on-shutdown.patch`).
+- **Não portados por incompatibilidade factual com a árvore atual:** `0014-Add-Troubleshooting.patch` (depende de M3 `0020`, daemon `/system/bin/unica-troubleshooting` e `PrivateLm`), `SmartManagerCN 0001` (classes `yl/c`, `yl/i` e `MaximumSuspendPolicy` ausentes), `scheduled-power-on` (travado em `dm3q` / `sec_pon_alarm.ko` e dependente de M3 + SDK/NDK) e `native-now-nudge 0015/0016` (usa `OdiGatewayClient`/`detectOverOdi` ausentes no `SamsungSmartSuggestions.apk` local; mantidos `0024` e `0027`).
 
 ---
 
