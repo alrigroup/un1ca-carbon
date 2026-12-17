@@ -1,0 +1,4648 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: UN1CA <unica@local>
+Subject: [PATCH] Add M3 Expressive UI kit
+
+Generated from settings/m3e/java.
+
+diff --git a/smali_classes4/io/mesalabs/unica/m3e/M3$0.smali b/smali_classes4/io/mesalabs/unica/m3e/M3$0.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/m3e/M3$0.smali
+@@ -0,0 +1,38 @@
++.class public final synthetic Lio/mesalabs/unica/m3e/M3$0;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/view/View$OnApplyWindowInsetsListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/m3e/M3;"
++    method = "lambda$scaffold$0"
++    proto = "(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;"
++.end annotation
++
++
++# direct methods
++.method public synthetic constructor <init>()V
++    .registers 1
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
++    .registers 3
++
++    .line 0
++    invoke-static {p1, p2}, Lio/mesalabs/unica/m3e/M3;->lambda$scaffold$0(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
++
++    move-result-object p1
++
++    return-object p1
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/m3e/M3$1.smali b/smali_classes4/io/mesalabs/unica/m3e/M3$1.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/m3e/M3$1.smali
+@@ -0,0 +1,60 @@
++.class Lio/mesalabs/unica/m3e/M3$1;
++.super Landroid/view/View$AccessibilityDelegate;
++.source "M3.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingMethod;
++    value = Lio/mesalabs/unica/m3e/M3;->button(Ljava/lang/String;IZLjava/lang/Runnable;)Landroid/widget/TextView;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x0
++    name = null
++.end annotation
++
++
++# instance fields
++.field final synthetic this$0:Lio/mesalabs/unica/m3e/M3;
++
++
++# direct methods
++.method constructor <init>(Lio/mesalabs/unica/m3e/M3;)V
++    .registers 2
++    .annotation system Ldalvik/annotation/MethodParameters;
++        accessFlags = {
++            0x8010
++        }
++        names = {
++            null
++        }
++    .end annotation
++
++    .line 428
++    iput-object p1, p0, Lio/mesalabs/unica/m3e/M3$1;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    invoke-direct {p0}, Landroid/view/View$AccessibilityDelegate;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public onInitializeAccessibilityNodeInfo(Landroid/view/View;Landroid/view/accessibility/AccessibilityNodeInfo;)V
++    .registers 3
++
++    .line 430
++    invoke-super {p0, p1, p2}, Landroid/view/View$AccessibilityDelegate;->onInitializeAccessibilityNodeInfo(Landroid/view/View;Landroid/view/accessibility/AccessibilityNodeInfo;)V
++
++    .line 431
++    const-class p1, Landroid/widget/Button;
++
++    invoke-virtual {p1}, Ljava/lang/Class;->getName()Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-virtual {p2, p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->setClassName(Ljava/lang/CharSequence;)V
++
++    .line 432
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/m3e/M3$2.smali b/smali_classes4/io/mesalabs/unica/m3e/M3$2.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/m3e/M3$2.smali
+@@ -0,0 +1,50 @@
++.class public final synthetic Lio/mesalabs/unica/m3e/M3$2;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/m3e/M3;"
++    method = "lambda$scaffold$1"
++    proto = "(I)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/m3e/M3;
++
++.field public final synthetic f$1:I
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/m3e/M3;I)V
++    .registers 3
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/m3e/M3$2;->f$0:Lio/mesalabs/unica/m3e/M3;
++
++    iput p2, p0, Lio/mesalabs/unica/m3e/M3$2;->f$1:I
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 3
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$2;->f$0:Lio/mesalabs/unica/m3e/M3;
++
++    iget v1, p0, Lio/mesalabs/unica/m3e/M3$2;->f$1:I
++
++    invoke-virtual {v0, v1}, Lio/mesalabs/unica/m3e/M3;->lambda$scaffold$1$io-mesalabs-unica-m3e-M3(I)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/m3e/M3$3.smali b/smali_classes4/io/mesalabs/unica/m3e/M3$3.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/m3e/M3$3.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/m3e/M3$3;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/view/View$OnClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/m3e/M3;"
++    method = "lambda$clickable$3"
++    proto = "(Ljava/lang/Runnable;Landroid/view/View;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Ljava/lang/Runnable;
++
++
++# direct methods
++.method public synthetic constructor <init>(Ljava/lang/Runnable;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/m3e/M3$3;->f$0:Ljava/lang/Runnable;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onClick(Landroid/view/View;)V
++    .registers 3
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$3;->f$0:Ljava/lang/Runnable;
++
++    invoke-static {v0, p1}, Lio/mesalabs/unica/m3e/M3;->lambda$clickable$3(Ljava/lang/Runnable;Landroid/view/View;)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/m3e/M3$4.smali b/smali_classes4/io/mesalabs/unica/m3e/M3$4.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/m3e/M3$4.smali
+@@ -0,0 +1,50 @@
++.class public final synthetic Lio/mesalabs/unica/m3e/M3$4;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/m3e/M3;"
++    method = "lambda$segmented$4"
++    proto = "(Ljava/util/function/IntConsumer;I)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Ljava/util/function/IntConsumer;
++
++.field public final synthetic f$1:I
++
++
++# direct methods
++.method public synthetic constructor <init>(Ljava/util/function/IntConsumer;I)V
++    .registers 3
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/m3e/M3$4;->f$0:Ljava/util/function/IntConsumer;
++
++    iput p2, p0, Lio/mesalabs/unica/m3e/M3$4;->f$1:I
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 3
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$4;->f$0:Ljava/util/function/IntConsumer;
++
++    iget v1, p0, Lio/mesalabs/unica/m3e/M3$4;->f$1:I
++
++    invoke-static {v0, v1}, Lio/mesalabs/unica/m3e/M3;->lambda$segmented$4(Ljava/util/function/IntConsumer;I)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/m3e/M3$5.smali b/smali_classes4/io/mesalabs/unica/m3e/M3$5.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/m3e/M3$5.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/m3e/M3$5;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/m3e/M3;"
++    method = "lambda$toggle$2"
++    proto = "(Landroid/widget/Switch;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Landroid/widget/Switch;
++
++
++# direct methods
++.method public synthetic constructor <init>(Landroid/widget/Switch;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/m3e/M3$5;->f$0:Landroid/widget/Switch;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 2
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$5;->f$0:Landroid/widget/Switch;
++
++    invoke-static {v0}, Lio/mesalabs/unica/m3e/M3;->lambda$toggle$2(Landroid/widget/Switch;)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/m3e/M3$Group.smali b/smali_classes4/io/mesalabs/unica/m3e/M3$Group.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/m3e/M3$Group.smali
+@@ -0,0 +1,327 @@
++.class public final Lio/mesalabs/unica/m3e/M3$Group;
++.super Ljava/lang/Object;
++.source "M3.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Lio/mesalabs/unica/m3e/M3;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x11
++    name = "Group"
++.end annotation
++
++
++# instance fields
++.field public final box:Landroid/widget/LinearLayout;
++
++.field private final items:Ljava/util/List;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/util/List<",
++            "Landroid/view/View;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++.field final synthetic this$0:Lio/mesalabs/unica/m3e/M3;
++
++
++# direct methods
++.method constructor <init>(Lio/mesalabs/unica/m3e/M3;Landroid/view/ViewGroup;)V
++    .registers 6
++    .annotation system Ldalvik/annotation/MethodParameters;
++        accessFlags = {
++            0x8010,
++            0x0
++        }
++        names = {
++            null,
++            null
++        }
++    .end annotation
++
++    .line 234
++    iput-object p1, p0, Lio/mesalabs/unica/m3e/M3$Group;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 232
++    new-instance v0, Ljava/util/ArrayList;
++
++    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
++
++    iput-object v0, p0, Lio/mesalabs/unica/m3e/M3$Group;->items:Ljava/util/List;
++
++    .line 235
++    new-instance v0, Landroid/widget/LinearLayout;
++
++    iget-object p1, p1, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-direct {v0, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    iput-object v0, p0, Lio/mesalabs/unica/m3e/M3$Group;->box:Landroid/widget/LinearLayout;
++
++    .line 236
++    iget-object p1, p0, Lio/mesalabs/unica/m3e/M3$Group;->box:Landroid/widget/LinearLayout;
++
++    const/4 v0, 0x1
++
++    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
++
++    .line 237
++    iget-object p1, p0, Lio/mesalabs/unica/m3e/M3$Group;->box:Landroid/widget/LinearLayout;
++
++    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/4 v1, -0x1
++
++    const/4 v2, -0x2
++
++    invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {p2, p1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 238
++    return-void
++.end method
++
++.method private shapeItems()V
++    .registers 12
++
++    .line 255
++    new-instance v0, Ljava/util/ArrayList;
++
++    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
++
++    .line 256
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3$Group;->items:Ljava/util/List;
++
++    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v1
++
++    :cond_b
++    :goto_b
++    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v2
++
++    if-eqz v2, :cond_23
++
++    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v2
++
++    check-cast v2, Landroid/view/View;
++
++    invoke-virtual {v2}, Landroid/view/View;->getVisibility()I
++
++    move-result v3
++
++    const/16 v4, 0x8
++
++    if-eq v3, v4, :cond_b
++
++    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    goto :goto_b
++
++    .line 257
++    :cond_23
++    const/4 v1, 0x0
++
++    :goto_24
++    invoke-interface {v0}, Ljava/util/List;->size()I
++
++    move-result v2
++
++    if-ge v1, v2, :cond_76
++
++    .line 258
++    const/high16 v2, 0x41c00000    # 24.0f
++
++    const/high16 v3, 0x40c00000    # 6.0f
++
++    if-nez v1, :cond_32
++
++    move v6, v2
++
++    goto :goto_33
++
++    :cond_32
++    move v6, v3
++
++    :goto_33
++    invoke-interface {v0}, Ljava/util/List;->size()I
++
++    move-result v4
++
++    const/4 v10, 0x1
++
++    sub-int/2addr v4, v10
++
++    if-ne v1, v4, :cond_3d
++
++    move v8, v2
++
++    goto :goto_3e
++
++    :cond_3d
++    move v8, v3
++
++    .line 259
++    :goto_3e
++    iget-object v4, p0, Lio/mesalabs/unica/m3e/M3$Group;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v2, p0, Lio/mesalabs/unica/m3e/M3$Group;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v3, p0, Lio/mesalabs/unica/m3e/M3$Group;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    iget v3, v3, Lio/mesalabs/unica/m3e/M3;->row:I
++
++    # invokes: Lio/mesalabs/unica/m3e/M3;->surface(I)I
++    invoke-static {v2, v3}, Lio/mesalabs/unica/m3e/M3;->access$000(Lio/mesalabs/unica/m3e/M3;I)I
++
++    move-result v5
++
++    move v7, v6
++
++    move v9, v8
++
++    # invokes: Lio/mesalabs/unica/m3e/M3;->shape(IFFFF)Landroid/graphics/drawable/GradientDrawable;
++    invoke-static/range {v4 .. v9}, Lio/mesalabs/unica/m3e/M3;->access$100(Lio/mesalabs/unica/m3e/M3;IFFFF)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object v2
++
++    .line 260
++    iget-object v4, p0, Lio/mesalabs/unica/m3e/M3$Group;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    const/4 v5, -0x1
++
++    # invokes: Lio/mesalabs/unica/m3e/M3;->shape(IFFFF)Landroid/graphics/drawable/GradientDrawable;
++    invoke-static/range {v4 .. v9}, Lio/mesalabs/unica/m3e/M3;->access$100(Lio/mesalabs/unica/m3e/M3;IFFFF)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object v3
++
++    .line 261
++    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object v4
++
++    check-cast v4, Landroid/view/View;
++
++    iget-object v5, p0, Lio/mesalabs/unica/m3e/M3$Group;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v6, p0, Lio/mesalabs/unica/m3e/M3$Group;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    iget v6, v6, Lio/mesalabs/unica/m3e/M3;->row:I
++
++    # invokes: Lio/mesalabs/unica/m3e/M3;->ripple(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/Drawable;
++    invoke-static {v5, v2, v3, v6}, Lio/mesalabs/unica/m3e/M3;->access$200(Lio/mesalabs/unica/m3e/M3;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/Drawable;
++
++    move-result-object v2
++
++    invoke-virtual {v4, v2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    .line 262
++    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object v2
++
++    check-cast v2, Landroid/view/View;
++
++    invoke-virtual {v2, v10}, Landroid/view/View;->setClipToOutline(Z)V
++
++    .line 257
++    add-int/lit8 v1, v1, 0x1
++
++    goto :goto_24
++
++    .line 264
++    :cond_76
++    return-void
++.end method
++
++
++# virtual methods
++.method public add(Landroid/view/View;)Landroid/view/View;
++    .registers 5
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "<T:",
++            "Landroid/view/View;",
++            ">(TT;)TT;"
++        }
++    .end annotation
++
++    .line 241
++    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/4 v1, -0x1
++
++    const/4 v2, -0x2
++
++    invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    .line 242
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3$Group;->items:Ljava/util/List;
++
++    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
++
++    move-result v1
++
++    if-nez v1, :cond_19
++
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3$Group;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    const/high16 v2, 0x40000000    # 2.0f
++
++    invoke-virtual {v1, v2}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v1
++
++    iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
++
++    .line 243
++    :cond_19
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3$Group;->box:Landroid/widget/LinearLayout;
++
++    invoke-virtual {v1, p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 244
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Group;->items:Ljava/util/List;
++
++    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    .line 245
++    invoke-direct {p0}, Lio/mesalabs/unica/m3e/M3$Group;->shapeItems()V
++
++    .line 246
++    return-object p1
++.end method
++
++.method public add(Lio/mesalabs/unica/m3e/M3$Row;)Lio/mesalabs/unica/m3e/M3$Row;
++    .registers 3
++
++    .line 250
++    iget-object v0, p1, Lio/mesalabs/unica/m3e/M3$Row;->view:Landroid/widget/LinearLayout;
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/m3e/M3$Group;->add(Landroid/view/View;)Landroid/view/View;
++
++    .line 251
++    return-object p1
++.end method
++
++.method public refresh()V
++    .registers 1
++
++    .line 268
++    invoke-direct {p0}, Lio/mesalabs/unica/m3e/M3$Group;->shapeItems()V
++
++    .line 269
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/m3e/M3$Row.smali b/smali_classes4/io/mesalabs/unica/m3e/M3$Row.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/m3e/M3$Row.smali
+@@ -0,0 +1,430 @@
++.class public final Lio/mesalabs/unica/m3e/M3$Row;
++.super Ljava/lang/Object;
++.source "M3.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Lio/mesalabs/unica/m3e/M3;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x11
++    name = "Row"
++.end annotation
++
++
++# instance fields
++.field public final copy:Landroid/widget/LinearLayout;
++
++.field public final summary:Landroid/widget/TextView;
++
++.field final synthetic this$0:Lio/mesalabs/unica/m3e/M3;
++
++.field public final title:Landroid/widget/TextView;
++
++.field public final view:Landroid/widget/LinearLayout;
++
++
++# direct methods
++.method constructor <init>(Lio/mesalabs/unica/m3e/M3;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
++    .registers 10
++    .annotation system Ldalvik/annotation/MethodParameters;
++        accessFlags = {
++            0x8010,
++            0x0,
++            0x0
++        }
++        names = {
++            null,
++            null,
++            null
++        }
++    .end annotation
++
++    .line 283
++    iput-object p1, p0, Lio/mesalabs/unica/m3e/M3$Row;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 284
++    new-instance v0, Landroid/widget/LinearLayout;
++
++    iget-object v1, p1, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    iput-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->view:Landroid/widget/LinearLayout;
++
++    .line 285
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->view:Landroid/widget/LinearLayout;
++
++    const/16 v1, 0x10
++
++    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
++
++    .line 286
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->view:Landroid/widget/LinearLayout;
++
++    const/high16 v1, 0x41a00000    # 20.0f
++
++    invoke-virtual {p1, v1}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v2
++
++    const/high16 v3, 0x41600000    # 14.0f
++
++    invoke-virtual {p1, v3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v4
++
++    invoke-virtual {p1, v1}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v1
++
++    invoke-virtual {p1, v3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v5
++
++    invoke-virtual {v0, v2, v4, v1, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
++
++    .line 287
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->view:Landroid/widget/LinearLayout;
++
++    const/high16 v1, 0x42900000    # 72.0f
++
++    invoke-virtual {p1, v1}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v1
++
++    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
++
++    .line 288
++    new-instance v0, Landroid/widget/LinearLayout;
++
++    iget-object v1, p1, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    iput-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->copy:Landroid/widget/LinearLayout;
++
++    .line 289
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->copy:Landroid/widget/LinearLayout;
++
++    const/4 v1, 0x1
++
++    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
++
++    .line 290
++    iget v0, p1, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    const/high16 v1, 0x41880000    # 17.0f
++
++    const/4 v2, 0x0
++
++    invoke-virtual {p1, p2, v1, v0, v2}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object p2
++
++    iput-object p2, p0, Lio/mesalabs/unica/m3e/M3$Row;->title:Landroid/widget/TextView;
++
++    .line 291
++    iget-object p2, p0, Lio/mesalabs/unica/m3e/M3$Row;->copy:Landroid/widget/LinearLayout;
++
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->title:Landroid/widget/TextView;
++
++    invoke-virtual {p2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 292
++    if-nez p3, :cond_5f
++
++    const-string p2, ""
++
++    goto :goto_60
++
++    :cond_5f
++    move-object p2, p3
++
++    :goto_60
++    iget v0, p1, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    invoke-virtual {p1, p2, v3, v0, v2}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object p2
++
++    iput-object p2, p0, Lio/mesalabs/unica/m3e/M3$Row;->summary:Landroid/widget/TextView;
++
++    .line 293
++    new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/4 v0, -0x1
++
++    const/4 v1, -0x2
++
++    invoke-direct {p2, v0, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    .line 294
++    const/high16 v0, 0x40000000    # 2.0f
++
++    invoke-virtual {p1, v0}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p1
++
++    iput p1, p2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
++
++    .line 295
++    iget-object p1, p0, Lio/mesalabs/unica/m3e/M3$Row;->copy:Landroid/widget/LinearLayout;
++
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->summary:Landroid/widget/TextView;
++
++    invoke-virtual {p1, v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 296
++    iget-object p1, p0, Lio/mesalabs/unica/m3e/M3$Row;->summary:Landroid/widget/TextView;
++
++    invoke-static {p3}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
++
++    move-result p2
++
++    if-eqz p2, :cond_89
++
++    const/16 p2, 0x8
++
++    goto :goto_8a
++
++    :cond_89
++    move p2, v2
++
++    :goto_8a
++    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setVisibility(I)V
++
++    .line 297
++    iget-object p1, p0, Lio/mesalabs/unica/m3e/M3$Row;->view:Landroid/widget/LinearLayout;
++
++    iget-object p2, p0, Lio/mesalabs/unica/m3e/M3$Row;->copy:Landroid/widget/LinearLayout;
++
++    new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/high16 v0, 0x3f800000    # 1.0f
++
++    invoke-direct {p3, v2, v1, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
++
++    invoke-virtual {p1, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 298
++    return-void
++.end method
++
++
++# virtual methods
++.method public chevron()Lio/mesalabs/unica/m3e/M3$Row;
++    .registers 5
++
++    .line 325
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3$Row;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    iget v1, v1, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    const/high16 v2, 0x41b00000    # 22.0f
++
++    const-string v3, "chevron"
++
++    invoke-virtual {v0, v3, v1, v2}, Lio/mesalabs/unica/m3e/M3;->iconView(Ljava/lang/String;IF)Landroid/widget/ImageView;
++
++    move-result-object v0
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/m3e/M3$Row;->trailing(Landroid/view/View;)Lio/mesalabs/unica/m3e/M3$Row;
++
++    move-result-object v0
++
++    return-object v0
++.end method
++
++.method public enabled(Z)Lio/mesalabs/unica/m3e/M3$Row;
++    .registers 3
++
++    .line 338
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->view:Landroid/widget/LinearLayout;
++
++    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->setEnabled(Z)V
++
++    .line 339
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->view:Landroid/widget/LinearLayout;
++
++    if-eqz p1, :cond_c
++
++    const/high16 p1, 0x3f800000    # 1.0f
++
++    goto :goto_f
++
++    :cond_c
++    const p1, 0x3ee66666    # 0.45f
++
++    :goto_f
++    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->setAlpha(F)V
++
++    .line 340
++    return-object p0
++.end method
++
++.method public onClick(Ljava/lang/Runnable;)Lio/mesalabs/unica/m3e/M3$Row;
++    .registers 5
++
++    .line 333
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3$Row;->view:Landroid/widget/LinearLayout;
++
++    const/4 v2, 0x1
++
++    invoke-virtual {v0, v1, p1, v2}, Lio/mesalabs/unica/m3e/M3;->clickable(Landroid/view/View;Ljava/lang/Runnable;Z)V
++
++    .line 334
++    return-object p0
++.end method
++
++.method public summary(Ljava/lang/CharSequence;)Lio/mesalabs/unica/m3e/M3$Row;
++    .registers 3
++
++    .line 301
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->summary:Landroid/widget/TextView;
++
++    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++
++    .line 302
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->summary:Landroid/widget/TextView;
++
++    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
++
++    move-result p1
++
++    if-eqz p1, :cond_10
++
++    const/16 p1, 0x8
++
++    goto :goto_11
++
++    :cond_10
++    const/4 p1, 0x0
++
++    :goto_11
++    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setVisibility(I)V
++
++    .line 303
++    return-object p0
++.end method
++
++.method public trailing(Landroid/view/View;)Lio/mesalabs/unica/m3e/M3$Row;
++    .registers 5
++
++    .line 318
++    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/4 v1, -0x2
++
++    invoke-direct {v0, v1, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    .line 319
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3$Row;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    const/high16 v2, 0x41800000    # 16.0f
++
++    invoke-virtual {v1, v2}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v1
++
++    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
++
++    .line 320
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3$Row;->view:Landroid/widget/LinearLayout;
++
++    invoke-virtual {v1, p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 321
++    return-object p0
++.end method
++
++.method public value(Ljava/lang/CharSequence;)Lio/mesalabs/unica/m3e/M3$Row;
++    .registers 6
++
++    .line 329
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3$Row;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    iget v1, v1, Lio/mesalabs/unica/m3e/M3;->primary:I
++
++    const/4 v2, 0x1
++
++    const/high16 v3, 0x41700000    # 15.0f
++
++    invoke-virtual {v0, p1, v3, v1, v2}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object p1
++
++    invoke-virtual {p0, p1}, Lio/mesalabs/unica/m3e/M3$Row;->trailing(Landroid/view/View;)Lio/mesalabs/unica/m3e/M3$Row;
++
++    move-result-object p1
++
++    return-object p1
++.end method
++
++.method public warning(Ljava/lang/CharSequence;)Lio/mesalabs/unica/m3e/M3$Row;
++    .registers 5
++
++    .line 307
++    invoke-virtual {p0, p1}, Lio/mesalabs/unica/m3e/M3$Row;->summary(Ljava/lang/CharSequence;)Lio/mesalabs/unica/m3e/M3$Row;
++
++    .line 308
++    iget-object p1, p0, Lio/mesalabs/unica/m3e/M3$Row;->summary:Landroid/widget/TextView;
++
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    iget v0, v0, Lio/mesalabs/unica/m3e/M3;->error:I
++
++    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
++
++    .line 309
++    iget-object p1, p0, Lio/mesalabs/unica/m3e/M3$Row;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    iget v0, v0, Lio/mesalabs/unica/m3e/M3;->error:I
++
++    const/high16 v1, 0x41800000    # 16.0f
++
++    const-string v2, "alert"
++
++    invoke-virtual {p1, v2, v0, v1}, Lio/mesalabs/unica/m3e/M3;->icon(Ljava/lang/String;IF)Landroid/graphics/drawable/Drawable;
++
++    move-result-object p1
++
++    .line 310
++    if-eqz p1, :cond_2f
++
++    .line 311
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->summary:Landroid/widget/TextView;
++
++    const/4 v1, 0x0
++
++    invoke-virtual {v0, p1, v1, v1, v1}, Landroid/widget/TextView;->setCompoundDrawablesRelativeWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
++
++    .line 312
++    iget-object p1, p0, Lio/mesalabs/unica/m3e/M3$Row;->summary:Landroid/widget/TextView;
++
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3$Row;->this$0:Lio/mesalabs/unica/m3e/M3;
++
++    const/high16 v1, 0x40c00000    # 6.0f
++
++    invoke-virtual {v0, v1}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v0
++
++    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setCompoundDrawablePadding(I)V
++
++    .line 314
++    :cond_2f
++    return-object p0
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/m3e/M3.smali b/smali_classes4/io/mesalabs/unica/m3e/M3.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/m3e/M3.smali
+@@ -0,0 +1,3545 @@
++.class public final Lio/mesalabs/unica/m3e/M3;
++.super Ljava/lang/Object;
++.source "M3.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/MemberClasses;
++    value = {
++        Lio/mesalabs/unica/m3e/M3$Group;,
++        Lio/mesalabs/unica/m3e/M3$Row;
++    }
++.end annotation
++
++
++# static fields
++.field public static final BAD:I = 0x1
++
++.field public static final DANGER:I = 0x4
++
++.field public static final FILLED:I = 0x0
++
++.field public static final INFO:I = 0x3
++
++.field public static final OFF:I = 0x2
++
++.field public static final OK:I = 0x0
++
++.field public static final ON_CARD:I = 0x6
++
++.field public static final OUTLINED:I = 0x2
++
++.field public static final TERTIARY:I = 0x5
++
++.field public static final TEXT:I = 0x3
++
++.field public static final TONAL:I = 0x1
++
++.field public static final TONE_BAD:I = 0x2
++
++.field public static final TONE_OFF:I = 0x3
++
++.field public static final TONE_OK:I = 0x1
++
++.field public static final TONE_ROW:I = 0x5
++
++.field public static final TONE_SC:I = 0x0
++
++.field public static final TONE_TC:I = 0x4
++
++
++# instance fields
++.field public final a:Landroid/app/Activity;
++
++.field public final dark:Z
++
++.field public final ec:I
++
++.field public final error:I
++
++.field public final ok:I
++
++.field public final okc:I
++
++.field public final on:I
++
++.field public final onEc:I
++
++.field public final onError:I
++
++.field public final onOkc:I
++
++.field public final onPc:I
++
++.field public final onPrimary:I
++
++.field public final onSc:I
++
++.field public final onTc:I
++
++.field public final onTertiary:I
++
++.field public final onVar:I
++
++.field public final outVar:I
++
++.field public final outline:I
++
++.field public final page:I
++
++.field public final pc:I
++
++.field public final primary:I
++
++.field public final row:I
++
++.field private final rowAlpha:I
++
++.field public final sHigh:I
++
++.field public final sTop:I
++
++.field public final sc:I
++
++.field private scroll:Landroid/widget/ScrollView;
++
++.field public final tc:I
++
++.field public final tertiary:I
++
++.field private final transparent:Z
++
++
++# direct methods
++.method public constructor <init>(Landroid/app/Activity;)V
++    .registers 12
++
++    .line 56
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 57
++    iput-object p1, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    .line 58
++    iget-object p1, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-virtual {p1}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
++
++    move-result-object p1
++
++    iget p1, p1, Landroid/content/res/Configuration;->uiMode:I
++
++    and-int/lit8 p1, p1, 0x30
++
++    const/16 v0, 0x20
++
++    const/4 v1, 0x1
++
++    const/4 v2, 0x0
++
++    if-ne p1, v0, :cond_1b
++
++    move p1, v1
++
++    goto :goto_1c
++
++    :cond_1b
++    move p1, v2
++
++    :goto_1c
++    iput-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    .line 59
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_26
++
++    const p1, 0x106003b
++
++    goto :goto_29
++
++    :cond_26
++    const p1, 0x106003f
++
++    :goto_29
++    iget-boolean v0, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz v0, :cond_31
++
++    const v0, -0x553801
++
++    goto :goto_34
++
++    :cond_31
++    const v0, -0xbea06f
++
++    :goto_34
++    invoke-direct {p0, p1, v0}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->primary:I
++
++    .line 60
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_42
++
++    const p1, 0x1060041
++
++    goto :goto_45
++
++    :cond_42
++    const p1, 0x1060037
++
++    :goto_45
++    iget-boolean v0, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    const/4 v3, -0x1
++
++    if-eqz v0, :cond_4e
++
++    const v0, -0xf5cfa1
++
++    goto :goto_4f
++
++    :cond_4e
++    move v0, v3
++
++    :goto_4f
++    invoke-direct {p0, p1, v0}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->onPrimary:I
++
++    .line 61
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    const v0, 0x106003a
++
++    if-eqz p1, :cond_60
++
++    const p1, 0x1060040
++
++    goto :goto_61
++
++    :cond_60
++    move p1, v0
++
++    :goto_61
++    iget-boolean v4, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    const v5, -0x291c01
++
++    if-eqz v4, :cond_6c
++
++    const v4, -0xd7b889
++
++    goto :goto_6d
++
++    :cond_6c
++    move v4, v5
++
++    :goto_6d
++    invoke-direct {p0, p1, v4}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->pc:I
++
++    .line 62
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_78
++
++    goto :goto_7b
++
++    :cond_78
++    const v0, 0x1060042
++
++    :goto_7b
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_80
++
++    goto :goto_83
++
++    :cond_80
++    const v5, -0xffe4c2
++
++    :goto_83
++    invoke-direct {p0, v0, v5}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->onPc:I
++
++    .line 63
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    const v0, 0x1060047
++
++    if-eqz p1, :cond_94
++
++    const p1, 0x106004d
++
++    goto :goto_95
++
++    :cond_94
++    move p1, v0
++
++    :goto_95
++    iget-boolean v4, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    const v5, -0x251d07
++
++    if-eqz v4, :cond_a0
++
++    const v4, -0xc1b8a7
++
++    goto :goto_a1
++
++    :cond_a0
++    move v4, v5
++
++    :goto_a1
++    invoke-direct {p0, p1, v4}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->sc:I
++
++    .line 64
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_ac
++
++    goto :goto_af
++
++    :cond_ac
++    const v0, 0x106004f
++
++    :goto_af
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_b4
++
++    goto :goto_b7
++
++    :cond_b4
++    const v5, -0xece3d5
++
++    :goto_b7
++    invoke-direct {p0, v0, v5}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->onSc:I
++
++    .line 65
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    const v0, 0x1060054
++
++    if-eqz p1, :cond_c8
++
++    const p1, 0x106005a
++
++    goto :goto_c9
++
++    :cond_c8
++    move p1, v0
++
++    :goto_c9
++    iget-boolean v4, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    const v5, -0x52703
++
++    if-eqz v4, :cond_d4
++
++    const v4, -0xa8c1a4
++
++    goto :goto_d5
++
++    :cond_d4
++    move v4, v5
++
++    :goto_d5
++    invoke-direct {p0, p1, v4}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->tc:I
++
++    .line 66
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_e0
++
++    goto :goto_e3
++
++    :cond_e0
++    const v0, 0x106005c
++
++    :goto_e3
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_e8
++
++    goto :goto_eb
++
++    :cond_e8
++    const v5, -0xd7ecd2
++
++    :goto_eb
++    invoke-direct {p0, v0, v5}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->onTc:I
++
++    .line 67
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_f9
++
++    const p1, 0x1060055
++
++    goto :goto_fc
++
++    :cond_f9
++    const p1, 0x1060059
++
++    :goto_fc
++    iget-boolean v0, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz v0, :cond_104
++
++    const v0, -0x224320
++
++    goto :goto_107
++
++    :cond_104
++    const v0, -0x8faa8b
++
++    :goto_107
++    invoke-direct {p0, p1, v0}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->tertiary:I
++
++    .line 68
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_115
++
++    const p1, 0x106005b
++
++    goto :goto_118
++
++    :cond_115
++    const p1, 0x1060051
++
++    :goto_118
++    iget-boolean v0, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz v0, :cond_120
++
++    const v0, -0xc0d7bc
++
++    goto :goto_121
++
++    :cond_120
++    move v0, v3
++
++    :goto_121
++    invoke-direct {p0, p1, v0}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->onTertiary:I
++
++    .line 69
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    const v0, 0x1060028
++
++    if-eqz p1, :cond_130
++
++    move p1, v0
++
++    goto :goto_133
++
++    :cond_130
++    const p1, 0x106001f
++
++    :goto_133
++    iget-boolean v4, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz v4, :cond_13b
++
++    const v4, -0xeeece8
++
++    goto :goto_13e
++
++    :cond_13b
++    const v4, -0xf0f09
++
++    :goto_13e
++    invoke-direct {p0, p1, v4}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->page:I
++
++    .line 70
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_14c
++
++    const p1, 0x1060027
++
++    goto :goto_14f
++
++    :cond_14c
++    const p1, 0x106001e
++
++    :goto_14f
++    iget-boolean v4, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz v4, :cond_157
++
++    const v4, -0xe0ddd9
++
++    goto :goto_158
++
++    :cond_157
++    move v4, v3
++
++    :goto_158
++    invoke-direct {p0, p1, v4}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->row:I
++
++    .line 71
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    const v4, 0x1060020
++
++    if-eqz p1, :cond_166
++
++    move v0, v4
++
++    :cond_166
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    const v5, -0x1d1d17
++
++    if-eqz p1, :cond_16f
++
++    move p1, v5
++
++    goto :goto_172
++
++    :cond_16f
++    const p1, -0xe6e3e0
++
++    :goto_172
++    invoke-direct {p0, v0, p1}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    .line 72
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    const v0, 0x106002e
++
++    const v6, 0x1060033
++
++    if-eqz p1, :cond_184
++
++    move p1, v0
++
++    goto :goto_185
++
++    :cond_184
++    move p1, v6
++
++    :goto_185
++    iget-boolean v7, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    const v8, -0x3b3930
++
++    const v9, -0xbbb8b2
++
++    if-eqz v7, :cond_191
++
++    move v7, v8
++
++    goto :goto_192
++
++    :cond_191
++    move v7, v9
++
++    :goto_192
++    invoke-direct {p0, p1, v7}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    .line 73
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_1a0
++
++    const p1, 0x1060030
++
++    goto :goto_1a3
++
++    :cond_1a0
++    const p1, 0x1060031
++
++    :goto_1a3
++    iget-boolean v7, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz v7, :cond_1ab
++
++    const v7, -0x716f67
++
++    goto :goto_1ae
++
++    :cond_1ab
++    const v7, -0x8b8881
++
++    :goto_1ae
++    invoke-direct {p0, p1, v7}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->outline:I
++
++    .line 74
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_1b9
++
++    move v0, v6
++
++    :cond_1b9
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_1be
++
++    move v8, v9
++
++    :cond_1be
++    invoke-direct {p0, v0, v8}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->outVar:I
++
++    .line 75
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_1cb
++
++    const v4, 0x1060026
++
++    :cond_1cb
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_1d3
++
++    const p1, -0xd7d5d1
++
++    goto :goto_1d6
++
++    :cond_1d3
++    const p1, -0x181712
++
++    :goto_1d6
++    invoke-direct {p0, v4, p1}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->sHigh:I
++
++    .line 76
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_1e1
++
++    goto :goto_1e4
++
++    :cond_1e1
++    const v6, 0x106002d
++
++    :goto_1e4
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_1eb
++
++    const v5, -0xcccac6
++
++    :cond_1eb
++    invoke-direct {p0, v6, v5}, Lio/mesalabs/unica/m3e/M3;->sys(II)I
++
++    move-result p1
++
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->sTop:I
++
++    .line 77
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_1f8
++
++    const/16 p1, -0x4b55
++
++    goto :goto_1fb
++
++    :cond_1f8
++    const p1, -0x45e5e6
++
++    :goto_1fb
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->error:I
++
++    .line 78
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_204
++
++    const v3, -0x96fffb
++
++    :cond_204
++    iput v3, p0, Lio/mesalabs/unica/m3e/M3;->onError:I
++
++    .line 79
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    const/16 v0, -0x252a
++
++    if-eqz p1, :cond_210
++
++    const p1, -0x6cfff6
++
++    goto :goto_211
++
++    :cond_210
++    move p1, v0
++
++    :goto_211
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->ec:I
++
++    .line 80
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_218
++
++    goto :goto_21b
++
++    :cond_218
++    const v0, -0xbefffe
++
++    :goto_21b
++    iput v0, p0, Lio/mesalabs/unica/m3e/M3;->onEc:I
++
++    .line 81
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_225
++
++    const p1, -0x692971
++
++    goto :goto_228
++
++    :cond_225
++    const p1, -0xd194d0
++
++    :goto_228
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->ok:I
++
++    .line 82
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    const v0, -0x4e0e57
++
++    if-eqz p1, :cond_235
++
++    const p1, -0xeaade0
++
++    goto :goto_236
++
++    :cond_235
++    move p1, v0
++
++    :goto_236
++    iput p1, p0, Lio/mesalabs/unica/m3e/M3;->okc:I
++
++    .line 83
++    iget-boolean p1, p0, Lio/mesalabs/unica/m3e/M3;->dark:Z
++
++    if-eqz p1, :cond_23d
++
++    goto :goto_240
++
++    :cond_23d
++    const v0, -0xffddfc
++
++    :goto_240
++    iput v0, p0, Lio/mesalabs/unica/m3e/M3;->onOkc:I
++
++    .line 84
++    iget-object p1, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-virtual {p1}, Landroid/app/Activity;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object p1
++
++    const-string v0, "unica_settings_bg_transparency_enabled"
++
++    invoke-static {p1, v0, v2}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result p1
++
++    if-eqz p1, :cond_251
++
++    goto :goto_252
++
++    :cond_251
++    move v1, v2
++
++    :goto_252
++    iput-boolean v1, p0, Lio/mesalabs/unica/m3e/M3;->transparent:Z
++
++    .line 85
++    iget-object p1, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-virtual {p1}, Landroid/app/Activity;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object p1
++
++    const-string v0, "unica_settings_bg_transparency_level"
++
++    const/16 v1, 0x46
++
++    invoke-static {p1, v0, v1}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result p1
++
++    const/16 v0, 0x64
++
++    invoke-static {v0, p1}, Ljava/lang/Math;->min(II)I
++
++    move-result p1
++
++    invoke-static {v1, p1}, Ljava/lang/Math;->max(II)I
++
++    move-result p1
++
++    .line 86
++    iget-boolean v1, p0, Lio/mesalabs/unica/m3e/M3;->transparent:Z
++
++    const/16 v2, 0xff
++
++    if-eqz v1, :cond_275
++
++    mul-int/2addr p1, v2
++
++    div-int/2addr p1, v0
++
++    sub-int/2addr v2, p1
++
++    :cond_275
++    iput v2, p0, Lio/mesalabs/unica/m3e/M3;->rowAlpha:I
++
++    .line 87
++    return-void
++.end method
++
++.method static synthetic access$000(Lio/mesalabs/unica/m3e/M3;I)I
++    .registers 2
++
++    .line 42
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/m3e/M3;->surface(I)I
++
++    move-result p0
++
++    return p0
++.end method
++
++.method static synthetic access$100(Lio/mesalabs/unica/m3e/M3;IFFFF)Landroid/graphics/drawable/GradientDrawable;
++    .registers 6
++
++    .line 42
++    invoke-direct/range {p0 .. p5}, Lio/mesalabs/unica/m3e/M3;->shape(IFFFF)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method static synthetic access$200(Lio/mesalabs/unica/m3e/M3;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/Drawable;
++    .registers 4
++
++    .line 42
++    invoke-direct {p0, p1, p2, p3}, Lio/mesalabs/unica/m3e/M3;->ripple(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/Drawable;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method static synthetic lambda$clickable$3(Ljava/lang/Runnable;Landroid/view/View;)V
++    .registers 2
++
++    .line 372
++    invoke-interface {p0}, Ljava/lang/Runnable;->run()V
++
++    return-void
++.end method
++
++.method static synthetic lambda$scaffold$0(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
++    .registers 6
++
++    .line 119
++    invoke-static {}, Landroid/view/WindowInsets$Type;->systemBars()I
++
++    move-result v0
++
++    invoke-virtual {p1, v0}, Landroid/view/WindowInsets;->getInsets(I)Landroid/graphics/Insets;
++
++    move-result-object v0
++
++    .line 120
++    iget v1, v0, Landroid/graphics/Insets;->left:I
++
++    iget v2, v0, Landroid/graphics/Insets;->top:I
++
++    iget v3, v0, Landroid/graphics/Insets;->right:I
++
++    iget v0, v0, Landroid/graphics/Insets;->bottom:I
++
++    invoke-virtual {p0, v1, v2, v3, v0}, Landroid/view/View;->setPadding(IIII)V
++
++    .line 121
++    return-object p1
++.end method
++
++.method static synthetic lambda$segmented$4(Ljava/util/function/IntConsumer;I)V
++    .registers 2
++
++    .line 502
++    invoke-interface {p0, p1}, Ljava/util/function/IntConsumer;->accept(I)V
++
++    return-void
++.end method
++
++.method static synthetic lambda$toggle$2(Landroid/widget/Switch;)V
++    .registers 2
++
++    .line 362
++    invoke-virtual {p0}, Landroid/widget/Switch;->isChecked()Z
++
++    move-result v0
++
++    xor-int/lit8 v0, v0, 0x1
++
++    invoke-virtual {p0, v0}, Landroid/widget/Switch;->setChecked(Z)V
++
++    return-void
++.end method
++
++.method private ripple(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/Drawable;
++    .registers 5
++
++    .line 204
++    iget p3, p0, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    const v0, 0xffffff
++
++    and-int/2addr p3, v0
++
++    const/high16 v0, 0x1f000000
++
++    or-int/2addr p3, v0
++
++    .line 205
++    new-instance v0, Landroid/graphics/drawable/RippleDrawable;
++
++    invoke-static {p3}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
++
++    move-result-object p3
++
++    invoke-direct {v0, p3, p1, p2}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
++
++    return-object v0
++.end method
++
++.method private shape(IFFFF)Landroid/graphics/drawable/GradientDrawable;
++    .registers 8
++
++    .line 189
++    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
++
++    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
++
++    .line 190
++    invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
++
++    .line 191
++    invoke-virtual {p0, p2}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p1
++
++    int-to-float p1, p1
++
++    invoke-virtual {p0, p3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p2
++
++    int-to-float p2, p2
++
++    invoke-virtual {p0, p4}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p3
++
++    int-to-float p3, p3
++
++    invoke-virtual {p0, p5}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p4
++
++    int-to-float p4, p4
++
++    .line 192
++    const/16 p5, 0x8
++
++    new-array p5, p5, [F
++
++    const/4 v1, 0x0
++
++    aput p1, p5, v1
++
++    const/4 v1, 0x1
++
++    aput p1, p5, v1
++
++    const/4 p1, 0x2
++
++    aput p2, p5, p1
++
++    const/4 p1, 0x3
++
++    aput p2, p5, p1
++
++    const/4 p1, 0x4
++
++    aput p3, p5, p1
++
++    const/4 p1, 0x5
++
++    aput p3, p5, p1
++
++    const/4 p1, 0x6
++
++    aput p4, p5, p1
++
++    const/4 p1, 0x7
++
++    aput p4, p5, p1
++
++    invoke-virtual {v0, p5}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadii([F)V
++
++    .line 193
++    return-object v0
++.end method
++
++.method private styleButton(Landroid/widget/TextView;IFFFF)V
++    .registers 16
++
++    .line 450
++    nop
++
++    .line 451
++    const/4 v0, 0x1
++
++    const/4 v1, 0x0
++
++    packed-switch p2, :pswitch_data_62
++
++    .line 458
++    :pswitch_6
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->primary:I
++
++    move p2, v0
++
++    move v0, v1
++
++    move v2, v0
++
++    goto :goto_37
++
++    .line 457
++    :pswitch_c
++    iget p2, p0, Lio/mesalabs/unica/m3e/M3;->row:I
++
++    invoke-direct {p0, p2}, Lio/mesalabs/unica/m3e/M3;->surface(I)I
++
++    move-result p2
++
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    move v2, p2
++
++    move p2, v0
++
++    move v0, v1
++
++    goto :goto_37
++
++    .line 456
++    :pswitch_18
++    iget p2, p0, Lio/mesalabs/unica/m3e/M3;->tertiary:I
++
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->onTertiary:I
++
++    move v2, p2
++
++    move p2, v0
++
++    move v0, v1
++
++    goto :goto_37
++
++    .line 455
++    :pswitch_20
++    iget p2, p0, Lio/mesalabs/unica/m3e/M3;->error:I
++
++    move v2, v1
++
++    goto :goto_37
++
++    .line 454
++    :pswitch_24
++    iget p2, p0, Lio/mesalabs/unica/m3e/M3;->primary:I
++
++    move v2, v1
++
++    goto :goto_37
++
++    .line 453
++    :pswitch_28
++    iget p2, p0, Lio/mesalabs/unica/m3e/M3;->sc:I
++
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->onSc:I
++
++    move v2, p2
++
++    move p2, v0
++
++    move v0, v1
++
++    goto :goto_37
++
++    .line 452
++    :pswitch_30
++    iget p2, p0, Lio/mesalabs/unica/m3e/M3;->primary:I
++
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->onPrimary:I
++
++    move v2, p2
++
++    move p2, v0
++
++    move v0, v1
++
++    .line 460
++    :goto_37
++    move-object v1, p0
++
++    move v3, p3
++
++    move v4, p4
++
++    move v5, p5
++
++    move v6, p6
++
++    invoke-direct/range {v1 .. v6}, Lio/mesalabs/unica/m3e/M3;->shape(IFFFF)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object p3
++
++    .line 461
++    if-eqz v0, :cond_4d
++
++    const/high16 p4, 0x3f800000    # 1.0f
++
++    invoke-virtual {p0, p4}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p4
++
++    iget p5, p0, Lio/mesalabs/unica/m3e/M3;->outVar:I
++
++    invoke-virtual {p3, p4, p5}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
++
++    .line 462
++    :cond_4d
++    move v8, v6
++
++    move v6, v4
++
++    const/4 v4, -0x1
++
++    move v7, v5
++
++    move v5, v3
++
++    move-object v3, p0
++
++    invoke-direct/range {v3 .. v8}, Lio/mesalabs/unica/m3e/M3;->shape(IFFFF)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object p4
++
++    invoke-direct {p0, p3, p4, v2}, Lio/mesalabs/unica/m3e/M3;->ripple(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/Drawable;
++
++    move-result-object p3
++
++    invoke-virtual {p1, p3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    .line 463
++    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setTextColor(I)V
++
++    .line 464
++    return-void
++
++    :pswitch_data_62
++    .packed-switch 0x0
++        :pswitch_30
++        :pswitch_28
++        :pswitch_24
++        :pswitch_6
++        :pswitch_20
++        :pswitch_18
++        :pswitch_c
++    .end packed-switch
++.end method
++
++.method private surface(I)I
++    .registers 4
++
++    .line 102
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->rowAlpha:I
++
++    const/16 v1, 0xff
++
++    if-ne v0, v1, :cond_7
++
++    goto :goto_10
++
++    :cond_7
++    const v0, 0xffffff
++
++    and-int/2addr p1, v0
++
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->rowAlpha:I
++
++    shl-int/lit8 v0, v0, 0x18
++
++    or-int/2addr p1, v0
++
++    :goto_10
++    return p1
++.end method
++
++.method private sys(II)I
++    .registers 4
++
++    .line 91
++    :try_start_0
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-virtual {v0, p1}, Landroid/app/Activity;->getColor(I)I
++
++    move-result p1
++    :try_end_6
++    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_6} :catch_7
++
++    return p1
++
++    .line 92
++    :catch_7
++    move-exception p1
++
++    .line 93
++    return p2
++.end method
++
++
++# virtual methods
++.method public action(Lio/mesalabs/unica/m3e/M3$Group;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/Runnable;)Lio/mesalabs/unica/m3e/M3$Row;
++    .registers 5
++
++    .line 350
++    invoke-virtual {p0, p2, p3}, Lio/mesalabs/unica/m3e/M3;->row(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Lio/mesalabs/unica/m3e/M3$Row;
++
++    move-result-object p2
++
++    invoke-virtual {p2}, Lio/mesalabs/unica/m3e/M3$Row;->chevron()Lio/mesalabs/unica/m3e/M3$Row;
++
++    move-result-object p2
++
++    invoke-virtual {p2, p4}, Lio/mesalabs/unica/m3e/M3$Row;->onClick(Ljava/lang/Runnable;)Lio/mesalabs/unica/m3e/M3$Row;
++
++    move-result-object p2
++
++    invoke-virtual {p1, p2}, Lio/mesalabs/unica/m3e/M3$Group;->add(Lio/mesalabs/unica/m3e/M3$Row;)Lio/mesalabs/unica/m3e/M3$Row;
++
++    move-result-object p1
++
++    return-object p1
++.end method
++
++.method public applyWindow()V
++    .registers 4
++
++    .line 139
++    iget-boolean v0, p0, Lio/mesalabs/unica/m3e/M3;->transparent:Z
++
++    .line 140
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    .line 139
++    const/high16 v2, 0x100000
++
++    if-eqz v0, :cond_10
++
++    invoke-virtual {v1}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
++
++    move-result-object v0
++
++    invoke-virtual {v0, v2}, Landroid/view/Window;->addFlags(I)V
++
++    goto :goto_17
++
++    .line 140
++    :cond_10
++    invoke-virtual {v1}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
++
++    move-result-object v0
++
++    invoke-virtual {v0, v2}, Landroid/view/Window;->clearFlags(I)V
++
++    .line 141
++    :goto_17
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-virtual {v0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
++
++    move-result-object v0
++
++    iget-boolean v1, p0, Lio/mesalabs/unica/m3e/M3;->transparent:Z
++
++    if-eqz v1, :cond_23
++
++    const/4 v1, -0x3
++
++    goto :goto_24
++
++    :cond_23
++    const/4 v1, -0x1
++
++    :goto_24
++    invoke-virtual {v0, v1}, Landroid/view/Window;->setFormat(I)V
++
++    .line 142
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-virtual {v0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
++
++    move-result-object v0
++
++    new-instance v1, Landroid/graphics/drawable/ColorDrawable;
++
++    iget-boolean v2, p0, Lio/mesalabs/unica/m3e/M3;->transparent:Z
++
++    if-eqz v2, :cond_35
++
++    const/4 v2, 0x0
++
++    goto :goto_37
++
++    :cond_35
++    iget v2, p0, Lio/mesalabs/unica/m3e/M3;->page:I
++
++    :goto_37
++    invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
++
++    invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
++
++    .line 143
++    return-void
++.end method
++
++.method public badge(IF)Landroid/widget/FrameLayout;
++    .registers 12
++
++    .line 547
++    const/4 v0, 0x3
++
++    const/4 v1, 0x1
++
++    if-nez p1, :cond_7
++
++    iget v2, p0, Lio/mesalabs/unica/m3e/M3;->okc:I
++
++    goto :goto_13
++
++    :cond_7
++    if-ne p1, v1, :cond_c
++
++    iget v2, p0, Lio/mesalabs/unica/m3e/M3;->ec:I
++
++    goto :goto_13
++
++    :cond_c
++    if-ne p1, v0, :cond_11
++
++    iget v2, p0, Lio/mesalabs/unica/m3e/M3;->pc:I
++
++    goto :goto_13
++
++    :cond_11
++    iget v2, p0, Lio/mesalabs/unica/m3e/M3;->sTop:I
++
++    .line 548
++    :goto_13
++    if-nez p1, :cond_18
++
++    iget v3, p0, Lio/mesalabs/unica/m3e/M3;->onOkc:I
++
++    goto :goto_24
++
++    :cond_18
++    if-ne p1, v1, :cond_1d
++
++    iget v3, p0, Lio/mesalabs/unica/m3e/M3;->onEc:I
++
++    goto :goto_24
++
++    :cond_1d
++    if-ne p1, v0, :cond_22
++
++    iget v3, p0, Lio/mesalabs/unica/m3e/M3;->onPc:I
++
++    goto :goto_24
++
++    :cond_22
++    iget v3, p0, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    .line 549
++    :goto_24
++    if-nez p1, :cond_29
++
++    const-string p1, "check"
++
++    goto :goto_35
++
++    :cond_29
++    if-ne p1, v1, :cond_2e
++
++    const-string p1, "alert"
++
++    goto :goto_35
++
++    :cond_2e
++    if-ne p1, v0, :cond_33
++
++    const-string p1, "download"
++
++    goto :goto_35
++
++    :cond_33
++    const-string p1, "dash"
++
++    .line 550
++    :goto_35
++    new-instance v0, Landroid/widget/FrameLayout;
++
++    iget-object v4, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-direct {v0, v4}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
++
++    .line 551
++    new-instance v4, Landroid/widget/ImageView;
++
++    iget-object v5, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-direct {v4, v5}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
++
++    .line 552
++    iget-object v5, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-virtual {v5}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v5
++
++    iget-object v6, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-virtual {v6}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
++
++    move-result-object v6
++
++    const-string v7, "unica_m3_cookie"
++
++    const-string v8, "drawable"
++
++    invoke-virtual {v5, v7, v8, v6}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result v5
++
++    .line 553
++    if-eqz v5, :cond_6a
++
++    .line 554
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-virtual {v1, v5}, Landroid/app/Activity;->getDrawable(I)Landroid/graphics/drawable/Drawable;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
++
++    move-result-object v1
++
++    .line 555
++    invoke-virtual {v1, v2}, Landroid/graphics/drawable/Drawable;->setTint(I)V
++
++    .line 556
++    invoke-virtual {v4, v1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
++
++    .line 557
++    goto :goto_78
++
++    .line 558
++    :cond_6a
++    new-instance v5, Landroid/graphics/drawable/GradientDrawable;
++
++    invoke-direct {v5}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
++
++    .line 559
++    invoke-virtual {v5, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
++
++    .line 560
++    invoke-virtual {v5, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
++
++    .line 561
++    invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
++
++    .line 563
++    :goto_78
++    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
++
++    invoke-virtual {p0, p2}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v2
++
++    invoke-virtual {p0, p2}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v5
++
++    invoke-direct {v1, v2, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {v0, v4, v1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 564
++    const v1, 0x3eeb851f    # 0.46f
++
++    mul-float/2addr p2, v1
++
++    invoke-virtual {p0, p1, v3, p2}, Lio/mesalabs/unica/m3e/M3;->iconView(Ljava/lang/String;IF)Landroid/widget/ImageView;
++
++    move-result-object p1
++
++    .line 565
++    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
++
++    invoke-virtual {p0, p2}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v2
++
++    invoke-virtual {p0, p2}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p2
++
++    const/16 v3, 0x11
++
++    invoke-direct {v1, v2, p2, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
++
++    invoke-virtual {v0, p1, v1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 566
++    const/4 p1, 0x2
++
++    invoke-virtual {v0, p1}, Landroid/widget/FrameLayout;->setImportantForAccessibility(I)V
++
++    .line 567
++    return-object v0
++.end method
++
++.method public button(Ljava/lang/String;IZLjava/lang/Runnable;)Landroid/widget/TextView;
++    .registers 15
++
++    .line 422
++    if-eqz p3, :cond_5
++
++    const/high16 v0, 0x41800000    # 16.0f
++
++    goto :goto_7
++
++    :cond_5
++    const/high16 v0, 0x41700000    # 15.0f
++
++    :goto_7
++    iget v1, p0, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    const/4 v2, 0x1
++
++    invoke-virtual {p0, p1, v0, v1, v2}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v4
++
++    .line 423
++    const/16 p1, 0x11
++
++    invoke-virtual {v4, p1}, Landroid/widget/TextView;->setGravity(I)V
++
++    .line 424
++    if-eqz p3, :cond_18
++
++    const/high16 p1, 0x42600000    # 56.0f
++
++    goto :goto_1a
++
++    :cond_18
++    const/high16 p1, 0x42400000    # 48.0f
++
++    :goto_1a
++    invoke-virtual {p0, p1}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p1
++
++    invoke-virtual {v4, p1}, Landroid/widget/TextView;->setMinHeight(I)V
++
++    .line 425
++    const/high16 p1, 0x41a00000    # 20.0f
++
++    invoke-virtual {p0, p1}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v0
++
++    invoke-virtual {p0, p1}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p1
++
++    const/4 v1, 0x0
++
++    invoke-virtual {v4, v0, v1, p1, v1}, Landroid/widget/TextView;->setPadding(IIII)V
++
++    .line 426
++    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object p1
++
++    invoke-virtual {v4, p1}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
++
++    .line 427
++    const/high16 p1, 0x41e00000    # 28.0f
++
++    const/high16 v0, 0x41c00000    # 24.0f
++
++    if-eqz p3, :cond_3e
++
++    move v6, p1
++
++    goto :goto_3f
++
++    :cond_3e
++    move v6, v0
++
++    :goto_3f
++    if-eqz p3, :cond_43
++
++    move v7, p1
++
++    goto :goto_44
++
++    :cond_43
++    move v7, v0
++
++    :goto_44
++    if-eqz p3, :cond_48
++
++    move v8, p1
++
++    goto :goto_49
++
++    :cond_48
++    move v8, v0
++
++    :goto_49
++    if-eqz p3, :cond_4d
++
++    move v9, p1
++
++    goto :goto_4e
++
++    :cond_4d
++    move v9, v0
++
++    :goto_4e
++    move-object v3, p0
++
++    move v5, p2
++
++    invoke-direct/range {v3 .. v9}, Lio/mesalabs/unica/m3e/M3;->styleButton(Landroid/widget/TextView;IFFFF)V
++
++    .line 428
++    new-instance p1, Lio/mesalabs/unica/m3e/M3$1;
++
++    invoke-direct {p1, p0}, Lio/mesalabs/unica/m3e/M3$1;-><init>(Lio/mesalabs/unica/m3e/M3;)V
++
++    invoke-virtual {v4, p1}, Landroid/widget/TextView;->setAccessibilityDelegate(Landroid/view/View$AccessibilityDelegate;)V
++
++    .line 434
++    if-eqz p4, :cond_60
++
++    invoke-virtual {p0, v4, p4, v2}, Lio/mesalabs/unica/m3e/M3;->clickable(Landroid/view/View;Ljava/lang/Runnable;Z)V
++
++    .line 435
++    :cond_60
++    return-object v4
++.end method
++
++.method public button(Ljava/lang/String;IZLjava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
++    .registers 6
++
++    .line 439
++    invoke-virtual {p0, p1, p2, p3, p5}, Lio/mesalabs/unica/m3e/M3;->button(Ljava/lang/String;IZLjava/lang/Runnable;)Landroid/widget/TextView;
++
++    move-result-object p1
++
++    .line 440
++    invoke-virtual {p1}, Landroid/widget/TextView;->getCurrentTextColor()I
++
++    move-result p2
++
++    const/high16 p3, 0x41a00000    # 20.0f
++
++    invoke-virtual {p0, p4, p2, p3}, Lio/mesalabs/unica/m3e/M3;->icon(Ljava/lang/String;IF)Landroid/graphics/drawable/Drawable;
++
++    move-result-object p2
++
++    .line 441
++    if-eqz p2, :cond_1d
++
++    .line 442
++    const/4 p3, 0x0
++
++    invoke-virtual {p1, p2, p3, p3, p3}, Landroid/widget/TextView;->setCompoundDrawablesRelativeWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
++
++    .line 443
++    const/high16 p2, 0x41000000    # 8.0f
++
++    invoke-virtual {p0, p2}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p2
++
++    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setCompoundDrawablePadding(I)V
++
++    .line 445
++    :cond_1d
++    return-object p1
++.end method
++
++.method public varargs buttonGroup([F[Landroid/widget/TextView;)Landroid/widget/LinearLayout;
++    .registers 15
++
++    .line 468
++    new-instance v0, Landroid/widget/LinearLayout;
++
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    .line 469
++    const/4 v1, 0x0
++
++    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
++
++    .line 470
++    move v2, v1
++
++    :goto_c
++    array-length v3, p2
++
++    if-ge v2, v3, :cond_60
++
++    .line 471
++    aget-object v5, p2, v2
++
++    .line 472
++    const/high16 v3, 0x41c00000    # 24.0f
++
++    const/high16 v11, 0x41000000    # 8.0f
++
++    if-nez v2, :cond_19
++
++    move v7, v3
++
++    goto :goto_1a
++
++    :cond_19
++    move v7, v11
++
++    :goto_1a
++    array-length v4, p2
++
++    add-int/lit8 v4, v4, -0x1
++
++    if-ne v2, v4, :cond_21
++
++    move v8, v3
++
++    goto :goto_22
++
++    :cond_21
++    move v8, v11
++
++    .line 473
++    :goto_22
++    invoke-virtual {v5}, Landroid/widget/TextView;->getTag()Ljava/lang/Object;
++
++    move-result-object v3
++
++    check-cast v3, Ljava/lang/Integer;
++
++    invoke-virtual {v3}, Ljava/lang/Integer;->intValue()I
++
++    move-result v6
++
++    move v9, v8
++
++    move v10, v7
++
++    move-object v4, p0
++
++    invoke-direct/range {v4 .. v10}, Lio/mesalabs/unica/m3e/M3;->styleButton(Landroid/widget/TextView;IFFFF)V
++
++    .line 474
++    invoke-virtual {p0, v11}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v3
++
++    invoke-virtual {p0, v11}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v4
++
++    invoke-virtual {v5, v3, v1, v4, v1}, Landroid/widget/TextView;->setPadding(IIII)V
++
++    .line 475
++    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/high16 v4, 0x42400000    # 48.0f
++
++    invoke-virtual {p0, v4}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v4
++
++    if-nez p1, :cond_4a
++
++    const/high16 v6, 0x3f800000    # 1.0f
++
++    goto :goto_4c
++
++    :cond_4a
++    aget v6, p1, v2
++
++    :goto_4c
++    invoke-direct {v3, v1, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
++
++    .line 476
++    if-lez v2, :cond_5a
++
++    const/high16 v4, 0x40000000    # 2.0f
++
++    invoke-virtual {p0, v4}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v4
++
++    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
++
++    .line 477
++    :cond_5a
++    invoke-virtual {v0, v5, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 470
++    add-int/lit8 v2, v2, 0x1
++
++    goto :goto_c
++
++    .line 479
++    :cond_60
++    return-object v0
++.end method
++
++.method public card(IF)Landroid/widget/LinearLayout;
++    .registers 8
++
++    .line 514
++    new-instance v0, Landroid/widget/LinearLayout;
++
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    .line 515
++    const/4 v1, 0x1
++
++    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
++
++    .line 516
++    const/high16 v1, 0x41a00000    # 20.0f
++
++    invoke-virtual {p0, v1}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v2
++
++    invoke-virtual {p0, v1}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v3
++
++    invoke-virtual {p0, v1}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v4
++
++    invoke-virtual {p0, v1}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v1
++
++    invoke-virtual {v0, v2, v3, v4, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
++
++    .line 517
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/m3e/M3;->surface(I)I
++
++    move-result p1
++
++    invoke-virtual {p0, p1, p2}, Lio/mesalabs/unica/m3e/M3;->shape(IF)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object p1
++
++    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    .line 518
++    return-object v0
++.end method
++
++.method public chip(Ljava/lang/String;I)Landroid/widget/TextView;
++    .registers 6
++
++    .line 523
++    packed-switch p2, :pswitch_data_5a
++
++    .line 529
++    iget p2, p0, Lio/mesalabs/unica/m3e/M3;->sc:I
++
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->onSc:I
++
++    goto :goto_24
++
++    .line 528
++    :pswitch_8
++    iget p2, p0, Lio/mesalabs/unica/m3e/M3;->row:I
++
++    invoke-direct {p0, p2}, Lio/mesalabs/unica/m3e/M3;->surface(I)I
++
++    move-result p2
++
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    goto :goto_24
++
++    .line 527
++    :pswitch_11
++    iget p2, p0, Lio/mesalabs/unica/m3e/M3;->tc:I
++
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->onTc:I
++
++    goto :goto_24
++
++    .line 526
++    :pswitch_16
++    iget p2, p0, Lio/mesalabs/unica/m3e/M3;->sTop:I
++
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    goto :goto_24
++
++    .line 525
++    :pswitch_1b
++    iget p2, p0, Lio/mesalabs/unica/m3e/M3;->ec:I
++
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->onEc:I
++
++    goto :goto_24
++
++    .line 524
++    :pswitch_20
++    iget p2, p0, Lio/mesalabs/unica/m3e/M3;->okc:I
++
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->onOkc:I
++
++    .line 531
++    :goto_24
++    const/high16 v1, 0x41480000    # 12.5f
++
++    const/4 v2, 0x1
++
++    invoke-virtual {p0, p1, v1, v0, v2}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object p1
++
++    .line 532
++    const/16 v0, 0x10
++
++    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setGravity(I)V
++
++    .line 533
++    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
++
++    .line 534
++    sget-object v0, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
++
++    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
++
++    .line 535
++    const/high16 v0, 0x41200000    # 10.0f
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v1
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v0
++
++    const/4 v2, 0x0
++
++    invoke-virtual {p1, v1, v2, v0, v2}, Landroid/widget/TextView;->setPadding(IIII)V
++
++    .line 536
++    const/high16 v0, 0x41e00000    # 28.0f
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v0
++
++    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setMinHeight(I)V
++
++    .line 537
++    const/high16 v0, 0x41000000    # 8.0f
++
++    invoke-virtual {p0, p2, v0}, Lio/mesalabs/unica/m3e/M3;->shape(IF)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object p2
++
++    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    .line 538
++    return-object p1
++
++    nop
++
++    :pswitch_data_5a
++    .packed-switch 0x1
++        :pswitch_20
++        :pswitch_1b
++        :pswitch_16
++        :pswitch_11
++        :pswitch_8
++    .end packed-switch
++.end method
++
++.method public clickable(Landroid/view/View;Ljava/lang/Runnable;Z)V
++    .registers 5
++
++    .line 368
++    const/4 v0, 0x1
++
++    invoke-virtual {p1, v0}, Landroid/view/View;->setFocusable(Z)V
++
++    .line 369
++    invoke-virtual {p1, v0}, Landroid/view/View;->setClickable(Z)V
++
++    .line 370
++    invoke-virtual {p1, p3}, Landroid/view/View;->setEnabled(Z)V
++
++    .line 371
++    if-nez p3, :cond_12
++
++    const p3, 0x3ee66666    # 0.45f
++
++    invoke-virtual {p1, p3}, Landroid/view/View;->setAlpha(F)V
++
++    .line 372
++    :cond_12
++    new-instance p3, Lio/mesalabs/unica/m3e/M3$3;
++
++    invoke-direct {p3, p2}, Lio/mesalabs/unica/m3e/M3$3;-><init>(Ljava/lang/Runnable;)V
++
++    invoke-virtual {p1, p3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
++    .line 373
++    return-void
++.end method
++
++.method public dp(F)I
++    .registers 3
++
++    .line 98
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-virtual {v0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
++
++    move-result-object v0
++
++    iget v0, v0, Landroid/util/DisplayMetrics;->density:F
++
++    mul-float/2addr p1, v0
++
++    invoke-static {p1}, Ljava/lang/Math;->round(F)I
++
++    move-result p1
++
++    return p1
++.end method
++
++.method public group(Landroid/view/ViewGroup;)Lio/mesalabs/unica/m3e/M3$Group;
++    .registers 3
++
++    .line 273
++    new-instance v0, Lio/mesalabs/unica/m3e/M3$Group;
++
++    invoke-direct {v0, p0, p1}, Lio/mesalabs/unica/m3e/M3$Group;-><init>(Lio/mesalabs/unica/m3e/M3;Landroid/view/ViewGroup;)V
++
++    return-object v0
++.end method
++
++.method public header(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/widget/TextView;
++    .registers 7
++
++    .line 159
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->primary:I
++
++    const/high16 v1, 0x41600000    # 14.0f
++
++    const/4 v2, 0x1
++
++    invoke-virtual {p0, p2, v1, v0, v2}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object p2
++
++    .line 160
++    invoke-virtual {p2, v2}, Landroid/widget/TextView;->setAccessibilityHeading(Z)V
++
++    .line 161
++    const/high16 v0, 0x41000000    # 8.0f
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v1
++
++    const/high16 v2, 0x41900000    # 18.0f
++
++    invoke-virtual {p0, v2}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v2
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v3
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v0
++
++    invoke-virtual {p2, v1, v2, v3, v0}, Landroid/widget/TextView;->setPadding(IIII)V
++
++    .line 162
++    invoke-virtual {p1, p2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
++
++    .line 163
++    return-object p2
++.end method
++
++.method public icon(Ljava/lang/String;IF)Landroid/graphics/drawable/Drawable;
++    .registers 8
++
++    .line 209
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-virtual {v0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v0
++
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v2, "ic_unica_m3_"
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v1
++
++    iget-object v2, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-virtual {v2}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
++
++    move-result-object v2
++
++    const-string v3, "drawable"
++
++    invoke-virtual {v0, v1, v3, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result v0
++
++    .line 210
++    if-nez v0, :cond_4a
++
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-virtual {v0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v0
++
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v2, "ic_unica_dash_"
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-virtual {v1}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-virtual {v0, p1, v3, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result v0
++
++    .line 211
++    :cond_4a
++    if-nez v0, :cond_4e
++
++    const/4 p1, 0x0
++
++    return-object p1
++
++    .line 212
++    :cond_4e
++    iget-object p1, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-virtual {p1, v0}, Landroid/app/Activity;->getDrawable(I)Landroid/graphics/drawable/Drawable;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
++
++    move-result-object p1
++
++    .line 213
++    invoke-virtual {p1, p2}, Landroid/graphics/drawable/Drawable;->setTint(I)V
++
++    .line 214
++    invoke-virtual {p0, p3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p2
++
++    invoke-virtual {p0, p3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p3
++
++    const/4 v0, 0x0
++
++    invoke-virtual {p1, v0, v0, p2, p3}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
++
++    .line 215
++    return-object p1
++.end method
++
++.method public iconView(Ljava/lang/String;IF)Landroid/widget/ImageView;
++    .registers 6
++
++    .line 219
++    new-instance v0, Landroid/widget/ImageView;
++
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
++
++    .line 220
++    invoke-virtual {p0, p1, p2, p3}, Lio/mesalabs/unica/m3e/M3;->icon(Ljava/lang/String;IF)Landroid/graphics/drawable/Drawable;
++
++    move-result-object p1
++
++    .line 221
++    if-eqz p1, :cond_10
++
++    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
++
++    .line 222
++    :cond_10
++    const/4 p1, 0x2
++
++    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImportantForAccessibility(I)V
++
++    .line 223
++    new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
++
++    invoke-virtual {p0, p3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p2
++
++    invoke-virtual {p0, p3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p3
++
++    invoke-direct {p1, p2, p3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 224
++    return-object v0
++.end method
++
++.method synthetic lambda$scaffold$1$io-mesalabs-unica-m3e-M3(I)V
++    .registers 4
++
++    .line 134
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3;->scroll:Landroid/widget/ScrollView;
++
++    const/4 v1, 0x0
++
++    invoke-virtual {v0, v1, p1}, Landroid/widget/ScrollView;->scrollTo(II)V
++
++    return-void
++.end method
++
++.method public varargs line(I[Landroid/view/View;)Landroid/widget/LinearLayout;
++    .registers 7
++
++    .line 572
++    new-instance v0, Landroid/widget/LinearLayout;
++
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    .line 573
++    const/4 v1, 0x0
++
++    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
++
++    .line 574
++    const/16 v2, 0x10
++
++    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
++
++    .line 575
++    nop
++
++    :goto_11
++    array-length v2, p2
++
++    if-ge v1, v2, :cond_2c
++
++    .line 576
++    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/4 v3, -0x2
++
++    invoke-direct {v2, v3, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    .line 577
++    if-lez v1, :cond_24
++
++    int-to-float v3, p1
++
++    invoke-virtual {p0, v3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v3
++
++    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
++
++    .line 578
++    :cond_24
++    aget-object v3, p2, v1
++
++    invoke-virtual {v0, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 575
++    add-int/lit8 v1, v1, 0x1
++
++    goto :goto_11
++
++    .line 580
++    :cond_2c
++    return-object v0
++.end method
++
++.method public m3Switch(Z)Landroid/widget/Switch;
++    .registers 24
++
++    .line 379
++    move-object/from16 v0, p0
++
++    new-instance v1, Landroid/widget/Switch;
++
++    iget-object v2, v0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-direct {v1, v2}, Landroid/widget/Switch;-><init>(Landroid/content/Context;)V
++
++    .line 380
++    const/4 v2, 0x0
++
++    invoke-virtual {v1, v2}, Landroid/widget/Switch;->setShowText(Z)V
++
++    .line 381
++    move/from16 v3, p1
++
++    invoke-virtual {v1, v3}, Landroid/widget/Switch;->setChecked(Z)V
++
++    .line 382
++    const v3, 0x10100a0
++
++    filled-new-array {v3}, [I
++
++    move-result-object v3
++
++    new-array v4, v2, [I
++
++    .line 383
++    new-instance v5, Landroid/graphics/drawable/StateListDrawable;
++
++    invoke-direct {v5}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
++
++    .line 384
++    iget v6, v0, Lio/mesalabs/unica/m3e/M3;->primary:I
++
++    const/high16 v7, 0x41800000    # 16.0f
++
++    invoke-virtual {v0, v6, v7}, Lio/mesalabs/unica/m3e/M3;->shape(IF)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object v6
++
++    .line 385
++    const/high16 v8, 0x42500000    # 52.0f
++
++    invoke-virtual {v0, v8}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v9
++
++    const/high16 v10, 0x42000000    # 32.0f
++
++    invoke-virtual {v0, v10}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v11
++
++    invoke-virtual {v6, v9, v11}, Landroid/graphics/drawable/GradientDrawable;->setSize(II)V
++
++    .line 386
++    iget v9, v0, Lio/mesalabs/unica/m3e/M3;->sTop:I
++
++    invoke-virtual {v0, v9, v7}, Lio/mesalabs/unica/m3e/M3;->shape(IF)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object v9
++
++    .line 387
++    const/high16 v11, 0x40000000    # 2.0f
++
++    invoke-virtual {v0, v11}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v11
++
++    iget v12, v0, Lio/mesalabs/unica/m3e/M3;->outline:I
++
++    invoke-virtual {v9, v11, v12}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
++
++    .line 388
++    invoke-virtual {v0, v8}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v11
++
++    invoke-virtual {v0, v10}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v12
++
++    invoke-virtual {v9, v11, v12}, Landroid/graphics/drawable/GradientDrawable;->setSize(II)V
++
++    .line 389
++    invoke-virtual {v5, v3, v6}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
++
++    .line 390
++    invoke-virtual {v5, v4, v9}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
++
++    .line 391
++    new-instance v6, Landroid/graphics/drawable/StateListDrawable;
++
++    invoke-direct {v6}, Landroid/graphics/drawable/StateListDrawable;-><init>()V
++
++    .line 392
++    new-instance v9, Landroid/graphics/drawable/GradientDrawable;
++
++    invoke-direct {v9}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
++
++    .line 393
++    const/4 v11, 0x1
++
++    invoke-virtual {v9, v11}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
++
++    .line 394
++    iget v12, v0, Lio/mesalabs/unica/m3e/M3;->onPrimary:I
++
++    invoke-virtual {v9, v12}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
++
++    .line 395
++    const-string v12, "check"
++
++    iget v13, v0, Lio/mesalabs/unica/m3e/M3;->primary:I
++
++    invoke-virtual {v0, v12, v13, v7}, Lio/mesalabs/unica/m3e/M3;->icon(Ljava/lang/String;IF)Landroid/graphics/drawable/Drawable;
++
++    move-result-object v7
++
++    .line 396
++    const/4 v12, 0x2
++
++    if-nez v7, :cond_82
++
++    new-instance v13, Landroid/graphics/drawable/LayerDrawable;
++
++    new-array v14, v11, [Landroid/graphics/drawable/Drawable;
++
++    aput-object v9, v14, v2
++
++    invoke-direct {v13, v14}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
++
++    move-object v15, v13
++
++    goto :goto_8e
++
++    .line 397
++    :cond_82
++    new-instance v13, Landroid/graphics/drawable/LayerDrawable;
++
++    new-array v14, v12, [Landroid/graphics/drawable/Drawable;
++
++    aput-object v9, v14, v2
++
++    aput-object v7, v14, v11
++
++    invoke-direct {v13, v14}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
++
++    move-object v15, v13
++
++    .line 398
++    :goto_8e
++    const/high16 v9, 0x3f800000    # 1.0f
++
++    invoke-virtual {v0, v9}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v17
++
++    const/high16 v13, 0x40800000    # 4.0f
++
++    invoke-virtual {v0, v13}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v18
++
++    invoke-virtual {v0, v9}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v19
++
++    invoke-virtual {v0, v13}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v20
++
++    const/16 v16, 0x0
++
++    invoke-virtual/range {v15 .. v20}, Landroid/graphics/drawable/LayerDrawable;->setLayerInset(IIIII)V
++
++    .line 399
++    const/high16 v9, 0x41000000    # 8.0f
++
++    const/high16 v13, 0x40a00000    # 5.0f
++
++    if-eqz v7, :cond_c2
++
++    invoke-virtual {v0, v13}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v17
++
++    invoke-virtual {v0, v9}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v18
++
++    invoke-virtual {v0, v13}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v19
++
++    invoke-virtual {v0, v9}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v20
++
++    const/16 v16, 0x1
++
++    invoke-virtual/range {v15 .. v20}, Landroid/graphics/drawable/LayerDrawable;->setLayerInset(IIIII)V
++
++    .line 400
++    :cond_c2
++    new-instance v7, Landroid/graphics/drawable/GradientDrawable;
++
++    invoke-direct {v7}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
++
++    .line 401
++    invoke-virtual {v7, v11}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
++
++    .line 402
++    iget v14, v0, Lio/mesalabs/unica/m3e/M3;->outline:I
++
++    invoke-virtual {v7, v14}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
++
++    .line 403
++    new-instance v14, Landroid/graphics/drawable/LayerDrawable;
++
++    new-array v8, v11, [Landroid/graphics/drawable/Drawable;
++
++    aput-object v7, v8, v2
++
++    invoke-direct {v14, v8}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
++
++    .line 404
++    invoke-virtual {v0, v13}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v18
++
++    invoke-virtual {v0, v9}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v19
++
++    invoke-virtual {v0, v13}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v20
++
++    invoke-virtual {v0, v9}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v21
++
++    const/16 v17, 0x0
++
++    move-object/from16 v16, v14
++
++    invoke-virtual/range {v16 .. v21}, Landroid/graphics/drawable/LayerDrawable;->setLayerInset(IIIII)V
++
++    .line 405
++    new-instance v7, Landroid/graphics/drawable/GradientDrawable;
++
++    invoke-direct {v7}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
++
++    .line 406
++    const/high16 v8, 0x41d00000    # 26.0f
++
++    invoke-virtual {v0, v8}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v8
++
++    invoke-virtual {v0, v10}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v9
++
++    invoke-virtual {v7, v8, v9}, Landroid/graphics/drawable/GradientDrawable;->setSize(II)V
++
++    .line 407
++    invoke-virtual {v7, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
++
++    .line 408
++    new-instance v8, Landroid/graphics/drawable/LayerDrawable;
++
++    new-array v9, v12, [Landroid/graphics/drawable/Drawable;
++
++    aput-object v7, v9, v2
++
++    aput-object v15, v9, v11
++
++    invoke-direct {v8, v9}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
++
++    invoke-virtual {v6, v3, v8}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
++
++    .line 409
++    new-instance v3, Landroid/graphics/drawable/LayerDrawable;
++
++    new-array v8, v12, [Landroid/graphics/drawable/Drawable;
++
++    aput-object v7, v8, v2
++
++    aput-object v16, v8, v11
++
++    invoke-direct {v3, v8}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
++
++    invoke-virtual {v6, v4, v3}, Landroid/graphics/drawable/StateListDrawable;->addState([ILandroid/graphics/drawable/Drawable;)V
++
++    .line 410
++    invoke-virtual {v1, v5}, Landroid/widget/Switch;->setTrackDrawable(Landroid/graphics/drawable/Drawable;)V
++
++    .line 411
++    invoke-virtual {v1, v6}, Landroid/widget/Switch;->setThumbDrawable(Landroid/graphics/drawable/Drawable;)V
++
++    .line 412
++    const/4 v2, 0x0
++
++    invoke-virtual {v1, v2}, Landroid/widget/Switch;->setThumbTintList(Landroid/content/res/ColorStateList;)V
++
++    .line 413
++    invoke-virtual {v1, v2}, Landroid/widget/Switch;->setTrackTintList(Landroid/content/res/ColorStateList;)V
++
++    .line 414
++    const/high16 v3, 0x42500000    # 52.0f
++
++    invoke-virtual {v0, v3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v0
++
++    invoke-virtual {v1, v0}, Landroid/widget/Switch;->setSwitchMinWidth(I)V
++
++    .line 415
++    invoke-virtual {v1, v2}, Landroid/widget/Switch;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    .line 416
++    return-object v1
++.end method
++
++.method public note(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/widget/TextView;
++    .registers 7
++
++    .line 168
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    const/4 v1, 0x0
++
++    const/high16 v2, 0x41500000    # 13.0f
++
++    invoke-virtual {p0, p2, v2, v0, v1}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object p2
++
++    .line 169
++    iget v0, p0, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    const/high16 v1, 0x41900000    # 18.0f
++
++    const-string v2, "info"
++
++    invoke-virtual {p0, v2, v0, v1}, Lio/mesalabs/unica/m3e/M3;->icon(Ljava/lang/String;IF)Landroid/graphics/drawable/Drawable;
++
++    move-result-object v0
++
++    .line 170
++    if-eqz v0, :cond_22
++
++    .line 171
++    const/4 v1, 0x0
++
++    invoke-virtual {p2, v0, v1, v1, v1}, Landroid/widget/TextView;->setCompoundDrawablesRelativeWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
++
++    .line 172
++    const/high16 v0, 0x41200000    # 10.0f
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v0
++
++    invoke-virtual {p2, v0}, Landroid/widget/TextView;->setCompoundDrawablePadding(I)V
++
++    .line 174
++    :cond_22
++    const/high16 v0, 0x41a00000    # 20.0f
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v1
++
++    const/high16 v2, 0x41000000    # 8.0f
++
++    invoke-virtual {p0, v2}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v2
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v0
++
++    const/high16 v3, 0x40800000    # 4.0f
++
++    invoke-virtual {p0, v3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v3
++
++    invoke-virtual {p2, v1, v2, v0, v3}, Landroid/widget/TextView;->setPadding(IIII)V
++
++    .line 175
++    invoke-virtual {p1, p2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
++
++    .line 176
++    return-object p2
++.end method
++
++.method public pressable(IFZ)Landroid/graphics/drawable/Drawable;
++    .registers 8
++
++    .line 198
++    if-eqz p3, :cond_4
++
++    const/4 v0, 0x0
++
++    goto :goto_8
++
++    :cond_4
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/m3e/M3;->surface(I)I
++
++    move-result v0
++
++    :goto_8
++    invoke-virtual {p0, v0, p2}, Lio/mesalabs/unica/m3e/M3;->shape(IF)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object v0
++
++    .line 199
++    if-eqz p3, :cond_27
++
++    const/high16 p3, 0x40000000    # 2.0f
++
++    invoke-virtual {p0, p3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p3
++
++    iget v1, p0, Lio/mesalabs/unica/m3e/M3;->outVar:I
++
++    const/high16 v2, 0x40c00000    # 6.0f
++
++    invoke-virtual {p0, v2}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v2
++
++    int-to-float v2, v2
++
++    const/high16 v3, 0x40800000    # 4.0f
++
++    invoke-virtual {p0, v3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v3
++
++    int-to-float v3, v3
++
++    invoke-virtual {v0, p3, v1, v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(IIFF)V
++
++    .line 200
++    :cond_27
++    const/4 p3, -0x1
++
++    invoke-virtual {p0, p3, p2}, Lio/mesalabs/unica/m3e/M3;->shape(IF)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object p2
++
++    invoke-direct {p0, v0, p2, p1}, Lio/mesalabs/unica/m3e/M3;->ripple(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/Drawable;
++
++    move-result-object p1
++
++    return-object p1
++.end method
++
++.method public row(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Lio/mesalabs/unica/m3e/M3$Row;
++    .registers 4
++
++    .line 345
++    new-instance v0, Lio/mesalabs/unica/m3e/M3$Row;
++
++    invoke-direct {v0, p0, p1, p2}, Lio/mesalabs/unica/m3e/M3$Row;-><init>(Lio/mesalabs/unica/m3e/M3;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
++
++    return-object v0
++.end method
++
++.method public scaffold(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;
++    .registers 12
++
++    .line 109
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3;->scroll:Landroid/widget/ScrollView;
++
++    const/4 v1, 0x0
++
++    if-nez v0, :cond_7
++
++    move v0, v1
++
++    goto :goto_d
++
++    :cond_7
++    iget-object v0, p0, Lio/mesalabs/unica/m3e/M3;->scroll:Landroid/widget/ScrollView;
++
++    invoke-virtual {v0}, Landroid/widget/ScrollView;->getScrollY()I
++
++    move-result v0
++
++    .line 110
++    :goto_d
++    invoke-virtual {p0}, Lio/mesalabs/unica/m3e/M3;->applyWindow()V
++
++    .line 111
++    new-instance v2, Landroid/widget/ScrollView;
++
++    iget-object v3, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-direct {v2, v3}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
++
++    iput-object v2, p0, Lio/mesalabs/unica/m3e/M3;->scroll:Landroid/widget/ScrollView;
++
++    .line 112
++    iget-object v2, p0, Lio/mesalabs/unica/m3e/M3;->scroll:Landroid/widget/ScrollView;
++
++    const/4 v3, 0x1
++
++    invoke-virtual {v2, v3}, Landroid/widget/ScrollView;->setFillViewport(Z)V
++
++    .line 113
++    new-instance v2, Landroid/widget/LinearLayout;
++
++    iget-object v4, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-direct {v2, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    .line 114
++    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
++
++    .line 115
++    const/high16 v4, 0x41400000    # 12.0f
++
++    invoke-virtual {p0, v4}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v5
++
++    invoke-virtual {p0, v4}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v6
++
++    const/high16 v7, 0x41e00000    # 28.0f
++
++    invoke-virtual {p0, v7}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v7
++
++    invoke-virtual {v2, v5, v1, v6, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
++
++    .line 116
++    iget-object v5, p0, Lio/mesalabs/unica/m3e/M3;->scroll:Landroid/widget/ScrollView;
++
++    invoke-virtual {v5, v2}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
++
++    .line 117
++    iget-object v5, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    iget-object v6, p0, Lio/mesalabs/unica/m3e/M3;->scroll:Landroid/widget/ScrollView;
++
++    invoke-virtual {v5, v6}, Landroid/app/Activity;->setContentView(Landroid/view/View;)V
++
++    .line 118
++    iget-object v5, p0, Lio/mesalabs/unica/m3e/M3;->scroll:Landroid/widget/ScrollView;
++
++    new-instance v6, Lio/mesalabs/unica/m3e/M3$0;
++
++    invoke-direct {v6}, Lio/mesalabs/unica/m3e/M3$0;-><init>()V
++
++    invoke-virtual {v5, v6}, Landroid/widget/ScrollView;->setOnApplyWindowInsetsListener(Landroid/view/View$OnApplyWindowInsetsListener;)V
++
++    .line 123
++    const/high16 v5, 0x41a00000    # 20.0f
++
++    if-eqz p1, :cond_80
++
++    .line 124
++    const/high16 v6, 0x42000000    # 32.0f
++
++    iget v7, p0, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    invoke-virtual {p0, p1, v6, v7, v3}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object p1
++
++    .line 125
++    invoke-virtual {p1, v3}, Landroid/widget/TextView;->setAccessibilityHeading(Z)V
++
++    .line 126
++    invoke-virtual {p0, v4}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v3
++
++    invoke-virtual {p0, v5}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v6
++
++    invoke-virtual {p0, v4}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v7
++
++    if-nez p2, :cond_74
++
++    invoke-virtual {p0, v5}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v8
++
++    goto :goto_7a
++
++    :cond_74
++    const/high16 v8, 0x40800000    # 4.0f
++
++    invoke-virtual {p0, v8}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v8
++
++    :goto_7a
++    invoke-virtual {p1, v3, v6, v7, v8}, Landroid/widget/TextView;->setPadding(IIII)V
++
++    .line 127
++    invoke-virtual {v2, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 129
++    :cond_80
++    if-eqz p2, :cond_9c
++
++    .line 130
++    const/high16 p1, 0x41800000    # 16.0f
++
++    iget v3, p0, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    invoke-virtual {p0, p2, p1, v3, v1}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object p1
++
++    .line 131
++    invoke-virtual {p0, v4}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p2
++
++    invoke-virtual {p0, v4}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v3
++
++    invoke-virtual {p0, v5}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v4
++
++    invoke-virtual {p1, p2, v1, v3, v4}, Landroid/widget/TextView;->setPadding(IIII)V
++
++    .line 132
++    invoke-virtual {v2, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 134
++    :cond_9c
++    if-lez v0, :cond_a8
++
++    iget-object p1, p0, Lio/mesalabs/unica/m3e/M3;->scroll:Landroid/widget/ScrollView;
++
++    new-instance p2, Lio/mesalabs/unica/m3e/M3$2;
++
++    invoke-direct {p2, p0, v0}, Lio/mesalabs/unica/m3e/M3$2;-><init>(Lio/mesalabs/unica/m3e/M3;I)V
++
++    invoke-virtual {p1, p2}, Landroid/widget/ScrollView;->post(Ljava/lang/Runnable;)Z
++
++    .line 135
++    :cond_a8
++    return-object v2
++.end method
++
++.method public segmented([Ljava/lang/String;ILjava/util/function/IntConsumer;)Landroid/widget/LinearLayout;
++    .registers 19
++
++    .line 484
++    move-object/from16 v6, p1
++
++    new-instance v7, Landroid/widget/LinearLayout;
++
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-direct {v7, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    .line 485
++    const/4 v8, 0x0
++
++    invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->setOrientation(I)V
++
++    .line 486
++    move v9, v8
++
++    :goto_e
++    array-length v1, v6
++
++    if-ge v9, v1, :cond_c3
++
++    .line 487
++    nop
++
++    .line 488
++    const/4 v10, 0x1
++
++    move/from16 v11, p2
++
++    if-ne v9, v11, :cond_19
++
++    move v12, v10
++
++    goto :goto_1a
++
++    :cond_19
++    move v12, v8
++
++    .line 489
++    :goto_1a
++    aget-object v1, v6, v9
++
++    if-eqz v12, :cond_21
++
++    iget v2, p0, Lio/mesalabs/unica/m3e/M3;->onPrimary:I
++
++    goto :goto_23
++
++    :cond_21
++    iget v2, p0, Lio/mesalabs/unica/m3e/M3;->onSc:I
++
++    :goto_23
++    const/high16 v3, 0x41600000    # 14.0f
++
++    invoke-virtual {p0, v1, v3, v2, v10}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v13
++
++    .line 490
++    const/16 v1, 0x11
++
++    invoke-virtual {v13, v1}, Landroid/widget/TextView;->setGravity(I)V
++
++    .line 491
++    const/high16 v1, 0x40c00000    # 6.0f
++
++    const/high16 v2, 0x41c00000    # 24.0f
++
++    if-nez v12, :cond_3a
++
++    if-nez v9, :cond_37
++
++    goto :goto_3a
++
++    :cond_37
++    move v3, v2
++
++    move v2, v1
++
++    goto :goto_3b
++
++    :cond_3a
++    :goto_3a
++    move v3, v2
++
++    :goto_3b
++    if-nez v12, :cond_43
++
++    array-length v4, v6
++
++    sub-int/2addr v4, v10
++
++    if-ne v9, v4, :cond_42
++
++    goto :goto_43
++
++    :cond_42
++    move v3, v1
++
++    .line 492
++    :cond_43
++    :goto_43
++    if-eqz v12, :cond_48
++
++    iget v1, p0, Lio/mesalabs/unica/m3e/M3;->primary:I
++
++    goto :goto_4a
++
++    :cond_48
++    iget v1, p0, Lio/mesalabs/unica/m3e/M3;->sc:I
++
++    :goto_4a
++    move v4, v3
++
++    move v5, v2
++
++    move-object v0, p0
++
++    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/m3e/M3;->shape(IFFFF)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object v14
++
++    const/4 v1, -0x1
++
++    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/m3e/M3;->shape(IFFFF)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object v1
++
++    iget v2, p0, Lio/mesalabs/unica/m3e/M3;->sc:I
++
++    invoke-direct {p0, v14, v1, v2}, Lio/mesalabs/unica/m3e/M3;->ripple(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/Drawable;
++
++    move-result-object v1
++
++    invoke-virtual {v13, v1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    .line 493
++    if-eqz v12, :cond_7a
++
++    .line 494
++    iget v1, p0, Lio/mesalabs/unica/m3e/M3;->onPrimary:I
++
++    const/high16 v2, 0x41800000    # 16.0f
++
++    const-string v3, "check"
++
++    invoke-virtual {p0, v3, v1, v2}, Lio/mesalabs/unica/m3e/M3;->icon(Ljava/lang/String;IF)Landroid/graphics/drawable/Drawable;
++
++    move-result-object v1
++
++    .line 495
++    if-eqz v1, :cond_7a
++
++    .line 496
++    const/4 v2, 0x0
++
++    invoke-virtual {v13, v1, v2, v2, v2}, Landroid/widget/TextView;->setCompoundDrawablesRelativeWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
++
++    .line 497
++    const/high16 v1, 0x40800000    # 4.0f
++
++    invoke-virtual {p0, v1}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v1
++
++    invoke-virtual {v13, v1}, Landroid/widget/TextView;->setCompoundDrawablePadding(I)V
++
++    .line 500
++    :cond_7a
++    invoke-virtual {v13, v12}, Landroid/widget/TextView;->setSelected(Z)V
++
++    .line 501
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    aget-object v2, v6, v9
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    if-eqz v12, :cond_8d
++
++    const-string v2, ", selected"
++
++    goto :goto_8f
++
++    :cond_8d
++    const-string v2, ""
++
++    :goto_8f
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-virtual {v13, v1}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
++
++    .line 502
++    new-instance v1, Lio/mesalabs/unica/m3e/M3$4;
++
++    move-object/from16 v2, p3
++
++    invoke-direct {v1, v2, v9}, Lio/mesalabs/unica/m3e/M3$4;-><init>(Ljava/util/function/IntConsumer;I)V
++
++    invoke-virtual {p0, v13, v1, v10}, Lio/mesalabs/unica/m3e/M3;->clickable(Landroid/view/View;Ljava/lang/Runnable;Z)V
++
++    .line 503
++    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/high16 v3, 0x42400000    # 48.0f
++
++    invoke-virtual {p0, v3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v3
++
++    const/high16 v4, 0x3f800000    # 1.0f
++
++    invoke-direct {v1, v8, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
++
++    .line 504
++    if-lez v9, :cond_bc
++
++    const/high16 v3, 0x40000000    # 2.0f
++
++    invoke-virtual {p0, v3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v3
++
++    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
++
++    .line 505
++    :cond_bc
++    invoke-virtual {v7, v13, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 486
++    add-int/lit8 v9, v9, 0x1
++
++    goto/16 :goto_e
++
++    .line 507
++    :cond_c3
++    return-object v7
++.end method
++
++.method public shape(IF)Landroid/graphics/drawable/GradientDrawable;
++    .registers 4
++
++    .line 182
++    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
++
++    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
++
++    .line 183
++    invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
++
++    .line 184
++    invoke-virtual {p0, p2}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p1
++
++    int-to-float p1, p1
++
++    invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
++
++    .line 185
++    return-object v0
++.end method
++
++.method public stack(Landroid/view/ViewGroup;Landroid/view/View;I)Landroid/view/View;
++    .registers 7
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "<T:",
++            "Landroid/view/View;",
++            ">(",
++            "Landroid/view/ViewGroup;",
++            "TT;I)TT;"
++        }
++    .end annotation
++
++    .line 585
++    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/4 v1, -0x1
++
++    const/4 v2, -0x2
++
++    invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    .line 586
++    int-to-float p3, p3
++
++    invoke-virtual {p0, p3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p3
++
++    iput p3, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
++
++    .line 587
++    invoke-virtual {p1, p2, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 588
++    return-object p2
++.end method
++
++.method public stateColor(I)I
++    .registers 3
++
++    .line 542
++    if-nez p1, :cond_5
++
++    iget p1, p0, Lio/mesalabs/unica/m3e/M3;->ok:I
++
++    goto :goto_13
++
++    :cond_5
++    const/4 v0, 0x1
++
++    if-ne p1, v0, :cond_b
++
++    iget p1, p0, Lio/mesalabs/unica/m3e/M3;->error:I
++
++    goto :goto_13
++
++    :cond_b
++    const/4 v0, 0x3
++
++    if-ne p1, v0, :cond_11
++
++    iget p1, p0, Lio/mesalabs/unica/m3e/M3;->primary:I
++
++    goto :goto_13
++
++    :cond_11
++    iget p1, p0, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    :goto_13
++    return p1
++.end method
++
++.method public text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++    .registers 7
++
++    .line 148
++    new-instance v0, Landroid/widget/TextView;
++
++    iget-object v1, p0, Lio/mesalabs/unica/m3e/M3;->a:Landroid/app/Activity;
++
++    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
++
++    .line 149
++    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++
++    .line 150
++    const/4 p1, 0x2
++
++    invoke-virtual {v0, p1, p2}, Landroid/widget/TextView;->setTextSize(IF)V
++
++    .line 151
++    invoke-virtual {v0, p3}, Landroid/widget/TextView;->setTextColor(I)V
++
++    .line 152
++    if-eqz p4, :cond_1f
++
++    sget-object p1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
++
++    const/16 p2, 0x258
++
++    const/4 p3, 0x0
++
++    invoke-static {p1, p2, p3}, Landroid/graphics/Typeface;->create(Landroid/graphics/Typeface;IZ)Landroid/graphics/Typeface;
++
++    move-result-object p1
++
++    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
++
++    .line 153
++    :cond_1f
++    const/4 p1, 0x1
++
++    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setBreakStrategy(I)V
++
++    .line 154
++    return-object v0
++.end method
++
++.method public toggle(Lio/mesalabs/unica/m3e/M3$Group;Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZZLandroid/widget/CompoundButton$OnCheckedChangeListener;)Landroid/widget/Switch;
++    .registers 7
++
++    .line 356
++    invoke-virtual {p0, p2, p3}, Lio/mesalabs/unica/m3e/M3;->row(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Lio/mesalabs/unica/m3e/M3$Row;
++
++    move-result-object p3
++
++    .line 357
++    invoke-virtual {p0, p4}, Lio/mesalabs/unica/m3e/M3;->m3Switch(Z)Landroid/widget/Switch;
++
++    move-result-object p4
++
++    .line 358
++    invoke-virtual {p4, p2}, Landroid/widget/Switch;->setContentDescription(Ljava/lang/CharSequence;)V
++
++    .line 359
++    invoke-virtual {p4, p5}, Landroid/widget/Switch;->setEnabled(Z)V
++
++    .line 360
++    invoke-virtual {p3, p4}, Lio/mesalabs/unica/m3e/M3$Row;->trailing(Landroid/view/View;)Lio/mesalabs/unica/m3e/M3$Row;
++
++    .line 361
++    if-eqz p6, :cond_16
++
++    invoke-virtual {p4, p6}, Landroid/widget/Switch;->setOnCheckedChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
++
++    .line 362
++    :cond_16
++    iget-object p2, p3, Lio/mesalabs/unica/m3e/M3$Row;->view:Landroid/widget/LinearLayout;
++
++    new-instance p6, Lio/mesalabs/unica/m3e/M3$5;
++
++    invoke-direct {p6, p4}, Lio/mesalabs/unica/m3e/M3$5;-><init>(Landroid/widget/Switch;)V
++
++    invoke-virtual {p0, p2, p6, p5}, Lio/mesalabs/unica/m3e/M3;->clickable(Landroid/view/View;Ljava/lang/Runnable;Z)V
++
++    .line 363
++    invoke-virtual {p1, p3}, Lio/mesalabs/unica/m3e/M3$Group;->add(Lio/mesalabs/unica/m3e/M3$Row;)Lio/mesalabs/unica/m3e/M3$Row;
++
++    .line 364
++    return-object p4
++.end method
+

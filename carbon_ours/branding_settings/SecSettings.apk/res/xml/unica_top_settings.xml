@@ -20,5 +20,9 @@
     <io.mesalabs.unica.settings.preference.IconPreference android:icon="@drawable/ic_unica_settings_spoof" android:title="@string/unica_spoof_settings_title" android:key="unica_spoof_settings" android:fragment="io.mesalabs.unica.settings.spoof.SpoofSettingsFragment" settings:controller="io.mesalabs.unica.settings.spoof.SpoofSettingsPreferenceController" />
     <io.mesalabs.unica.settings.preference.IconPreference android:icon="@drawable/ic_unica_settings_extra" android:title="@string/unica_extra_settings_title" android:key="unica_extra_settings" android:fragment="io.mesalabs.unica.settings.extra.ExtraSettingsFragment" settings:controller="io.mesalabs.unica.settings.extra.ExtraSettingsPreferenceController" />
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <io.mesalabs.unica.settings.preference.IconPreference android:icon="@drawable/ic_unica_troubleshooting" android:title="@string/unica_troubleshooting_title" android:key="unica_troubleshooting" android:summary="@string/unica_troubleshooting_summary">
+        <intent android:targetPackage="com.android.settings" android:targetClass="io.mesalabs.unica.troubleshooting.TroubleshootingActivity" />
+    </io.mesalabs.unica.settings.preference.IconPreference>
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <io.mesalabs.unica.settings.preference.IconPreference android:icon="@drawable/ic_unica_settings_credits" android:title="@string/carbon_credits_category_title" android:key="carbon_credits_settings" android:fragment="io.mesalabs.unica.settings.credits.CreditsSettingsFragment" settings:controller="io.mesalabs.unica.settings.credits.CreditsSettingsPreferenceController" />
 </PreferenceScreen>

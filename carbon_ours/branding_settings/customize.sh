@@ -482,6 +482,66 @@ if [ -f "$CARBON_VIDEO_WP" ]; then
     SET_METADATA "system" "system/media/video/carbon_animated_lockscreen.mp4" 0 0 644 "u:object_r:system_file:s0"
 fi
 
+# Install Troubleshooting UI (0014), catalog, overlap registry and SELinux policy
+if [ -f "$MODPATH/troubleshooting/0014-Add-Troubleshooting.patch" ]; then
+    LOG "- Adding Troubleshooting menu to /system/system/priv-app/SecSettings.apk"
+    if [ ! -f "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/smali_classes4/io/mesalabs/unica/troubleshooting/TroubleshootingActivity.smali" ]; then
+        APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+            "$MODPATH/troubleshooting/0014-Add-Troubleshooting.patch" \
+            || ABORT "Failed to apply Troubleshooting patch"
+    fi
+    [ -f "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/smali_classes4/io/mesalabs/unica/troubleshooting/TroubleshootingActivity.smali" ] \
+        || ABORT "Troubleshooting smali missing after patch"
+
+    python3 - "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/AndroidManifest.xml" << 'PYEOF' || ABORT "Failed to add Troubleshooting permissions"
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+manifest_path = Path(sys.argv[1])
+manifest = manifest_path.read_text()
+perms = [
+    "io.mesalabs.rezoss.permission.QWEN_ENGINE",
+    "android.permission.READ_LOGS",
+    "android.permission.QUERY_ALL_PACKAGES",
+]
+insert_tags = "".join(
+    f'    <uses-permission android:name="{perm}"/>\n'
+    for perm in perms
+    if perm not in manifest
+)
+if insert_tags:
+    anchor = "    <uses-permission "
+    if anchor not in manifest:
+        raise SystemExit("Missing <uses-permission> anchor in SecSettings AndroidManifest.xml")
+    manifest = manifest.replace(anchor, insert_tags + anchor, 1)
+    manifest_path.write_text(manifest)
+ET.parse(manifest_path)
+PYEOF
+
+    if [ -d "$WORK_DIR/system/system/etc/selinux" ]; then
+        LOG "- Compiling Troubleshooting compatibility catalog and SELinux policy"
+        python3 "$MODPATH/troubleshooting/compile-catalog.py" \
+            --output-dir "$WORK_DIR/system/system/etc/unica" --no-backup \
+            || ABORT "Failed to compile Troubleshooting compatibility catalog"
+        for _UNICA_COMPAT_TABLE in \
+            troubleshooting-root-purposes.tsv \
+            troubleshooting-lsposed-purposes.json \
+            troubleshooting-lsposed-conflicts.json \
+            troubleshooting-registry-info.json; do
+            SET_METADATA "system" "system/etc/unica/$_UNICA_COMPAT_TABLE" 0 0 644 "u:object_r:system_file:s0"
+        done
+        unset _UNICA_COMPAT_TABLE
+        python3 "$MODPATH/troubleshooting/install-policy.py" "$WORK_DIR" \
+            || ABORT "Failed to install Troubleshooting SELinux policy"
+        python3 "$MODPATH/troubleshooting/registry.py" \
+            "$WORK_DIR/system/system/etc/unica/troubleshooting-targets.tsv" \
+            || ABORT "Failed to index Troubleshooting conflict targets"
+        SET_METADATA "system" "system/etc/unica/troubleshooting-targets.tsv" 0 0 644 "u:object_r:system_file:s0"
+        SET_METADATA "system" "system/bin/unica-troubleshooting" 0 0 755 "u:object_r:unica_troubleshooting_exec:s0"
+    fi
+fi
+
 # Install GPU tuning SELinux policies and block labels
 if [ -f "$SRC_DIR/carbon_ours/gpu_tuning/install-policy.py" ]; then
     LOG "- Installing GPU tuning SELinux policy"

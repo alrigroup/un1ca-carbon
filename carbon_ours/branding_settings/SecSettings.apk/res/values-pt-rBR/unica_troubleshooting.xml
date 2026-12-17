@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_support_group_title">Suporte</string>
+    <string name="unica_troubleshooting_title">Solução de problemas</string>
+    <string name="unica_troubleshooting_summary">Conflitos de módulos e análise de logs por IA</string>
+</resources>

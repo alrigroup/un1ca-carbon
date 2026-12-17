@@ -8,11 +8,17 @@
 /system/etc/init/unica_scpm_allowlist\.rc u:object_r:system_file:s0
 /system/etc/init/carbon_power\.rc u:object_r:system_file:s0
 /system/etc/init/unica_gpu\.rc u:object_r:system_file:s0
+/system/etc/init/unica_troubleshooting\.rc u:object_r:system_file:s0
 /system/bin/carbon_power_engine u:object_r:system_file:s0
 /system/bin/unica-gpu u:object_r:unica_gpu_exec:s0
+/system/bin/unica-troubleshooting u:object_r:unica_troubleshooting_exec:s0
 /system/priv-app/QWEN_LLM_rezoss_stub(/.*)? u:object_r:system_file:s0
 /system/etc/init/vulkan\.rc u:object_r:system_file:s0
 /system/etc/unica(/.*)? u:object_r:system_file:s0
 /system/etc/unica/notification_ai_scpm_policies\.json u:object_r:system_file:s0
 /system/etc/unica/now_nudge_defaults\.sh u:object_r:system_file:s0
 /system/etc/unica/scpm_allowlist_apply\.sh u:object_r:system_file:s0
+/system/etc/unica/troubleshooting-lsposed-conflicts\.json u:object_r:system_file:s0
+/system/etc/unica/troubleshooting-lsposed-purposes\.json u:object_r:system_file:s0
+/system/etc/unica/troubleshooting-registry-info\.json u:object_r:system_file:s0
+/system/etc/unica/troubleshooting-root-purposes\.tsv u:object_r:system_file:s0

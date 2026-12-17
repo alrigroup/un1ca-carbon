@@ -72,6 +72,11 @@
             <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY" android:value="@string/menu_key_unica_top_settings"/>
         </activity>
         <activity
+            android:name="io.mesalabs.unica.troubleshooting.TroubleshootingActivity"
+            android:exported="false"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:label="@string/unica_troubleshooting_title" />
+        <activity
             android:name="io.mesalabs.unica.gpu.GpuActivity"
             android:label="@string/carbon_gpu_tuning_title"
             android:theme="@style/Theme.SubSettingsDialogWhenLarge"
