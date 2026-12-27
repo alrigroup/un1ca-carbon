@@ -24,12 +24,11 @@ GET_BUILD_VAR()
 
 IS_UNICA_CERT_AVAILABLE()
 {
-    local PLATFORM_KEY_SHA1="5b0eb951718acc596370dabab83f546e779b21dc"
-    local OTA_KEY_SHA1="681aa9d28fe5fc60be8c25dc5f26a73ec3d6fb46"
-
     local USES_UNICA_CERT="false"
-    if [[ "$(sha1sum "$SRC_DIR/security/unica_platform.pk8" 2> /dev/null | cut -d " " -f 1)" == "$PLATFORM_KEY_SHA1" ]] && \
-            [[ "$(sha1sum "$SRC_DIR/security/unica_ota.pk8" 2> /dev/null | cut -d " " -f 1)" == "$OTA_KEY_SHA1" ]]; then
+    if [ -s "$SRC_DIR/security/unica_platform.pk8" ] && \
+            [ -s "$SRC_DIR/security/unica_platform.x509.pem" ] && \
+            [ -s "$SRC_DIR/security/unica_ota.pk8" ] && \
+            [ -s "$SRC_DIR/security/unica_ota.x509.pem" ]; then
         USES_UNICA_CERT="true"
     fi
 

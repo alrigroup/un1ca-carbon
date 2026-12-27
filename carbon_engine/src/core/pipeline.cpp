@@ -77,16 +77,21 @@ CarbonResult<void> PipelineOrchestrator::Stage1_SetupTree() {
         { project_root_ / "scripts", project_root_ / "core_unica" / "scripts" },
         { project_root_ / "tools", project_root_ / "core_unica" / "tools" },
         { project_root_ / "platform", project_root_ / "core_unica" / "platform" },
-        { project_root_ / "security", project_root_ / "carbon_ours" / "security_keys" },
         { project_root_ / "prebuilts", project_root_ / "core_unica" / "prebuilts" },
         { project_root_ / "unica" / "mods" / "rezoss", project_root_ / "vendors_rezoss" / "mods_rezoss" },
         { project_root_ / "unica" / "mods" / "hma", project_root_ / "vendors_rezoss" / "mods_hma" },
+        { project_root_ / "unica" / "mods" / "dressroom", project_root_ / "vendors_rezoss" / "mods_dressroom" },
+        { project_root_ / "unica" / "mods" / "island", project_root_ / "vendors_rezoss" / "mods_island" },
+        { project_root_ / "unica" / "mods" / "viper", project_root_ / "vendors_rezoss" / "mods_viper" },
         { project_root_ / "unica" / "patches" / "signature", project_root_ / "vendors_rezoss" / "patches_signature" },
         { project_root_ / "unica" / "mods" / "cosine", project_root_ / "vendors_npl" / "mods_cosine" },
         { project_root_ / "unica" / "mods" / "settings", project_root_ / "carbon_ours" / "branding_settings" },
         { project_root_ / "unica" / "mods" / "telemetry_debloat", project_root_ / "carbon_ours" / "telemetry_debloat" },
         { project_root_ / "unica" / "mods" / "carbon_bootanim", project_root_ / "carbon_ours" / "bootanimation" },
-        { project_root_ / "unica" / "mods" / "kernel_engine", project_root_ / "carbon_ours" / "kernel_engine" }
+        { project_root_ / "unica" / "mods" / "kernel_engine", project_root_ / "carbon_ours" / "kernel_engine" },
+        { project_root_ / "unica" / "mods" / "camera_hdr_audio_eraser", project_root_ / "carbon_ours" / "camera_hdr_audio_eraser" },
+        { project_root_ / "unica" / "mods" / "carbon_ota", project_root_ / "carbon_ours" / "carbon_ota" },
+        { project_root_ / "unica" / "mods" / "ronan_s25u_audio", project_root_ / "carbon_ours" / "ronan_s25u_audio" }
     };
 
     std::error_code ec;
@@ -94,6 +99,30 @@ CarbonResult<void> PipelineOrchestrator::Stage1_SetupTree() {
     fs::create_directories(project_root_ / "unica" / "mods", ec);
     fs::create_directories(project_root_ / "unica" / "patches", ec);
     fs::create_directories(project_root_ / "unica" / "configs", ec);
+
+    // Ephemeral security symlink view in out/.carbon_security/ (never modifies carbon_ours/security_keys/)
+    fs::path sec_src = project_root_ / "carbon_ours" / "security_keys";
+    fs::path sec_view = out_dir_ / ".carbon_security";
+    fs::remove_all(sec_view, ec);
+    fs::create_directories(sec_view, ec);
+    if (fs::exists(sec_src, ec)) {
+        for (const auto& entry : fs::directory_iterator(sec_src, ec)) {
+            fs::create_symlink(entry.path(), sec_view / entry.path().filename(), ec);
+        }
+    }
+    if (active_keys_.profile == security::KeyProfile::OFFICIAL_CARBON_KEYS) {
+        auto link_if_missing = [&](const std::string& name, const fs::path& target) {
+            fs::path dst = sec_view / name;
+            if (!fs::exists(dst, ec) && !fs::is_symlink(dst, ec) && !target.empty()) {
+                fs::create_symlink(target, dst, ec);
+            }
+        };
+        link_if_missing("unica_platform.pk8", active_keys_.platform_pk8);
+        link_if_missing("unica_platform.x509.pem", active_keys_.platform_pem);
+        link_if_missing("unica_ota.pk8", active_keys_.platform_pk8);
+        link_if_missing("unica_ota.x509.pem", active_keys_.platform_pem);
+    }
+    links.push_back({ project_root_ / "security", sec_view });
 
     for (const auto& [link_path, target_path] : links) {
         if (fs::exists(target_path)) {
@@ -500,7 +529,7 @@ CarbonResult<void> PipelineOrchestrator::Stage8_AssemblePackage() {
     }
 
     if (final_zip_path_.empty()) {
-        final_zip_path_ = out_dir_ / ("UN1CA_Carbon_IX_1.3_" + config_.target_device + "_GZK4.zip");
+        final_zip_path_ = out_dir_ / ("UN1CA_Carbon_IX_1.3_" + config_.target_device + "_GZL3.zip");
     }
 
     // Compute SHA-256 of the flashable package
@@ -553,10 +582,10 @@ CarbonResult<void> PipelineOrchestrator::Stage8_AssemblePackage() {
 
     json project_info;
     project_info["name"] = "UN1CA Carbon IX";
-    project_info["version"] = "1.1";
+    project_info["version"] = "1.3";
     project_info["target_device"] = config_.target_device;
     project_info["base_pda"] = pda_version_;
-    project_info["security_patch"] = "2026-10-05";
+    project_info["security_patch"] = "2026-12-05";
     project_info["android_version"] = 17;
     project_info["oneui_version"] = "9.0 Stable";
     project_info["composite_fingerprint"] = composite_fingerprint_;

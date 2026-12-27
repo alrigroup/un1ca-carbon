@@ -122,6 +122,42 @@ def package(directory, old_zip, new_zip):
     (props_file.parent / 'update.json').write_bytes(envelope(metadata))
 
 
+def package_full(directory):
+    info_path = directory / 'build_info.txt'
+    if not info_path.is_file():
+        raise ValueError(f'Missing build_info.txt in {directory}')
+    target = dict(
+        line.split('=', 1)
+        for line in info_path.read_text().splitlines()
+        if '=' in line
+    )
+    metadata = {
+        'schema': 1,
+        'device': target.get('device', 'dm1q'),
+        'base_timestamp': '0',
+        'target_timestamp': target['timestamp'],
+        'base_version': 'any',
+        'target_version': target['version'],
+        'entries': {},
+    }
+    for f in sorted(directory.rglob('*')):
+        if not f.is_file():
+            continue
+        name = f.relative_to(directory).as_posix()
+        if name in ('unica/ota/update.json', 'unica/ota/update.properties', 'rom.zip'):
+            continue
+        with f.open('rb') as stream:
+            metadata['entries'][name] = hash_stream(stream)
+    props_file = directory / 'unica/ota/update.properties'
+    props_file.parent.mkdir(parents=True, exist_ok=True)
+    props_file.write_text(
+        f"device={metadata['device']}\nbase_timestamp=0\ntarget_timestamp={metadata['target_timestamp']}\n"
+    )
+    metadata['entries']['unica/ota/update.properties'] = hashlib.sha256(props_file.read_bytes()).hexdigest()
+    (props_file.parent / 'update.json').write_bytes(envelope(metadata))
+    print(f"Embedded signed Carbon Full OTA metadata ({len(metadata['entries'])} entries)")
+
+
 def sidecar(archive):
     with zipfile.ZipFile(archive) as arc:
         inner = json.loads(arc.read('unica/ota/update.json'))
@@ -138,7 +174,7 @@ def sidecar(archive):
 
 if __name__ == '__main__':
     if len(sys.argv) < 2:
-        raise SystemExit('Usage: ota_metadata.py <key|key-init|package|sidecar> ...')
+        raise SystemExit('Usage: ota_metadata.py <key|key-init|package|full|sidecar> ...')
     cmd = sys.argv[1]
     if cmd == 'key':
         ensure_key(create_if_missing=False)
@@ -148,6 +184,8 @@ if __name__ == '__main__':
         print('Generated trust.der:', TRUST)
     elif cmd == 'package':
         package(*(pathlib.Path(p) for p in sys.argv[2:]))
+    elif cmd == 'full':
+        package_full(pathlib.Path(sys.argv[2]))
     elif cmd == 'sidecar':
         sidecar(pathlib.Path(sys.argv[2]))
     else:

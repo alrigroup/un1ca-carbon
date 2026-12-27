@@ -138,7 +138,7 @@ GENERATE_OTA_METADATA()
     RELEASE="$(grep "^os_version" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
     INCREMENTAL="$(grep "^build_incremental" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
     TIMESTAMP="$(grep "^build_date" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
-    SECURITY_PATCH_LEVEL="$(grep "^security_patch" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
+    SECURITY_PATCH_LEVEL="$(grep "^security_patch=" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
     FINGERPRINT="$(grep "^source_fingerprint" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
 
     mkdir -p "$TMP_DIR/META-INF/com/android"
@@ -328,6 +328,10 @@ cp -a "$SRC_DIR/prebuilts/bootable/deprecated-ota/updater" "$TMP_DIR/META-INF/co
 
 BUILD_INFO="$(GENERATE_BUILD_INFO)"
 OUTPUT_FILE="$(GENERATE_OUTPUT_FILE)"
+if [ -n "${CARBON_ZIP_OUT_DIR:-}" ]; then
+    mkdir -p "$CARBON_ZIP_OUT_DIR"
+    OUTPUT_FILE="$CARBON_ZIP_OUT_DIR/$(basename "$OUTPUT_FILE")"
+fi
 
 LOG_STEP_IN "- Building OS partitions (Parallel)"
 while IFS= read -r f; do
@@ -427,6 +431,12 @@ fi
 
 python3 "$SRC_DIR/scripts/internal/rom_payload.py" quarantine "$TMP_DIR" || exit 1
 
+if [ -f "$SRC_DIR/carbon_ours/carbon_ota/ota/ota_metadata.py" ] && [ -f "$SRC_DIR/carbon_ours/carbon_ota/ota/trust.der" ]; then
+    LOG "- Embedding signed Carbon Full OTA metadata"
+    python3 "$SRC_DIR/carbon_ours/carbon_ota/ota/ota_metadata.py" full "$TMP_DIR" || \
+        LOGW "Skipped Carbon OTA metadata embedding (signing key missing or mismatch)"
+fi
+
 LOG "- Creating zip"
 EVAL "rm -f \"$TMP_DIR/rom.zip\"" || exit 1
 # For S23U TWRP compatible
@@ -438,6 +448,11 @@ if ! $DEBUG || $ROM_IS_OFFICIAL; then
     rm -f "$TMP_DIR/rom.zip"
 else
     mv -f "$TMP_DIR/rom.zip" "$OUTPUT_FILE"
+fi
+
+if [ -n "${CARBON_ZIP_OUT_DIR:-}" ]; then
+    rm -f "$OUT_DIR"/UN1CA_Carbon_*.zip
+    ln -sf "$OUTPUT_FILE" "$OUT_DIR/$(basename "$OUTPUT_FILE")"
 fi
 
 exit 0

@@ -20,7 +20,7 @@ final class OneUi9AodBlur {
             GLYPH_RUNNABLE = "aod.yp0",
             TONE_SAMPLER = "aod.n16",
             BRIGHTNESS = "aod.rv2",
-            TONE_INFO = "aod.l49",
+            TONE_INFO = "aod.k49",
             WIDGET_SIZING = "aod.v99";
 
     private OneUi9AodBlur() {}

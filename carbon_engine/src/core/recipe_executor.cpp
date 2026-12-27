@@ -1,3 +1,4 @@
+#include "carbon/carbonfile.hpp"
 #include "carbon/recipe.hpp"
 #include "carbon/fingerprint.hpp"
 #include "carbon/supervisor.hpp"
@@ -19,6 +20,10 @@ RecipeExecutor::~RecipeExecutor() = default;
 CarbonResult<RecipeManifest> RecipeExecutor::LoadRecipe() {
     if (!fs::exists(recipe_file_)) {
         return CarbonError(ErrorCode::ERR_HASH_IO_ERROR, "Recipe manifest file not found: " + recipe_file_.string());
+    }
+
+    if (recipe_file_.extension() != ".json") {
+        return dsl::CarbonfileLoader::BuildRecipeManifest(project_root_);
     }
 
     std::ifstream f(recipe_file_);
@@ -86,12 +91,12 @@ bool RecipeExecutor::EvaluateCondition(const std::string& condition,
                                        const std::unordered_map<std::string, std::string>& env_vars) {
     if (condition.empty()) return true;
 
-    // Parser simples de igualdade: env.KEY == 'VALUE'
-    std::regex re("env\\.([A-Za-z0-9_]+)\\s*==\\s*'([^']*)'");
+    // Parser de igualdade: env.KEY == 'VALUE' ou env.KEY == VALUE
+    std::regex re("env\\.([A-Za-z0-9_]+)\\s*==\\s*(?:'([^']*)'|([^\\s]+))");
     std::smatch m;
     if (std::regex_search(condition, m, re)) {
         std::string var_name = m[1].str();
-        std::string expected = m[2].str();
+        std::string expected = m[2].matched ? m[2].str() : m[3].str();
         auto it = env_vars.find(var_name);
         std::string actual = (it != env_vars.end()) ? it->second : "";
         return actual == expected;

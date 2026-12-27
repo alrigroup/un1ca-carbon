@@ -1,0 +1,283 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: NPL <npl@local>
+Subject: [PATCH] Resolve framework EAD arrays by name
+
+The prebuilt hardcodes One UI 8.5 framework array IDs. On One UI 9 they
+shifted, so getStringArray returned non-EAD data and the service crashed
+in getWhiteRGBOffsetArray. Look the arrays up with getIdentifier instead.
+---
+--- a/smali/com/samsung/android/sead/EadFlickerController.smali
++++ b/smali/com/samsung/android/sead/EadFlickerController.smali
+@@ -780,7 +780,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x107005d
++    const-string v1, "config_EadLuxHysteresisInput_Brightening_Sub"
++
++    invoke-static {v0, v1}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -792,7 +796,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x1070061
++    const-string v1, "config_EadLuxHysteresisOutput_Brightening_Sub"
++
++    invoke-static {v0, v1}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -804,7 +812,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x107005f
++    const-string v1, "config_EadLuxHysteresisInput_Darkening_Sub"
++
++    invoke-static {v0, v1}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -816,7 +828,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x1070063
++    const-string v1, "config_EadLuxHysteresisOutput_Darkening_Sub"
++
++    invoke-static {v0, v1}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+--- a/smali/com/samsung/android/sead/EadLuxController.smali
++++ b/smali/com/samsung/android/sead/EadLuxController.smali
+@@ -1073,7 +1073,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x107005c
++    const-string v1, "config_EadLuxHysteresisInput_Brightening"
++
++    invoke-static {v0, v1}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -1085,7 +1089,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x1070060
++    const-string v1, "config_EadLuxHysteresisOutput_Brightening"
++
++    invoke-static {v0, v1}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -1097,7 +1105,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x107005e
++    const-string v1, "config_EadLuxHysteresisInput_Darkening"
++
++    invoke-static {v0, v1}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -1109,7 +1121,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x1070062
++    const-string v1, "config_EadLuxHysteresisOutput_Darkening"
++
++    invoke-static {v0, v1}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+--- a/smali/com/samsung/android/sead/EnvironmentAdaptiveDisplayService.smali
++++ b/smali/com/samsung/android/sead/EnvironmentAdaptiveDisplayService.smali
+@@ -1132,7 +1132,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x107004a
++    const-string v1, "config_Blf_Custom_CCT"
++
++    invoke-static {v0, v1}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -3074,7 +3078,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x1070064
++    const-string v1, "config_EadMeasuredCCT"
++
++    invoke-static {v0, v1}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -3092,7 +3100,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x1070065
++    const-string v1, "config_EadTargetCCT"
++
++    invoke-static {v0, v1}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -3112,7 +3124,11 @@
+ 
+     move-result-object v1
+ 
+-    const v2, 0x107006a
++    const-string v2, "config_EadWhiteRGB_TargetCCT"
++
++    invoke-static {v1, v2}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v2
+ 
+     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -3128,7 +3144,11 @@
+ 
+     move-result-object v1
+ 
+-    const v2, 0x107006b
++    const-string v2, "config_EadWhiteRGB_TargetCCT_Natural"
++
++    invoke-static {v1, v2}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v2
+ 
+     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -3144,7 +3164,11 @@
+ 
+     move-result-object v1
+ 
+-    const v2, 0x1070066
++    const-string v2, "config_EadWhiteRGB_Offset"
++
++    invoke-static {v1, v2}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v2
+ 
+     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+@@ -3164,7 +3188,11 @@
+ 
+     move-result-object v1
+ 
+-    const v2, 0x1070067
++    const-string v2, "config_EadWhiteRGB_Offset_Natural"
++
++    invoke-static {v1, v2}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v2
+ 
+     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+@@ -3188,7 +3216,11 @@
+ 
+     move-result-object v1
+ 
+-    const v2, 0x1070068
++    const-string v2, "config_EadWhiteRGB_Offset_Sub"
++
++    invoke-static {v1, v2}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v2
+ 
+     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+@@ -3208,7 +3240,11 @@
+ 
+     move-result-object v1
+ 
+-    const v2, 0x1070069
++    const-string v2, "config_EadWhiteRGB_Offset_Sub_Natural"
++
++    invoke-static {v1, v2}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v2
+ 
+     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+@@ -3227,7 +3263,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x1070075
++    const-string v1, "config_Gallery_App_Launcher"
++
++    invoke-static {v0, v1}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+@@ -3241,7 +3281,11 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x107004e
++    const-string v1, "config_Camera_App_Launcher"
++
++    invoke-static {v0, v1}, Lcom/samsung/android/sead/NplFrameworkRes;->array(Landroid/content/res/Resources;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+--- a/smali/com/samsung/android/sead/NplFrameworkRes.smali
++++ b/smali/com/samsung/android/sead/NplFrameworkRes.smali
+@@ -0,0 +1,19 @@
++.class public final Lcom/samsung/android/sead/NplFrameworkRes;
++.super Ljava/lang/Object;
++.source "NplFrameworkRes.java"
++
++
++# direct methods
++.method public static array(Landroid/content/res/Resources;Ljava/lang/String;)I
++    .locals 2
++
++    const-string v0, "array"
++
++    const-string v1, "android"
++
++    invoke-virtual {p0, p1, v0, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result v0
++
++    return v0
++.end method

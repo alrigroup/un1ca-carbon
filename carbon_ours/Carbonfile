@@ -1,0 +1,15 @@
+# carbon_ours/Carbonfile — Ordered list of ALRI Carbon modules
+
+[subdirs]
+01 = telemetry_debloat
+02 = branding_settings
+03 = camera_hdr_audio_eraser
+04 = bootanimation
+05 = wallpapers
+06 = prebuilt_apps
+07 = kernel_engine
+08 = carbon_ota
+09 = zz_speaker_profile26
+10 = zzz_legacy_compression
+11 = zzz_speaker_streams26
+12 = ronan_s25u_audio

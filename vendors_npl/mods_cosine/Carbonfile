@@ -1,0 +1,17 @@
+# vendors_npl/mods_cosine/Carbonfile
+# Converted losslessly from carbon_engine/Carbonfile.json
+
+[module]
+id      = mods_cosine
+name    = Cosine / NPL Theme Trial & Wallpapers
+author  = Cosine / NPL ROM Team, integrated by ALRI Development
+targets = dm1q
+compat  = customize.sh
+
+[copy]
+wallpaper_carbon_3088_default | vendors_npl/mods_cosine/npl_wallpapers/assets/carbon_default_3088.webp -> ${WORK_DIR}/system/system/priv-app/wallpaper-res/res/drawable-nodpi-v4/Wallpaper_001.webp  uid=0 gid=0 mode=0644 selabel=u:object_r:system_file:s0 | cat=Wallpapers & Visuals
+wallpaper_carbon_thumb | vendors_npl/mods_cosine/npl_wallpapers/assets/carbon_default_thumb.webp -> ${WORK_DIR}/system/system/priv-app/wallpaper-res/res/drawable-nodpi-v4/default_thumb.webp  uid=0 gid=0 mode=0644 selabel=u:object_r:system_file:s0 | cat=Wallpapers & Visuals
+
+[script]
+npl_themecenter_trial_gate | python3 | vendors_npl/mods_cosine/theme_trial/inject_trial_gate.py | ${APKTOOL_DIR}/system/priv-app/ThemeCenter/ThemeCenter.apk | cat=Theme Store Trial Bypass
+npl_wallpaper_apply_all | bash | vendors_npl/mods_cosine/npl_wallpapers/apply_to_decoded.sh | ${APKTOOL_DIR}/system/priv-app/wallpaper-res/wallpaper-res.apk | cat=Wallpapers & Visuals

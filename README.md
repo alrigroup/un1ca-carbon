@@ -13,9 +13,9 @@
 <br><br>
 
 **Next-Generation One UI 9 Custom ROM for Samsung Galaxy S23 Series**  
-*Release Version: **IX v1.3 (In Development)** (One UI 9.0 Stable • Android 17 • SDK 37)*
+*Release Version: **IX v1.3 (Stable)** (One UI 9.0 Stable • Android 17 • SDK 37)*
 *Engineered, Ported & Stabilized for Galaxy S23 Base (`SM-S911B` / `SM-S9110` / `dm1q`)*  
-*Official Base Firmware: `S911BXXSAGZK4` (SW REV: A • Binary A)*  
+*Official Base Firmware: `S911BXXSAGZL3` (SW REV: A • Binary A)*  
 *Cryptographic Signature: `OFFICIAL_CARBON_KEYS` (RSA 4096-bit ALRI GROUP)*
 
 <br>
@@ -41,37 +41,40 @@ Built from official Samsung firmware, UN1CA Carbon combines enterprise security 
 
 ---
 
-## 🌟 Key Highlights (v1.2 Release)
+## 🌟 Key Highlights (v1.3 Release)
 
 * 📱 **Native S23 Flat Display Calibration:** 120Hz adaptive refresh rate with zero flickering and fine-tuned 0.85x animation physics.
+* 🎬 **HDR10+ Playback & 60FPS Recording Fixed (Issue #17):** True `DISPLAY_P3` / `HBM_HDR` playback (`hdrSdrRatio 2.4`) and real `HEVC Main 10 / BT.2020 / SMPTE2084` 60fps HDR10+ video while keeping **Log Video V1.0**.
+* 🔄 **Native UN1CA Carbon OTA Updater:** Redesigned One UI × Carbon updater wired to Settings, with 12h periodic notifications, Google Drive large-file support, multi-mirror fallback, and RSA-4096 signed packages.
+* 🔊 **S25 Ultra Audio by Ronan & ViPER4Android-RE v2.1.1:** Dedicated audio profile with per-file SELinux contexts and Carbon Settings controller.
+* 🏝️ **Dynamic Island, Dressroom-Advanced (`GZL3`), Maximum Power Saving & Troubleshooting:** Full Rezoss & Carbon extras suite integrated into Carbon Settings with M3 Expressive UI Kit.
 * 🔒 **Authentic FBE v2 Encryption:** Genuine Samsung Hardware File-Based Encryption preserved on UFS 4.0 storage without unstable DFE hacks.
-* ⚡ **GoRhanHee Kernel (Linux 5.15.220):** Pre-packaged high-performance kernel with **KernelSU-Next (build 33452)**, **SuSFS v2.3.0**, and **NoMount v2.2.0** integrated out of the box.
+* ⚡ **GoRhanHee Kernel (Linux 5.15.220) + Carbon TWRP Modded:** Integrated kernel (KernelSU-Next build 33452, SuSFS v2.3.0, NoMount v2.2.0) and custom `dm1q` recovery (**Archer, TWRP Team & ALRI Development**).
 * 🛡️ **Play Integrity Strong:** Passes `MEETS_BASIC_INTEGRITY`, `MEETS_DEVICE_INTEGRITY`, and `MEETS_STRONG_INTEGRITY` (0 detections on Native Detector & Duck Detector).
-* 🔐 **Enterprise Private Signing:** Fully decoupled from public AOSP test-keys; signed with ALRI GROUP's dedicated RSA 4096-bit keyset.
-* 🧠 **Native Multilingual Now Nudge:** Instant contextual smart replies across WhatsApp, Telegram, and SMS in **10 global languages** (EN, PT, ES, ZH, DE, IT, JA, FR, KO, ID) with zero battery overhead.
-* 📹 **Pro Video 4K 120 FPS & Superfine JPEG:** Unlocked 120 FPS UHD recording, continuous audio without pausing music, and stabilized 60FPS HDR tone mapping.
-* 🎛️ **Carbon Performance Selector:** Native One UI dropdown in Settings for Light 🍃, Normal ⚖️, and Performance 🔥 modes.
-* 🎨 **Authentic Samsung Boot Animation:** Selectable official One UI shining boot animation alongside UN1CA Carbon and AOSP styles.
-* 🔋 **Standby Battery Optimization:** Mitigated European carrier IMS alarm loops and sensor hub wakelocks, restoring genuine deep sleep (0.5%–0.8%/hr).
+* 🔐 **Enterprise Private Signing:** Fully signed with ALRI GROUP's dedicated RSA 4096-bit keyset (`OFFICIAL_CARBON_KEYS`, `user/release-keys`).
+* 🎨 **Authentic Samsung Sharp Sans Boot Animation:** Re-rendered smoother 24fps pulse alongside UN1CA Carbon and AOSP styles.
 
 ---
 
 ## 📥 Downloads & Release Package
 
-### Active Development: UN1CA Carbon IX v1.3 (`dm1q` Universal)
+### Current Stable Release: UN1CA Carbon IX v1.3 (`dm1q` Universal)
 
 | Parameter | Specification |
 | :--- | :--- |
 | **Target Device** | Samsung Galaxy S23 Base (`SM-S911B` & `SM-S9110` / `dm1q`) |
 | **OS Version** | One UI 9.0 Stable (Android 17 • SDK 37) |
+| **Security Patch** | `2026-12-05` |
 | **Required Firmware** | **FIRMWARE BIT A** (`SW REV: A` / Binary A) |
-| **Base Firmware** | `S911BXXSAGZK4` (Official Samsung Production Base) |
-| **Target Package Filename** | `UN1CA_Carbon_IX_1.3_dm1q_GZK4.zip` |
-| **Development Branch** | `dev-carbon-ix-v1.3` |
-| **Official Release Folder**| 📂 **[Browse Official Google Drive Folder](https://drive.google.com/drive/folders/1lWvasfMYxzV-fEZ3UvhUvL9PKS4u7G5J?usp=drive_link)** |
-| **Current Stable Release** | 📋 **[UN1CA Carbon IX v1.2.1 Hotfix Notes](docs/RELEASE_NOTES_v1.2.1.md)** |
-| **Previous Stable Release** | 📋 **[UN1CA Carbon IX v1.2 Notes](docs/RELEASE_NOTES_v1.2.md)** |
-| **Full Release Notes (v1.3)** | 📋 **[Read v1.3 Development Notes](docs/RELEASE_NOTES_v1.3.md)** |
+| **Base Firmware** | `S911BXXSAGZL3` (Official Samsung Production Base) |
+| **Package Filename** | `UN1CA_Carbon_IX_1.3_dm1q_GZL3.zip` (8.3 GB) |
+| **Package SHA-256** | `0fcb4b425d513871b611273ff916d8685107f3013617c06e766c314c73fdca8d` |
+| **Direct ZIP Link** | 🔗 **[Download v1.3 ZIP (Google Drive)](https://drive.google.com/file/d/1zMP0v5usSVnNqSCt1xUQe8hZcx3jhZ8a/view?usp=drive_link)** |
+| **Release Branch / Tag** | `carbon-ix-v1.3` / `IX-v1.3` |
+| **Official Release Folder**| 📂 **[Browse Official Google Drive Folder](https://drive.google.com/drive/folders/1JfrnLCyikeH_eIIPW_vBN_mlB9qgh7MI?usp=drive_link)** |
+| **Current Release Notes** | 📋 **[UN1CA Carbon IX v1.3 Official Notes](docs/releases/RELEASE_NOTES_v1.3.md)** |
+| **Previous Stable Release** | 📋 **[UN1CA Carbon IX v1.2.1 Hotfix Notes](docs/releases/RELEASE_NOTES_v1.2.1.md)** |
+| **Older Release** | 📋 **[UN1CA Carbon IX v1.2 Notes](docs/releases/RELEASE_NOTES_v1.2.md)** |
 
 ---
 

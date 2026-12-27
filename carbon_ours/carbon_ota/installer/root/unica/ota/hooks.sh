@@ -35,7 +35,7 @@ ota_preflight() {
         ota_result 'Rejected: installed ROM identity unavailable'
         return 1
     fi
-    if [ "$CURRENT" != "$BASE" ] && [ "$CURRENT" != "$TARGET" ]; then
+    if [ "$BASE" != "0" ] && [ "$CURRENT" != "$BASE" ] && [ "$CURRENT" != "$TARGET" ]; then
         ui_print "Installed release: $CURRENT; required base: $BASE; target: $TARGET"
         ui_print 'E: OTA base does not match. Install the full ROM instead.'
         ota_result 'Rejected: wrong base ROM'

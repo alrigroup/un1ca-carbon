@@ -77,7 +77,7 @@ GENERATE_OTA_METADATA()
     RELEASE="$(grep "^os_version" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
     INCREMENTAL="$(grep "^build_incremental" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
     TIMESTAMP="$(grep "^build_date" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
-    SECURITY_PATCH_LEVEL="$(grep "^security_patch" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
+    SECURITY_PATCH_LEVEL="$(grep "^security_patch=" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
     FINGERPRINT="$(grep "^source_fingerprint" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
 
     mkdir -p "$TMP_DIR/META-INF/com/android"
@@ -264,6 +264,10 @@ for rec_src in \
         break
     fi
 done
+if [ ! -f "$TMP_DIR/recovery.img" ] && [ -f "$SRC_DIR/carbon_ours/recovery_twrp/recovery.img.00" ]; then
+    LOG "- Rebuilding TWRP Recovery from split parts"
+    cat "$SRC_DIR/carbon_ours/recovery_twrp/recovery.img."[0-9][0-9] > "$TMP_DIR/recovery.img"
+fi
 
 TARGET_USE_DYNAMIC_PARTITIONS="$(grep "^use_dynamic_partitions" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
 
@@ -320,6 +324,12 @@ if [ -f "$SRC_DIR/target/$TARGET_CODENAME/installer/customize.sh" ]; then
 fi
 
 python3 "$SRC_DIR/scripts/internal/rom_payload.py" quarantine "$TMP_DIR" || exit 1
+
+if [ -f "$SRC_DIR/carbon_ours/carbon_ota/ota/ota_metadata.py" ] && [ -f "$SRC_DIR/carbon_ours/carbon_ota/ota/trust.der" ]; then
+    LOG "- Embedding signed Carbon Full OTA metadata"
+    python3 "$SRC_DIR/carbon_ours/carbon_ota/ota/ota_metadata.py" full "$TMP_DIR" || \
+        LOGW "Skipped Carbon OTA metadata embedding (signing key missing or mismatch)"
+fi
 
 LOG "- Creating zip"
 EVAL "rm -f \"$TMP_DIR/rom.zip\"" || exit 1

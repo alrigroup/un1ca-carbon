@@ -1,0 +1,13 @@
+# core_unica/patches/dvfs/Carbonfile
+# Converted losslessly from carbon_engine/Carbonfile.json
+
+[module]
+id      = dvfs
+name    = DVFS & Thermal Policies (SIOP/SSRM)
+author  = UN1CA Core Framework by Salvo Giangri, configured by ALRI Development
+targets = dm1q
+compat  = customize.sh
+
+[copy]
+dvfs_siop_default_xml | core_unica/patches/dvfs/assets/siop_default.xml -> ${WORK_DIR}/system/system/priv-app/SamsungDeviceHealthManagerService/assets/siop_default.xml  uid=0 gid=0 mode=0644 selabel=u:object_r:system_file:s0 | cat=Thermal & Performance
+dvfs_ssrm_default_xml | core_unica/patches/dvfs/assets/ssrm_default.xml -> ${WORK_DIR}/system/system/priv-app/SamsungDeviceHealthManagerService/assets/ssrm_default.xml  uid=0 gid=0 mode=0644 selabel=u:object_r:system_file:s0 | cat=Thermal & Performance

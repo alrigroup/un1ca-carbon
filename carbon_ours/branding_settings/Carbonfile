@@ -1,0 +1,41 @@
+# carbon_ours/branding_settings/Carbonfile
+# Converted losslessly from carbon_engine/Carbonfile.json
+
+[module]
+id      = branding_settings
+name    = Carbon Branding, Framework, Services & Settings
+author  = ALRI Development
+targets = dm1q
+compat  = customize.sh
+
+[copy]
+inject_secsettings_unica_logo_layout | carbon_ours/branding_settings/SecSettings.apk/res/layout/unica_settings_logo_layout.xml -> ${APKTOOL_DIR}/system/priv-app/SecSettings/SecSettings.apk/res/layout/unica_settings_logo_layout.xml | cat=Carbon Settings UI
+inject_secsettings_unica_ui_xml | carbon_ours/branding_settings/SecSettings.apk/res/xml/unica_ui_settings.xml -> ${APKTOOL_DIR}/system/priv-app/SecSettings/SecSettings.apk/res/xml/unica_ui_settings.xml | cat=Carbon Settings UI
+inject_secsettings_bootanim_controller | carbon_ours/branding_settings/SecSettings.apk/smali_classes4/io/mesalabs/unica/settings/ui/BootAnimationPreferenceController.smali -> ${APKTOOL_DIR}/system/priv-app/SecSettings/SecSettings.apk/smali_classes4/io/mesalabs/unica/settings/ui/BootAnimationPreferenceController.smali | cat=Carbon Settings Smali
+inject_secsettings_gpu_icon | carbon_ours/branding_settings/SecSettings.apk/res/drawable/ic_settings_performance.xml -> ${APKTOOL_DIR}/system/priv-app/SecSettings/SecSettings.apk/res/drawable/ic_settings_performance.xml | cat=Carbon Settings UI
+inject_secsettings_intelligence_icon | carbon_ours/branding_settings/SecSettings.apk/res/drawable/ic_settings_intelligence.xml -> ${APKTOOL_DIR}/system/priv-app/SecSettings/SecSettings.apk/res/drawable/ic_settings_intelligence.xml | cat=Carbon Settings UI
+
+[prop]
+prop_build_display_id | ro.build.display.id = UN1CA Carbon IX v1.3 (GZL3) | file=${WORK_DIR}/system/system/build.prop | cat=System Identity & Branding
+prop_rom_version | ro.unica.version = UN1CA Carbon IX 1.3 | file=${WORK_DIR}/system/system/build.prop | cat=System Identity & Branding
+prop_vulkan_default | persist.sys.unica.vulkan = false | file=${WORK_DIR}/system/system/build.prop | cat=Graphics & Display
+
+[apk_patch]
+patch_framework_allow_unlimited_storage_for_google_photos | system/framework/framework.jar | carbon_ours/branding_settings/smali/system/framework/framework.jar/0001-Allow-unlimited-storage-for-Google-Photos.patch | cat=Carbon Framework Core
+patch_framework_introduce_samsungpropshooks | system/framework/framework.jar | carbon_ours/branding_settings/smali/system/framework/framework.jar/0002-Introduce-SamsungPropsHooks.patch | cat=Carbon Framework Core
+patch_framework_introduce_floatingfeaturehooks | system/framework/framework.jar | carbon_ours/branding_settings/smali/system/framework/framework.jar/0003-Introduce-FloatingFeatureHooks.patch | cat=Carbon Framework Core
+patch_framework_introduce_hidedeveloperstatusutils | system/framework/framework.jar | carbon_ours/branding_settings/smali/system/framework/framework.jar/0004-Introduce-HideDeveloperStatusUtils.patch | cat=Carbon Framework Core
+patch_framework_add_galaxy_store_device_spoof_hook | system/framework/framework.jar | carbon_ours/branding_settings/smali/system/framework/framework.jar/0005-Add-Galaxy-Store-device-spoof-hook.patch | cat=Carbon Framework Core
+patch_framework_guard_audiotask | system/framework/framework.jar | carbon_ours/branding_settings/smali/system/framework/framework.jar/0006-Guard-AudioTask-AudioRecord-concurrent-capture.patch | cat=Camera & Audio Subsystem
+patch_services_allow_disabling_secure_windows | system/framework/services.jar | carbon_ours/branding_settings/smali/system/framework/services.jar/0001-Allow-disabling-secure-windows.patch | cat=Carbon Services Core
+patch_services_allow_app_downgrade | system/framework/services.jar | carbon_ours/branding_settings/smali/system/framework/services.jar/0002-Allow-app-downgrade.patch | cat=Carbon Services Core
+patch_services_allow_app_target_sdk_bypass | system/framework/services.jar | carbon_ours/branding_settings/smali/system/framework/services.jar/0003-Allow-app-target-SDK-bypass.patch | cat=Carbon Services Core
+patch_services_allow_disable_screen_capture_detection | system/framework/services.jar | carbon_ours/branding_settings/smali/system/framework/services.jar/0004-Allow-disable-screen-capture-detection.patch | cat=Carbon Services Core
+patch_services_allow_disable_asks | system/framework/services.jar | carbon_ours/branding_settings/smali/system/framework/services.jar/0005-Allow-disable-ASKS.patch | cat=Carbon Services Core
+patch_services_deny_gnss_location_updates_with_un1ca_toggle | system/framework/services.jar | carbon_ours/branding_settings/smali/system/framework/services.jar/0006-Deny-GNSS-location-updates-with-UN1CA-toggle.patch | cat=Carbon Services Core
+patch_services_make_mock_location_authentic_with_un1ca_toggle | system/framework/services.jar | carbon_ours/branding_settings/smali/system/framework/services.jar/0007-Make-mock-location-authentic-with-UN1CA-toggle.patch | cat=Carbon Services Core
+patch_services_permit_mock_provider_with_un1ca_toggle | system/framework/services.jar | carbon_ours/branding_settings/smali/system/framework/services.jar/0008-Permit-mock-provider-with-UN1CA-toggle.patch | cat=Carbon Services Core
+patch_services_allow_preloaded_system_app_downgrade | system/framework/services.jar | carbon_ours/branding_settings/smali/system/framework/services.jar/0009-Allow-preloaded-system-app-downgrade.patch | cat=Carbon Services Core
+patch_multisound_allow_more_apps | system/priv-app/MultiSoundSetting/MultiSoundSetting.apk | carbon_ours/branding_settings/smali/system/priv-app/MultiSoundSetting/MultiSoundSetting.apk/0001-Allow-more-than-five-apps.patch | cat=Audio & Sound
+patch_camera_runtime_feature_override | system/priv-app/SamsungCamera/SamsungCamera.apk | carbon_ours/branding_settings/smali/system/priv-app/SamsungCamera/SamsungCamera.apk/0001-Allow-runtime-camera-feature-override.patch | cat=Camera Feature Override
+patch_secsettings_gpu_tuning | system/priv-app/SecSettings/SecSettings.apk | carbon_ours/branding_settings/smali/system/priv-app/SecSettings/SecSettings.apk/0005-Add-Advanced-GPU-Tuning.patch | cat=Carbon GPU Tuning

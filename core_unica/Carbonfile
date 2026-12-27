@@ -1,0 +1,4 @@
+# core_unica/Carbonfile — Ordered list of core UN1CA modules
+
+[subdirs]
+01 = patches/dvfs

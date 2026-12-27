@@ -23,7 +23,11 @@ FORWARD_ARGS=()
 
 for arg in "$@"; do
     case "$arg" in
-        inspect|clean|verify|recipe|keys)
+        -h|--help|-V|--version)
+            DIRECT_FLAG=true
+            FORWARD_ARGS+=("$arg")
+            ;;
+        build|plan|doctor|verify|recipe|ota-manifest|keys|inspect|clean)
             SUBCOMMAND="$arg"
             ;;
         dm1q|dm2q|dm3q)
@@ -53,7 +57,9 @@ cd "$ROOT_DIR"
 mkdir -p "$ROOT_DIR/out"
 LOG_FILE="$ROOT_DIR/out/build_engine.log"
 
-if [ "$SUBCOMMAND" = "build" ]; then
+if [ "${DIRECT_FLAG:-false}" = "true" ] && [ "$SUBCOMMAND" = "build" ]; then
+    exec "$BIN_PATH" "${FORWARD_ARGS[@]}"
+elif [ "$SUBCOMMAND" = "build" ]; then
     echo "• Logs will be streamed to console and saved in: $LOG_FILE"
     echo ""
     "$BIN_PATH" build -t "$TARGET_DEVICE" "${FORWARD_ARGS[@]}" 2>&1 | tee "$LOG_FILE"

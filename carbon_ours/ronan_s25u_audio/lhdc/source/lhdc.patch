@@ -1,0 +1,53 @@
+--- a/unica/patches/bluetooth/customize.sh
++++ b/unica/patches/bluetooth/customize.sh
+@@ -91,4 +91,11 @@
+     LOG_STEP_IN "- Unpacking apex_payload.img"
+ 
++    if [[ "$TARGET_CODENAME" == dm3q ]]; then
++        python3 -B "$MODPATH/extract_bt_payload.py" "$TMP_DIR/unknown/apex_payload.img" || return 1
++        rm -f -- "$TMP_DIR/unknown/apex_payload.img" || return 1
++        LOG_STEP_OUT
++        return 0
++    fi
++
+     # Test an actual command: sudo -v can request a password even with NOPASSWD.
+     if ! sudo -n true &> /dev/null; then
+@@ -170,5 +177,5 @@
+ 
+ DECODE_APEX "$WORK_DIR/system/system/apex/com.android.bt.apex"
+-EXTRACT_PAYLOAD
++EXTRACT_PAYLOAD || return 1
+ 
+ BLUETOOTH_APK_IN_APEX="$(find "$TMP_DIR/unknown/apex_payload/app" -mindepth 2 -maxdepth 2 -type f -name "Bluetooth.apk" -print -quit)"
+@@ -285,4 +292,23 @@
+ else
+     ABORT "No known patch available for the supplied libbluetooth_jni.so"
++fi
++
++# Only advertise the existing software encoder. The Qualcomm offload mask
++# remains device-specific. Leave preference, bitrate and capability negotiation
++# to Bluetooth.apk, the peer and the native codec.
++if [[ "$TARGET_CODENAME" == dm3q ]]; then
++    [[ "$(sha256sum "$TMP_DIR/unknown/apex_payload/lib64/libbluetooth_jni.so" | cut -d " " -f 1)" == "809d37e9b83869633944ea670f73c21dc29d5711bfdb981707a6d23aee6a0ad2" ]] || { echo "Unexpected pre-LHDC JNI" >&2; return 1; }
++    LOG "- Enabling the native LHDC V5 A2DP source"
++    python3 -B "$MODPATH/lhdc.py" apply "$TMP_DIR/unknown/apex_payload/lib64/libbluetooth_jni.so" || return 1
++    # GZK4 maps LHDC to the SBC hardware mask and rejects its codec
++    # type before it can request PCM. Route type 7 to Samsung's existing
++    # software provider and report its non-offload mask to Bluetooth.apk.
++    LOG "- Routing LHDC V5 to the Samsung software encoder"
++    python3 -B "$MODPATH/lhdc_pcm.py" apply "$TMP_DIR/unknown/apex_payload/lib64/libbluetooth_jni.so" || return 1
++    python3 -B "$MODPATH/lhdc_mask.py" apply "$TMP_DIR/unknown/apex_payload/lib64/libbluetooth_jni.so" || return 1
++    # Keep LHDC packet sequences separate from the Samsung second-output bit.
++    python3 -B "$MODPATH/lhdc_queue.py" apply "$TMP_DIR/unknown/apex_payload/lib64/libbluetooth_jni.so" || return 1
++    # Feed the primary queue at 10 ms with guarded LHDC V5 rate adaptation.
++    python3 -B "$MODPATH/lhdc_abr.py" apply "$TMP_DIR/unknown/apex_payload/lib64/libbluetooth_jni.so" || return 1
+ fi
+ 
+@@ -293,4 +319,7 @@
+ BUILD_APEX "$WORK_DIR/system/system/apex/com.android.bt.apex"
+ SIGN_APEX "$WORK_DIR/system/system/apex/com.android.bt.apex"
++if [[ "$TARGET_CODENAME" == dm3q ]]; then
++    python3 -B "$MODPATH/verify_lhdc.py" "$WORK_DIR/system/system/apex/com.android.bt.apex" || return 1
++fi
+ 
+ rm -rf "$TMP_DIR"

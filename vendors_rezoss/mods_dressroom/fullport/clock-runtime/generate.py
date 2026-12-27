@@ -33,7 +33,7 @@ def wrap(s,sig,code,n=1):
 providers=list(a.decoded.glob('smali*/com/samsung/android/uniform/plugins/UfClockProvider.smali'))
 if len(providers)!=1:raise ValueError('Samsung clock provider identity')
 capability=re.search(r'^\.method public final isStretchFont\(I\)Z\n(.*?)^\.end method',providers[0].read_text(),re.M|re.S)
-if capability is None or capability[1].count('invoke-static {p1}, Laod/rl2;->w(I)Z')!=1:raise ValueError('Samsung native stretch capability ABI changed')
+if capability is None or capability[1].count('invoke-static {p1}, Laod/ql2;->w(I)Z')!=1:raise ValueError('Samsung native stretch capability ABI changed')
 clock='com/samsung/android/uniform/widget/clock/AbsClockView';C='L'+clock+';';font='Lcom/samsung/android/clockpack/plugins/clock/ClockFontData;'
 edit(clock,lambda s:wrap(s,'C(Landroid/graphics/Typeface;[Landroid/widget/TextView;)V',f'''    invoke-static {{p0, p1, p2}}, {B}->fixed(Landroid/view/View;Landroid/graphics/Typeface;[Landroid/widget/TextView;)Landroid/graphics/Typeface;
     move-result-object p1
@@ -157,10 +157,10 @@ edit('aod/tx0',lambda s:wrap(s,'h(ILandroid/widget/ImageView;)V',f'''    invoke-
     invoke-virtual {{p0, p1, p2}}, Laod/tx0;->@ORIGINAL@
     :native_blur_stable
     return-void'''))
-edit('aod/cq0',lambda s:wrap(s,'h()Laod/l49;',f'''    invoke-static {{p0}}, {B}->blurTone(Ljava/lang/Object;)Ljava/lang/Object;
+edit('aod/cq0',lambda s:wrap(s,'h()Laod/k49;',f'''    invoke-static {{p0}}, {B}->blurTone(Ljava/lang/Object;)Ljava/lang/Object;
     move-result-object v0
     if-eqz v0, :native_blur_tone
-    check-cast v0, Laod/l49;
+    check-cast v0, Laod/k49;
     return-object v0
     :native_blur_tone
     invoke-virtual {{p0}}, Laod/cq0;->@ORIGINAL@

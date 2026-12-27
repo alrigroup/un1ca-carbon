@@ -106288,7 +106288,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    .line 76
 +    :try_start_0
-+    const-string v0, "aod.rl2"
++    const-string v0, "aod.ql2"
 +
 +    invoke-virtual {p1}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
 +
@@ -142100,7 +142100,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +.field static final STRATEGY:Ljava/lang/String; = "aod.tx0"
 +
-+.field static final TONE_INFO:Ljava/lang/String; = "aod.l49"
++.field static final TONE_INFO:Ljava/lang/String; = "aod.k49"
 +
 +.field static final TONE_SAMPLER:Ljava/lang/String; = "aod.n16"
 +
@@ -143118,7 +143118,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    invoke-direct {v0}, Ldev/denver/dressroomadvanced/OneUi9AodBlur$9;-><init>()V
 +
-+    const-string v1, "aod.l49"
++    const-string v1, "aod.k49"
 +
 +    const-string v2, "aod.q39"
 +

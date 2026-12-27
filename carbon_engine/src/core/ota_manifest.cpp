@@ -99,24 +99,48 @@ CarbonResult<OtaManifestResult> OtaManifestGenerator::Generate(const fs::path& p
     entry["filename"] = filename;
     entry["id"] = release_id;
     entry["incremental"] = opts.incremental;
+    if (opts.incremental) {
+        if (!opts.source_version.empty()) entry["source_version"] = opts.source_version;
+        if (opts.source_datetime > 0) entry["source_datetime"] = opts.source_datetime;
+    }
     entry["patch"] = opts.security_patch;
     entry["sha256"] = sha_res.value();
     entry["size"] = size_bytes;
     entry["urls"] = json::array({download_url});
     entry["version"] = version;
 
-    json doc;
-    doc["device"] = opts.target_device;
-    doc["key_profile"] = profile_str;
-    doc["manifest_url"] = manifest_url;
-    doc["response"] = json::array({entry});
-
-    const std::string rendered = doc.dump(2) + "\n";
-
     fs::path out_path = opts.output_path;
     if (out_path.empty()) {
         out_path = project_root / "out" / (opts.target_device + ".json");
     }
+
+    json responses = json::array();
+    if (opts.append && out_path != "-" && fs::exists(out_path)) {
+        try {
+            std::ifstream existing_in(out_path);
+            json existing = json::parse(existing_in);
+            if (existing.contains("response") && existing["response"].is_array()) {
+                for (const auto& item : existing["response"]) {
+                    // Replace only an identical entry (same version, incremental flag, and source_version)
+                    bool same_ver = item.value("version", "") == version;
+                    bool same_inc = item.value("incremental", false) == opts.incremental;
+                    bool same_src = item.value("source_version", "") == opts.source_version;
+                    if (!(same_ver && same_inc && same_src)) {
+                        responses.push_back(item);
+                    }
+                }
+            }
+        } catch (...) {}
+    }
+    responses.push_back(entry);
+
+    json doc;
+    doc["device"] = opts.target_device;
+    doc["key_profile"] = profile_str;
+    doc["manifest_url"] = manifest_url;
+    doc["response"] = std::move(responses);
+
+    const std::string rendered = doc.dump(2) + "\n";
 
     if (out_path != "-") {
         if (out_path.has_parent_path()) {

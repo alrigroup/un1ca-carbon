@@ -73,7 +73,7 @@ public final class NativeClockRuntime {
     }
     private static final ClassValue<java.lang.reflect.Method> stretchPredicates=new ClassValue<>() {
         @Override protected java.lang.reflect.Method computeValue(Class<?> font) {
-            try {return Class.forName("aod.rl2",false,font.getClassLoader()).getDeclaredMethod("w",int.class);}
+            try {return Class.forName("aod.ql2",false,font.getClassLoader()).getDeclaredMethod("w",int.class);}
             catch(ReflectiveOperationException failure){throw new IllegalStateException("Samsung stretch predicate changed",failure);}
         }
     };

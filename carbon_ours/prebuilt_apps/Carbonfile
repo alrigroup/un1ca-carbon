@@ -1,0 +1,12 @@
+# carbon_ours/prebuilt_apps/Carbonfile
+# Converted losslessly from carbon_engine/Carbonfile.json
+
+[module]
+id      = prebuilt_apps
+name    = Pre-installed Root Manager (KernelSU-Next)
+author  = GoRhanHee / KernelSU-Next / ALRI Development
+targets = dm1q
+
+[copy]
+preinstall_kernelsu_next_app | carbon_ours/prebuilt_apps/KernelSU_Next.apk -> ${WORK_DIR}/system/system/app/KernelSU_Next/KernelSU_Next.apk  uid=0 gid=0 mode=0644 selabel=u:object_r:system_file:s0 | cat=Root & Privileges
+preinstall_kernelsu_next_privapp | carbon_ours/prebuilt_apps/KernelSU_Next.apk -> ${WORK_DIR}/system/system/priv-app/KernelSU_Next/KernelSU_Next.apk  uid=0 gid=0 mode=0644 selabel=u:object_r:system_file:s0 | cat=Root & Privileges

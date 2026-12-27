@@ -1,0 +1,25 @@
+# carbon_ours/telemetry_debloat/Carbonfile
+# Converted losslessly from carbon_engine/Carbonfile.json
+
+[module]
+id      = telemetry_debloat
+name    = Privacy, Telemetry & Knox Matrix Debloat
+author  = ALRI Development
+targets = dm1q
+compat  = customize.sh
+
+[delete]
+debloat_system_system_app_hiyaservice | ${WORK_DIR}/system/system/app/HiyaService | cat=Privacy & Telemetry Debloat | if=env.DEBLOAT_TELEMETRY == true
+debloat_system_system_app_silentlog | ${WORK_DIR}/system/system/app/SilentLog | cat=Privacy & Telemetry Debloat | if=env.DEBLOAT_TELEMETRY == true
+debloat_system_system_priv-app_devicequalityagent38 | ${WORK_DIR}/system/system/priv-app/DeviceQualityAgent38 | cat=Privacy & Telemetry Debloat | if=env.DEBLOAT_TELEMETRY == true
+debloat_system_system_priv-app_diagmonagent97 | ${WORK_DIR}/system/system/priv-app/DiagMonAgent97 | cat=Privacy & Telemetry Debloat | if=env.DEBLOAT_TELEMETRY == true
+debloat_system_system_priv-app_rubinversion38 | ${WORK_DIR}/system/system/priv-app/RubinVersion38 | cat=Privacy & Telemetry Debloat | if=env.DEBLOAT_TELEMETRY == true
+debloat_system_system_priv-app_warrantycare | ${WORK_DIR}/system/system/priv-app/WarrantyCare | cat=Privacy & Telemetry Debloat | if=env.DEBLOAT_TELEMETRY == true
+debloat_system_system_priv-app_knoxanalyticsagent | ${WORK_DIR}/system/system/priv-app/knoxanalyticsagent | cat=Privacy & Telemetry Debloat | if=env.DEBLOAT_TELEMETRY == true
+debloat_system_system_priv-app_kmxservice | ${WORK_DIR}/system/system/priv-app/KmxService | cat=Knox Matrix Debloat | if=env.DEBLOAT_TELEMETRY == true
+debloat_system_system_bin_fabric_crypto | ${WORK_DIR}/system/system/bin/fabric_crypto | cat=Knox Matrix Debloat | if=env.DEBLOAT_TELEMETRY == true
+debloat_system_system_etc_init_fabric_crypto_rc | ${WORK_DIR}/system/system/etc/init/fabric_crypto.rc | cat=Knox Matrix Debloat | if=env.DEBLOAT_TELEMETRY == true
+debloat_system_system_framework_fabriccryptolib | ${WORK_DIR}/system/system/framework/FabricCryptoLib.jar | cat=Knox Matrix Debloat | if=env.DEBLOAT_TELEMETRY == true
+debloat_product_priv-app_carrierwifi | ${WORK_DIR}/product/priv-app/CarrierWifi | cat=Privacy & Telemetry Debloat | if=env.DEBLOAT_TELEMETRY == true
+debloat_system_ext_priv-app_qaiorscreenunderstandingservice | ${WORK_DIR}/system_ext/priv-app/QaiorScreenUnderstandingService | cat=Privacy & Telemetry Debloat | if=env.DEBLOAT_TELEMETRY == true
+debloat_system_ext_priv-app_screenunderstanding | ${WORK_DIR}/system_ext/priv-app/screenunderstanding | cat=Privacy & Telemetry Debloat | if=env.DEBLOAT_TELEMETRY == true

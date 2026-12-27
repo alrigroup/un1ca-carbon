@@ -33,15 +33,19 @@ else
     ROM_VERSION="UN1CA_Carbon_IX_${VERSION_MAJOR}.${VERSION_MINOR}"
 fi
 # Append "+" to version name if commits have been added since the last tag
-LATEST_TAG="$(git describe --tags --abbrev=0 2> /dev/null)"
-if [ "$LATEST_TAG" ]; then
-    if [[ "$(git rev-list --count "$LATEST_TAG...HEAD" 2> /dev/null)" =~ 0*[1-9][0-9]* ]]; then
-        ROM_VERSION+="+"
+if [ "${CARBON_RELEASE_CLEAN:-false}" != "true" ]; then
+    LATEST_TAG="$(git describe --tags --abbrev=0 2> /dev/null)"
+    if [ "$LATEST_TAG" ]; then
+        if [[ "$(git rev-list --count "$LATEST_TAG...HEAD" 2> /dev/null)" =~ 0*[1-9][0-9]* ]]; then
+            ROM_VERSION+="+"
+        fi
     fi
 fi
 # Append current commit hash to version name
 ROM_VERSION+="-$(git rev-parse --short HEAD 2> /dev/null || echo "null")"
 # Append "-dirty" to version name if uncommitted changes are detected
-if [ "$(git --no-optional-locks status -uno --porcelain 2> /dev/null)" ]; then
-    ROM_VERSION+="-dirty"
+if [ "${CARBON_RELEASE_CLEAN:-false}" != "true" ]; then
+    if [ "$(git --no-optional-locks status -uno --porcelain 2> /dev/null)" ]; then
+        ROM_VERSION+="-dirty"
+    fi
 fi

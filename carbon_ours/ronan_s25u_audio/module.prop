@@ -1,0 +1,4 @@
+id=ronan_s25u_audio
+name=S25U Audio & LHDC V5 (Ronan)
+author=@Ronan
+description=S25 Ultra audio calibration kit and LHDC V5 Bluetooth APEX/source patch by @Ronan. Staged with disable flag until validated for dm1q and re-signed with OFFICIAL_CARBON_KEYS.

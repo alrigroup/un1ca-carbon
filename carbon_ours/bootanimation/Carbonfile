@@ -1,0 +1,17 @@
+# carbon_ours/bootanimation/Carbonfile
+# Converted losslessly from carbon_engine/Carbonfile.json
+
+[module]
+id      = carbon_bootanim
+name    = UN1CA Carbon & Samsung Boot Animation
+author  = ALRI Development
+targets = dm1q
+compat  = customize.sh
+
+[copy]
+bootanim_media_carbon | carbon_ours/bootanimation/system/media/bootanimation_carbon.zip -> ${WORK_DIR}/system/system/media/bootanimation_carbon.zip  uid=0 gid=0 mode=0644 selabel=u:object_r:system_file:s0 | cat=Boot & Media | if=env.BOOTANIMATION_STYLE == carbon
+bootanim_media_default | carbon_ours/bootanimation/system/media/bootanimation_carbon.zip -> ${WORK_DIR}/system/system/media/bootanimation.zip  uid=0 gid=0 mode=0644 selabel=u:object_r:system_file:s0 | cat=Boot & Media | if=env.BOOTANIMATION_STYLE == carbon
+bootanim_runner_bin | carbon_ours/bootanimation/system/bin/bootanimation_zip -> ${WORK_DIR}/system/system/bin/bootanimation  uid=0 gid=2000 mode=0755 selabel=u:object_r:bootanim_exec:s0 | cat=Boot & Media
+bootanim_runner_bin_zip | carbon_ours/bootanimation/system/bin/bootanimation_zip -> ${WORK_DIR}/system/system/bin/bootanimation_zip  uid=0 gid=2000 mode=0755 selabel=u:object_r:bootanim_exec:s0 | cat=Boot & Media
+bootanim_runner_lib | carbon_ours/bootanimation/system/lib64/libbootanimation.so -> ${WORK_DIR}/system/system/lib64/libbootanimation.so  uid=0 gid=0 mode=0644 selabel=u:object_r:system_lib_file:s0 | cat=Boot & Media
+bootanim_runtime_script | vendors_rezoss/mods_rezoss/system/etc/unica/rezoss_bootanimation.sh -> ${WORK_DIR}/system/system/etc/unica/rezoss_bootanimation.sh  uid=0 gid=2000 mode=0755 selabel=u:object_r:system_file:s0 | cat=Boot & Media

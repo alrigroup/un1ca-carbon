@@ -39,10 +39,6 @@ SEPOLICY="$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
 
 sed -i \
     -e "/^(allow init init_exec\b/ s/)))/ execute_no_trans)))/" \
-    -e "/^(typeattributeset exec_type\b/ s/))/prophide_exec ))/" \
-    -e "/^(typeattributeset file_type\b/ s/))/prophide_exec ))/" \
-    -e "/^(typeattributeset system_file_type\b/ s/))/prophide_exec ))/" \
-    -e "/^(typeattributeset domain\b/ s/))/prophide ))/" \
     "$SEPOLICY"
 
 # process (init) -> /system/bin/prophide.sh (prophide_exec) -> process (prophide)  |
@@ -55,6 +51,10 @@ cat <<'EOF' >> "$SEPOLICY"
 (roletype object_r prophide)
 (type prophide_exec)
 (roletype object_r prophide_exec)
+(typeattributeset domain (prophide))
+(typeattributeset exec_type (prophide_exec))
+(typeattributeset file_type (prophide_exec))
+(typeattributeset system_file_type (prophide_exec))
 ; init -> prophide_exec -> prophide
 (typetransition init prophide_exec process prophide)
 (allow init prophide (process (transition)))

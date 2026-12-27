@@ -3889,7 +3889,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/ota/OtaRules.smali b/smali_classes
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/ota/OtaRules.smali
-@@ -0,0 +1,116 @@
+@@ -0,0 +1,125 @@
 +.class final Lio/mesalabs/unica/ota/OtaRules;
 +.super Ljava/lang/Object;
 +.source "OtaRules.java"
@@ -3957,6 +3957,14 @@ new file mode 100644
 +    if-nez p0, :cond_37
 +
 +    .line 8
++    const-string p0, "0"
++
++    invoke-virtual {p0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_allow
++
 +    invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
 +    move-result p0
@@ -3964,6 +3972,7 @@ new file mode 100644
 +    if-eqz p0, :cond_2f
 +
 +    .line 9
++    :cond_allow
 +    return-void
 +
 +    .line 8

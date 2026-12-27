@@ -1,0 +1,32 @@
+{
+  "dha": [
+    "mysound",
+    "263a88e0-50b1-11e2-bcfd-0800200c9a66",
+    "libmysound_legacy.so"
+  ],
+  "dolby": [
+    "dap",
+    "6ab06da4-c516-4611-8166-452799218539",
+    "libswdap_legacy.so"
+  ],
+  "soundalive": [
+    "soundalive_sec",
+    "cf65eb39-ce2f-48a8-a903-ceb818c06745",
+    "libaudiosaplus_sec_legacy.so"
+  ],
+  "soundbooster_eq": [
+    "soundbooster_eq",
+    "ba4aa35e-e886-11ec-8fea-0242ac120002",
+    "libsoundboostereq_legacy.so"
+  ],
+  "soundbooster_plus": [
+    "soundbooster_plus",
+    "50de45f0-5d4c-11e5-a837-0800200c9a66",
+    "libsamsungSoundbooster_plus_legacy.so"
+  ],
+  "voice_booster": [
+    "voice_booster",
+    "f5d84187-9dd3-40a4-87a3-056fee875338",
+    "libvoice_booster.so"
+  ]
+}

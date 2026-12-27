@@ -1,0 +1,20 @@
+In your tree (`sembilan`), the implementation in `unica/mods/tee-simulator` is actually clean: `RomProfiles.kt` defaults to `"mode": "patch"`:
+```kotlin
+fun defaults(): JSONObject = JSONObject().put("version", 1)
+    .put("profiles", JSONArray().put(
+        JSONObject().put("id", "unica").put("mode", "patch")...))
+```
+
+The issue isn't inside your core Kotlin logic; it happens in two scenarios:
+
+1. **User Overrides / Integrity-Box / WebUI Scripts:**
+   External helper scripts (like `teesim.sh`) were overriding `config.json` and forcing `"mode": "generation"`. In `generation` mode, the key is minted purely in software, which strips the hardware root of trust and causes `MEETS_STRONG_INTEGRITY` to fail.
+
+2. **Custom profile resolution (`unica_keybox_profiles`):**
+   In `RomProfiles.kt`, line 42:
+   ```kotlin
+   require(p.optString("mode", "patch") in setOf("patch", "generation"))
+   ```
+   If a user imports or sets up custom profiles where `"mode"` is accidentally specified as `"generation"`, your daemon serializes `"mode": "generation"` into the control payload (`push()`), and KeyStore drops hardware attestation.
+
+To keep STRONG 100% stable in your ROM, make sure any external config sync enforces `"mode": "patch"` so KeyStore always preserves the physical hardware key and only re-signs the certificate chain with the keybox.

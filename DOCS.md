@@ -15,13 +15,17 @@ overview; this file maps the deeper material in `docs/` and records the reposito
 | Feature catalogue | [docs/FEATURES.md](docs/FEATURES.md) |
 | Installation and flashing | [docs/INSTALLATION.md](docs/INSTALLATION.md) |
 | Changelog | [docs/CHANGELOG.md](docs/CHANGELOG.md) |
-| Release notes v1.2.1 | [docs/RELEASE_NOTES_v1.2.1.md](docs/RELEASE_NOTES_v1.2.1.md) |
-| Release notes v1.2 | [docs/RELEASE_NOTES_v1.2.md](docs/RELEASE_NOTES_v1.2.md) |
+| Release notes v1.2.1 | [docs/releases/RELEASE_NOTES_v1.2.1.md](docs/releases/RELEASE_NOTES_v1.2.1.md) |
+| Release notes v1.2 | [docs/releases/RELEASE_NOTES_v1.2.md](docs/releases/RELEASE_NOTES_v1.2.md) |
+| Release notes v1.3 | [docs/releases/RELEASE_NOTES_v1.3.md](docs/releases/RELEASE_NOTES_v1.3.md) |
+| v1.3 build handoff | [docs/v1.3/BUILD_HANDOFF_v1.3.md](docs/v1.3/BUILD_HANDOFF_v1.3.md) |
 | Security and signing keys | [docs/SECURITY_AND_KEYS.md](docs/SECURITY_AND_KEYS.md) |
-| Debloat inventory | [docs/debloat_inventory.md](docs/debloat_inventory.md) |
-| Telemetry debloat | [docs/telemetry_debloat.md](docs/telemetry_debloat.md) |
-| Engineering report | [docs/engineering_report.md](docs/engineering_report.md) |
-| Upstream NPL notes | [docs/npl_upstream.md](docs/npl_upstream.md) |
+| Debloat inventory | [docs/reports/debloat_inventory.md](docs/reports/debloat_inventory.md) |
+| Telemetry debloat | [docs/reports/telemetry_debloat.md](docs/reports/telemetry_debloat.md) |
+| Engineering report | [docs/reports/engineering_report.md](docs/reports/engineering_report.md) |
+| Upstream NPL notes | [docs/reports/npl_upstream.md](docs/reports/npl_upstream.md) |
+| Carbon Engine architecture | [carbon_engine/ARCHITECTURE.md](carbon_engine/ARCHITECTURE.md) |
+| AI Agent Contract & Skills | [AGENTS.md](AGENTS.md) & `.agents/skills/` |
 | Developer guides | [docs/dev_guides/README.md](docs/dev_guides/README.md) |
 | Carbon Engine architecture | [docs/dev_guides/01_CARBON_ENGINE_ARCHITECTURE.md](docs/dev_guides/01_CARBON_ENGINE_ARCHITECTURE.md) |
 | Porting scripts to the engine | [docs/dev_guides/02_PORTING_UN1CA_SCRIPTS_TO_ENGINE.md](docs/dev_guides/02_PORTING_UN1CA_SCRIPTS_TO_ENGINE.md) |

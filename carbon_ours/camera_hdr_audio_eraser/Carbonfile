@@ -1,0 +1,19 @@
+# carbon_ours/camera_hdr_audio_eraser/Carbonfile
+
+[module]
+id      = camera_hdr_audio_eraser
+name    = HDR10+, Log Video & Audio Eraser
+author  = ALRI Development
+targets = dm1q
+depends = 20_target
+
+[floating_feature]
+SEC_FLOATING_FEATURE_MMFW_SUPPORT_HDR10_PLUS           = TRUE
+SEC_FLOATING_FEATURE_LCD_SUPPORT_HDR10_PLUS            = TRUE
+SEC_FLOATING_FEATURE_CAMERA_SUPPORT_HDR10_PLUS         = TRUE
+SEC_FLOATING_FEATURE_MMFW_SUPPORT_PHOTOHDR             = FALSE
+SEC_FLOATING_FEATURE_CAMERA_CONFIG_LOG_VIDEO           = V1.0
+SEC_FLOATING_FEATURE_GALLERY_SUPPORT_LOG_CORRECT_COLOR = TRUE
+
+[copy]
+carbon_ours/camera_hdr_audio_eraser/payload/system -> ${WORK_DIR}/system/system   uid=0 gid=0 mode=0644 selabel=u:object_r:system_file:s0

@@ -1,0 +1,466 @@
+{
+  "audio": {
+    "system/system/bin/audioserver": "be6f13faee135c4110fb53d196a218b524b8ea0d2fbdefa923e2b1c981ad87db",
+    "system/system/etc/audio_ae_intervals.conf": "1f705db7c16399ed9e83f5ba29c0f80edbccd800f0bedfc55339255c249a88d3",
+    "system/system/etc/fastScanner.tflite": "7008bfbd4d88e21fc55d4a3f6c4363589d76c6ef84d7b290acd2f236fadc0e9e",
+    "system/system/etc/mss_v0.23.0_VMWO_2_fp32.sorione": "5df3dbd60b6b455991184b62eaee2ad7f5c951a4b579671c0ed2890034ddad06",
+    "system/system/etc/public.libraries-audio.samsung.txt": "b5c943d1d8b401fbb5399b520dfaed21f7211ccef797ea4e67097527deb65f91",
+    "system/system/etc/stage_policy.conf": "c8cf2fd6844f62f69c1599936c071a9338dd334f5ceacee12cd5c277c0a2613f",
+    "system/system/lib64/android.media.audio.common.types-V5-cpp.so": "6e8d48c7896ea3e359573f36e7b400589a99dfc406e8194bb6ec5dd15894e9db",
+    "system/system/lib64/android.media.audio.common.types-V5-ndk.so": "355daec608a332e1874ec1785b9b3f1c6cf26e439ca96d3438ab10617b2572bf",
+    "system/system/lib64/android.media.audio.eraser.types-V2-ndk.so": "35d5b7e66c116be9f9dd7e125d1924797d9dc2d06d5e02c0efefaf94bed42d04",
+    "system/system/lib64/lib_SAG_EQ_ver2060.so": "bc10a35ca05c08c868fbe8e7f5ff281c1b58beb6e2cceb9a720a4c717136abef",
+    "system/system/lib64/lib_SoundAlive_play_plus_ver900.so": "ea29242b9841882d8b3f0e98c07518cce17f8db41303e3cfe91b0c4b8ea3a7aa",
+    "system/system/lib64/lib_SoundBooster_ver1100.so": "03c16f6bfd45461d840743bc1fcfabc0e95ba874d5a804b95cdab4ef31bd2215",
+    "system/system/lib64/lib_sag_ai_sound_sep_v1.00.so": "b9ddf62241aa49b33bf88c498308fbf887bca98406b44ea9b3a4c642cf153a13",
+    "system/system/lib64/lib_sag_ai_sound_sep_v2.00.so": "e1d11203936f72c52e6255ea51a4b202e7c9d9834e6e2edb062b7993dd328c4e",
+    "system/system/lib64/lib_soundaliveresampler.so": "ccc6618187e3bbe423c7096f25b1716656c1cb03e436ab23245f9517756550ba",
+    "system/system/lib64/libaplayer.so": "a8d09410cb27c47063e31688037979bf5ba253cb5c8505d9f22f885514703578",
+    "system/system/lib64/libaudioflinger.so": "c9f7fd2e49dfcdafe5ade2e06da66e3e437a8fb390a80ba666f0cf536db0fbca",
+    "system/system/lib64/libaudioflinger_datapath.so": "47950256f334b56ca3f3dff48499b84158af503ac59071f9f99fcd7732f1b9cf",
+    "system/system/lib64/libaudioflinger_fastpath.so": "315b55f6fde4cd2ab5fb467f46fb747140f067c399070a9f4fdac9c2bc202b70",
+    "system/system/lib64/libaudioflinger_timing.so": "6df4977e71987cb8d97e89ba703c07d777830e4c5f77b06e4037c6d0b0d40682",
+    "system/system/lib64/libaudioflinger_utils.so": "eb9f3346a9212967cf9e42e53719f9728a5722885e9ea32dcceb9a9ba4a25a03",
+    "system/system/lib64/libaudiopolicymanagerdefault.so": "ab2949c45047f392c1e5a5f7ea5b39a94e37f57a62b6e3c54cd903b3f9c5a2a1",
+    "system/system/lib64/libaudiosaplus_sec_legacy.so": "79133ca0f5a44f2cc89b0c34941beaab94c8cb516b9080e2526a5956a9990262",
+    "system/system/lib64/libcorefx.so": "a43f46d8d7277d4321630dbf5d5426e0ea7d4c76a269b6ba6e18a412df9eca68",
+    "system/system/lib64/libmediasndk.mediacore.samsung.so": "46623e70de0b6f0fdac76556735601e15f322a7defe815865cc9706d7a4e436a",
+    "system/system/lib64/libmediasndk.so": "5e863e0207144206624649cdc10354d70bee36e3a12da1289d4b562de93f0282",
+    "system/system/lib64/libmultisourceseparator.audio.samsung.so": "2c4bee1520824c71219bf10fc34da4073a2e13f2e51007633e220b23f1461df3",
+    "system/system/lib64/libmultisourceseparator.so": "9fd76d8b087a3c24a11893ee13043f9b6a9979d046b785d1bf9b4a6cd9770bbe",
+    "system/system/lib64/libsamsungSoundbooster_plus_legacy.so": "b06bb3dc1769de3eea957ede540d79a75bad79e244d0f23e905d4d31c665c6c2",
+    "system/system/lib64/libsbs.so": "0d20934e88d684ef9f393e6e111164f779c1b3daece56728e19f524283625d88",
+    "system/system/lib64/libsecaudioinfo.so": "396e431eb4987d44538dc86affae31af4fb5e36d3c7df60c7f2803bba3d393fd",
+    "system/system/lib64/libsoundboostereq_legacy.so": "5870a40d8c0a1a06f6c73bd3c8b0470e9f4edfc26a46fa5081fa12f6c67f2ace",
+    "system/system/lib64/libtensorflowlite.audio.samsung.so": "746db3e0eb208de6e23afc0a866ad785013391a036f798d8d6d51f3c63eed3fc",
+    "system/system/lib64/libtensorflowlite_gpu_delegate.so": "afa8ec0a43eb90b27dde38fc1b048fbe4dab0c0787d892edb3d9dc02410b1f63",
+    "system/system/lib64/libtensorflowlite_jni.so": "aee00f832c6958ad9aa71ee16c817f8595236bad7d368c655b0062cfe96613c1",
+    "system/system/lib64/libvoice_booster.so": "b01531dd8c657bb6bb61c373552a78fe832cabaa53ec41ae6f1b3f7ab3d9b2f9",
+    "system/system/lib64/libvolumemonitor_energy.so": "a2618457b83a5a55cc1ba99befdfe50ed33db90e8fd3d59e13b5621e45a474da",
+    "vendor/etc/SoundBoosterParam.txt": "c8b9b3e9d8a7f433ce257f43f113835513fdb83d828f415ab28c38d49d6cde86",
+    "vendor/lib64/lib_SoundAlive_play_plus_ver900.so": "ea29242b9841882d8b3f0e98c07518cce17f8db41303e3cfe91b0c4b8ea3a7aa",
+    "vendor/lib64/soundfx/libaudiosaplus_sec.so": "6c6f476da0efcb9f5970d3dfa610d2572b5db86cddad3bfbd148907dc0b0c1f3"
+  },
+  "bluetooth": {
+    "system/system/apex/com.android.bt.apex": "6f32f88fb89960eb2d2268a56007004c5114987752f64471852d145abaf4ea11"
+  },
+  "donor": {
+    "system/system/bin/audioserver": "5abfe10b0af7f3eeca859fcdf0dde7f1f21ce8edc1cb1a76fc2bcf2fb6b230f0",
+    "system/system/etc/audio_ae_intervals.conf": "1f705db7c16399ed9e83f5ba29c0f80edbccd800f0bedfc55339255c249a88d3",
+    "system/system/etc/audio_effects_common.conf": "22b8616c42f8cf1d5e301464942ef30807b8863b19d38ae9488bdf3c839fd99c",
+    "system/system/etc/fastScanner.tflite": "7008bfbd4d88e21fc55d4a3f6c4363589d76c6ef84d7b290acd2f236fadc0e9e",
+    "system/system/etc/mss_v0.23.0_VMWO_2_fp32.sorione": "5df3dbd60b6b455991184b62eaee2ad7f5c951a4b579671c0ed2890034ddad06",
+    "system/system/etc/public.libraries-audio.samsung.txt": "b5c943d1d8b401fbb5399b520dfaed21f7211ccef797ea4e67097527deb65f91",
+    "system/system/etc/stage_policy.conf": "84586620d9ffbbfb0acf49633f6c50849314fff33f164cd5ddaee0a088808b44",
+    "system/system/lib64/android.media.audio.common.types-V5-cpp.so": "6e8d48c7896ea3e359573f36e7b400589a99dfc406e8194bb6ec5dd15894e9db",
+    "system/system/lib64/android.media.audio.common.types-V5-ndk.so": "355daec608a332e1874ec1785b9b3f1c6cf26e439ca96d3438ab10617b2572bf",
+    "system/system/lib64/android.media.audio.eraser.types-V2-ndk.so": "35d5b7e66c116be9f9dd7e125d1924797d9dc2d06d5e02c0efefaf94bed42d04",
+    "system/system/lib64/lib_SAG_EQ_ver2060.so": "f089e032ec08ce1b6ce50ad5290ed6d7f16ad7a57a69f7c35e7ba49649b8b781",
+    "system/system/lib64/lib_SoundAlive_play_plus_ver900.so": "ea29242b9841882d8b3f0e98c07518cce17f8db41303e3cfe91b0c4b8ea3a7aa",
+    "system/system/lib64/lib_sag_ai_sound_sep_v1.00.so": "b9ddf62241aa49b33bf88c498308fbf887bca98406b44ea9b3a4c642cf153a13",
+    "system/system/lib64/lib_sag_ai_sound_sep_v2.00.so": "e1d11203936f72c52e6255ea51a4b202e7c9d9834e6e2edb062b7993dd328c4e",
+    "system/system/lib64/lib_soundaliveresampler.so": "ccc6618187e3bbe423c7096f25b1716656c1cb03e436ab23245f9517756550ba",
+    "system/system/lib64/libaplayer.so": "a8d09410cb27c47063e31688037979bf5ba253cb5c8505d9f22f885514703578",
+    "system/system/lib64/libaudioflinger.so": "a66a01f5e959d91e2c54b742b0ef73b0c39103e933da48da9c1b8322e7d214b7",
+    "system/system/lib64/libaudioflinger_datapath.so": "47950256f334b56ca3f3dff48499b84158af503ac59071f9f99fcd7732f1b9cf",
+    "system/system/lib64/libaudioflinger_fastpath.so": "315b55f6fde4cd2ab5fb467f46fb747140f067c399070a9f4fdac9c2bc202b70",
+    "system/system/lib64/libaudioflinger_timing.so": "6df4977e71987cb8d97e89ba703c07d777830e4c5f77b06e4037c6d0b0d40682",
+    "system/system/lib64/libaudioflinger_utils.so": "eb9f3346a9212967cf9e42e53719f9728a5722885e9ea32dcceb9a9ba4a25a03",
+    "system/system/lib64/libaudiopolicymanagerdefault.so": "139748b307caa5c33ee05613bf0e638bb275e386aaa91ea03c5b847a7b1a88de",
+    "system/system/lib64/libaudiosaplus_sec_legacy.so": "79133ca0f5a44f2cc89b0c34941beaab94c8cb516b9080e2526a5956a9990262",
+    "system/system/lib64/libcorefx.so": "a43f46d8d7277d4321630dbf5d5426e0ea7d4c76a269b6ba6e18a412df9eca68",
+    "system/system/lib64/libmediasndk.mediacore.samsung.so": "46623e70de0b6f0fdac76556735601e15f322a7defe815865cc9706d7a4e436a",
+    "system/system/lib64/libmediasndk.so": "5e863e0207144206624649cdc10354d70bee36e3a12da1289d4b562de93f0282",
+    "system/system/lib64/libmultisourceseparator.audio.samsung.so": "2c4bee1520824c71219bf10fc34da4073a2e13f2e51007633e220b23f1461df3",
+    "system/system/lib64/libmultisourceseparator.so": "9fd76d8b087a3c24a11893ee13043f9b6a9979d046b785d1bf9b4a6cd9770bbe",
+    "system/system/lib64/libsbs.so": "0d20934e88d684ef9f393e6e111164f779c1b3daece56728e19f524283625d88",
+    "system/system/lib64/libsecaudioinfo.so": "396e431eb4987d44538dc86affae31af4fb5e36d3c7df60c7f2803bba3d393fd",
+    "system/system/lib64/libsoundboostereq_legacy.so": "5870a40d8c0a1a06f6c73bd3c8b0470e9f4edfc26a46fa5081fa12f6c67f2ace",
+    "system/system/lib64/libtensorflowlite.audio.samsung.so": "746db3e0eb208de6e23afc0a866ad785013391a036f798d8d6d51f3c63eed3fc",
+    "system/system/lib64/libtensorflowlite_gpu_delegate.so": "afa8ec0a43eb90b27dde38fc1b048fbe4dab0c0787d892edb3d9dc02410b1f63",
+    "system/system/lib64/libtensorflowlite_jni.so": "aee00f832c6958ad9aa71ee16c817f8595236bad7d368c655b0062cfe96613c1",
+    "system/system/lib64/libvoice_booster.so": "b01531dd8c657bb6bb61c373552a78fe832cabaa53ec41ae6f1b3f7ab3d9b2f9",
+    "system/system/lib64/libvolumemonitor_energy.so": "a2618457b83a5a55cc1ba99befdfe50ed33db90e8fd3d59e13b5621e45a474da",
+    "vendor/lib64/lib_SoundAlive_play_plus_ver900.so": "ea29242b9841882d8b3f0e98c07518cce17f8db41303e3cfe91b0c4b8ea3a7aa",
+    "vendor/lib64/soundfx/libaudiosaplus_sec.so": "6c6f476da0efcb9f5970d3dfa610d2572b5db86cddad3bfbd148907dc0b0c1f3"
+  },
+  "features": [
+    "system/system/etc/floating_feature.xml",
+    "vendor/etc/floating_feature.xml"
+  ],
+  "keep": {
+    "system/system/etc/audio_effects_common.conf": "22b8616c42f8cf1d5e301464942ef30807b8863b19d38ae9488bdf3c839fd99c",
+    "system/system/lib/lib_SoundBooster_ver1100.so": "0f91016fe6739cde00fd9bd436adb2c4bacc9bdca30ea7d58d55de3bbce3a72e",
+    "system/system/lib64/libaudiopolicy.so": "03b08cb649f399c93eacab3d7ff0a363716fb057c2b5f1ff67472a44d5eed673",
+    "system/system/lib64/libaudiopolicycomponents.so": "bbc45206368ca16df96ff5692c13e3f8d127a9576caef7ed883c23e974afe041",
+    "system/system/lib64/libaudiopolicyenginedefault.so": "21dd6800122c87f94cc5c2f5a0f860c0a032b3a09218d87a221ab78d0dedb0d9",
+    "system/system/lib64/libcallaudio.so": "2aa078b3addf0029c0783ffa685b5bd920f4a6212c5d513da7bd095ae7a97626",
+    "system/system/priv-app/SoundAlive_C/SoundAlive_C.apk": "f010cb248a683461b30b88ad1114ba344acfcff952d239a32918222278f9d9f1",
+    "vendor/firmware/SoundBoosterParam.bin": "55b3bb2c814ab029d4b67659772be9d80e950a8ee206a04b2fb5ee870374e33b",
+    "vendor/lib/lib_SoundBooster_ver1100.so": "0f91016fe6739cde00fd9bd436adb2c4bacc9bdca30ea7d58d55de3bbce3a72e",
+    "vendor/lib64/hw/audio.primary.kalama.so": "4ac2a7b0844088a7f1fae3207ccb8210cef2e1a480092536bb80a25acf21489a",
+    "vendor/lib64/lib_SoundAlive_AlbumArt_ver105.so": "000d1de80c6c5b6eae748e7aa8276387463fbadcc8945135fd24865c8b41519e",
+    "vendor/lib64/lib_SoundBooster_ver1100.so": "0f0b8d7e155717a614c3be7c87c1f0174a3abbf40764f38f8dedee3ebb5dd16b",
+    "vendor/lib64/libar-pal.so": "51d2ea15bbc5dfb4361946845e552ecdd80d2842d96504701069781145280bbd",
+    "vendor/lib64/libsecaudioinfo.so": "d818854b18d7e8d15d1a646b0fb04561ac2024b3a6497526fa55ea3badd694ca"
+  },
+  "metadata": {
+    "system/system/apex/com.android.bt.apex": [
+      "system",
+      "system/apex/com.android.bt.apex",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_file:s0"
+    ],
+    "system/system/bin/audioserver": [
+      "system",
+      "system/bin/audioserver",
+      "0",
+      "2000",
+      "755",
+      "u:object_r:audioserver_exec:s0"
+    ],
+    "system/system/etc/audio_ae_intervals.conf": [
+      "system",
+      "system/etc/audio_ae_intervals.conf",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_file:s0"
+    ],
+    "system/system/etc/fastScanner.tflite": [
+      "system",
+      "system/etc/fastScanner.tflite",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_file:s0"
+    ],
+    "system/system/etc/floating_feature.xml": [
+      "system",
+      "system/etc/floating_feature.xml",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_file:s0"
+    ],
+    "system/system/etc/mss_v0.23.0_VMWO_2_fp32.sorione": [
+      "system",
+      "system/etc/mss_v0.23.0_VMWO_2_fp32.sorione",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_file:s0"
+    ],
+    "system/system/etc/public.libraries-audio.samsung.txt": [
+      "system",
+      "system/etc/public.libraries-audio.samsung.txt",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_file:s0"
+    ],
+    "system/system/etc/stage_policy.conf": [
+      "system",
+      "system/etc/stage_policy.conf",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_file:s0"
+    ],
+    "system/system/lib64/android.media.audio.common.types-V5-cpp.so": [
+      "system",
+      "system/lib64/android.media.audio.common.types-V5-cpp.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/android.media.audio.common.types-V5-ndk.so": [
+      "system",
+      "system/lib64/android.media.audio.common.types-V5-ndk.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/android.media.audio.eraser.types-V2-ndk.so": [
+      "system",
+      "system/lib64/android.media.audio.eraser.types-V2-ndk.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/lib_SAG_EQ_ver2060.so": [
+      "system",
+      "system/lib64/lib_SAG_EQ_ver2060.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/lib_SoundAlive_play_plus_ver900.so": [
+      "system",
+      "system/lib64/lib_SoundAlive_play_plus_ver900.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/lib_SoundBooster_ver1100.so": [
+      "system",
+      "system/lib64/lib_SoundBooster_ver1100.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/lib_sag_ai_sound_sep_v1.00.so": [
+      "system",
+      "system/lib64/lib_sag_ai_sound_sep_v1.00.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/lib_sag_ai_sound_sep_v2.00.so": [
+      "system",
+      "system/lib64/lib_sag_ai_sound_sep_v2.00.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/lib_soundaliveresampler.so": [
+      "system",
+      "system/lib64/lib_soundaliveresampler.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libaplayer.so": [
+      "system",
+      "system/lib64/libaplayer.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libaudioflinger.so": [
+      "system",
+      "system/lib64/libaudioflinger.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libaudioflinger_datapath.so": [
+      "system",
+      "system/lib64/libaudioflinger_datapath.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libaudioflinger_fastpath.so": [
+      "system",
+      "system/lib64/libaudioflinger_fastpath.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libaudioflinger_timing.so": [
+      "system",
+      "system/lib64/libaudioflinger_timing.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libaudioflinger_utils.so": [
+      "system",
+      "system/lib64/libaudioflinger_utils.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libaudiopolicymanagerdefault.so": [
+      "system",
+      "system/lib64/libaudiopolicymanagerdefault.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libaudiosaplus_sec_legacy.so": [
+      "system",
+      "system/lib64/libaudiosaplus_sec_legacy.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libcorefx.so": [
+      "system",
+      "system/lib64/libcorefx.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libmediasndk.mediacore.samsung.so": [
+      "system",
+      "system/lib64/libmediasndk.mediacore.samsung.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libmediasndk.so": [
+      "system",
+      "system/lib64/libmediasndk.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libmultisourceseparator.audio.samsung.so": [
+      "system",
+      "system/lib64/libmultisourceseparator.audio.samsung.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libmultisourceseparator.so": [
+      "system",
+      "system/lib64/libmultisourceseparator.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libsamsungSoundbooster_plus_legacy.so": [
+      "system",
+      "system/lib64/libsamsungSoundbooster_plus_legacy.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libsbs.so": [
+      "system",
+      "system/lib64/libsbs.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libsecaudioinfo.so": [
+      "system",
+      "system/lib64/libsecaudioinfo.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libsoundboostereq_legacy.so": [
+      "system",
+      "system/lib64/libsoundboostereq_legacy.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libtensorflowlite.audio.samsung.so": [
+      "system",
+      "system/lib64/libtensorflowlite.audio.samsung.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libtensorflowlite_gpu_delegate.so": [
+      "system",
+      "system/lib64/libtensorflowlite_gpu_delegate.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libtensorflowlite_jni.so": [
+      "system",
+      "system/lib64/libtensorflowlite_jni.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libvoice_booster.so": [
+      "system",
+      "system/lib64/libvoice_booster.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "system/system/lib64/libvolumemonitor_energy.so": [
+      "system",
+      "system/lib64/libvolumemonitor_energy.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:system_lib_file:s0"
+    ],
+    "vendor/etc/SoundBoosterParam.txt": [
+      "vendor",
+      "etc/SoundBoosterParam.txt",
+      "0",
+      "0",
+      "644",
+      "u:object_r:vendor_configs_file:s0"
+    ],
+    "vendor/etc/floating_feature.xml": [
+      "vendor",
+      "etc/floating_feature.xml",
+      "0",
+      "0",
+      "644",
+      "u:object_r:vendor_configs_file:s0"
+    ],
+    "vendor/lib64/lib_SoundAlive_play_plus_ver900.so": [
+      "vendor",
+      "lib64/lib_SoundAlive_play_plus_ver900.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:vendor_file:s0"
+    ],
+    "vendor/lib64/soundfx/libaudiosaplus_sec.so": [
+      "vendor",
+      "lib64/soundfx/libaudiosaplus_sec.so",
+      "0",
+      "0",
+      "644",
+      "u:object_r:vendor_file:s0"
+    ]
+  },
+  "remove_if_exact": {
+    "system/system/lib64/lib_SAG_EQ_ver2090.so": "00f67e407bbe430cec7e83bc9962984760839eeda2bf7cfd7a441ebabd560620",
+    "vendor/lib64/android.media.audio.common.types-V4-ndk.so": "f891c7c95256ed38b2b242fadbdb7a8d17338af8194ab5e5caaa88357719461c",
+    "vendor/lib64/android.media.audio.eraser.types-V1-ndk.so": "0c34e77fa62cbce082a70598ecf29cd281430c872ce0e64be4c9b3434cf1a37f",
+    "vendor/lib64/libtensorflowlite.adv_audio.samsung.so": "1eab37fb1e9c53b21b5b1da6da86a3eefa30289574b501867ded6a0de4989f9f"
+  },
+  "target": {
+    "system/system/etc/stage_policy.conf": "40b388a8b0726f70a0f09d8e028d45cfa5922e76b4bb407981977c75dcb9a51c",
+    "system/system/lib64/lib_SoundBooster_ver1100.so": "0f0b8d7e155717a614c3be7c87c1f0174a3abbf40764f38f8dedee3ebb5dd16b",
+    "system/system/lib64/libaudiopolicymanagerdefault.so": "bcfc866410e086855e76cc44955e525adbbbdd1fb50dba559f4bd9196877f0be",
+    "system/system/lib64/libsamsungSoundbooster_plus_legacy.so": "a25397dffada523bfbbaea8eaeb6a7a74a3b57e83f532529ddd6cdc434c0e031",
+    "vendor/etc/SoundBoosterParam.txt": "6edeb2dfdb96baa553093f236ecb79909d674e855d9c1ebdaa6878fa48eb6e6f"
+  }
+}

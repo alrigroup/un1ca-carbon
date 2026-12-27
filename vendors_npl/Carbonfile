@@ -1,0 +1,4 @@
+# vendors_npl/Carbonfile — Ordered list of NPL / Cosine modules
+
+[subdirs]
+01 = mods_cosine

@@ -1,0 +1,11 @@
+# carbon_ours/wallpapers/Carbonfile
+# Converted losslessly from carbon_engine/Carbonfile.json
+
+[module]
+id      = wallpapers
+name    = UN1CA Carbon Animated Lockscreen Wallpaper
+author  = ALRI Development
+targets = dm1q
+
+[copy]
+wallpaper_carbon_animated_video | carbon_ours/wallpapers/carbon_animated_lockscreen.mp4 -> ${WORK_DIR}/system/system/media/video/carbon_animated_lockscreen.mp4  uid=0 gid=0 mode=0644 selabel=u:object_r:system_file:s0 | cat=Wallpapers & Visuals

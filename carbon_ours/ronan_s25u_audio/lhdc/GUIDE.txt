@@ -1,0 +1,30 @@
+LHDC V5 for SM-S918B dm3q GZK4, Android 17
+
+Use one integration path. This package is a build input. Keep the target Bluetooth framework, vendor stack, codec priorities and offload properties.
+
+Prebuilt
+Check SHA256SUMS from the directory containing this guide. On a matching UN1CA tree with the same signing keys, copy payload/system/system/apex/com.android.bt.apex to $WORK_DIR/system/system/apex/com.android.bt.apex after Bluetooth processing and before generating system.img. Keep 0:0, 0644 and u:object_r:system_file:s0. The installed path is /system/apex/com.android.bt.apex. The included build uses the project AOSP platform test certificate and RSA4096 AVB test key. Rebuild with the target signing setup when keys differ.
+
+Source
+Use the original GZK4 Bluetooth APEX and Rezoss UN1CA commit 748eb9e7cf10e802a4c4a3f11feb129cf8a992af. Install Python 3 and e2fsprogs alongside the usual ROM build tools. Set MOD to the absolute path of this directory and run from the clean repository root.
+
+git apply --check "$MOD/source/lhdc.patch"
+cp "$MOD"/source/unica/patches/bluetooth/*.py unica/patches/bluetooth/
+git apply "$MOD/source/lhdc.patch"
+
+Run the standard dm3q build from fresh firmware inputs. The hook runs after the upstream JNI compatibility edit, before repacking and signing. It checks the source hash and applies lhdc.py, lhdc_pcm.py, lhdc_mask.py, lhdc_queue.py and lhdc_abr.py in that order. The Bluetooth service, framework and other payload files stay unchanged.
+
+Verification
+python3 -B "$MOD/source/unica/patches/bluetooth/verify_lhdc.py" "$WORK_DIR/system/system/apex/com.android.bt.apex"
+
+Expect LHDCV5, software_pcm true, lhdc_callback_mask 16384, sequence_protected true and adaptive_lhdc true. Check the JNI hash on rebuild. Repacking or signing can change the outer APEX hash.
+
+SHA-256
+Stock GZK4 APEX   0f506d0a82a5dfe612be5b06a308d2f115204ae9f325ce6899dc7780c9b71d1f
+Pre-LHDC Rezoss JNI   809d37e9b83869633944ea670f73c21dc29d5711bfdb981707a6d23aee6a0ad2
+Final JNI   eda773ec53cfacf4e7e03d383dddb17286570d13c924b15292a9ffe79467ad9b
+Included APEX   6f32f88fb89960eb2d2268a56007004c5114987752f64471852d145abaf4ea11
+APEX certificate   c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8
+Embedded apex_pubkey   7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6
+
+Samsung's built-in type 7 encoder uses software PCM. The callback reports 0x4000, and the queue fix keeps odd sequence numbers on the primary output. Eligible 48 kHz, 24-bit stereo Auto sessions use a 10 ms feed and a 660-byte encoded budget. Rate selection follows queue pressure and negotiated limits. Delay is a hint only. Check actual codec negotiation, playback, pause/resume, reconnection and fallback with the intended receiver.

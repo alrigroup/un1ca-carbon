@@ -16,6 +16,9 @@ struct OtaManifestOptions {
     std::string security_patch;
     int64_t datetime{0};
     bool incremental{false};
+    std::string source_version;
+    int64_t source_datetime{0};
+    bool append{false};
 };
 
 struct OtaManifestResult {

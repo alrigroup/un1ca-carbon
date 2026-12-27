@@ -1,1 +1,7 @@
         <activity android:name="io.mesalabs.unica.ota.OtaActivity" android:exported="false" android:configChanges="keyboardHidden|orientation|screenSize" android:label="@string/unica_ota_title"/>
+        <service android:name="io.mesalabs.unica.ota.OtaCheckJobService" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <receiver android:name="io.mesalabs.unica.ota.OtaBootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>

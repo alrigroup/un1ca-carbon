@@ -24,5 +24,9 @@
         <intent android:targetPackage="com.android.settings" android:targetClass="io.mesalabs.unica.troubleshooting.TroubleshootingActivity" />
     </io.mesalabs.unica.settings.preference.IconPreference>
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <io.mesalabs.unica.settings.preference.IconPreference android:icon="@drawable/sec_ic_settings_software_update" android:title="@string/unica_ota_title" android:key="unica_ota_update" android:summary="@string/unica_ota_summary">
+        <intent android:targetPackage="com.android.settings" android:targetClass="io.mesalabs.unica.ota.OtaActivity" />
+    </io.mesalabs.unica.settings.preference.IconPreference>
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <io.mesalabs.unica.settings.preference.IconPreference android:icon="@drawable/ic_unica_settings_credits" android:title="@string/carbon_credits_category_title" android:key="carbon_credits_settings" android:fragment="io.mesalabs.unica.settings.credits.CreditsSettingsFragment" settings:controller="io.mesalabs.unica.settings.credits.CreditsSettingsPreferenceController" />
 </PreferenceScreen>

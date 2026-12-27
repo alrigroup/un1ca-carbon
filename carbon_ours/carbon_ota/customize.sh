@@ -38,6 +38,18 @@ if [ -f "$TRUST_DER" ]; then
     APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
         "$MODPATH/ota_smali/system/priv-app/SecSettings/SecSettings.apk/0004-Add-OTA-Updater.patch"
 
+    # Replace stub browser-only OtaActivity with the real Java Carbon OTA client
+    OTA_SMALI_DIR="$MODPATH/smali_out/io/mesalabs/unica/ota"
+    if [ ! -f "$OTA_SMALI_DIR/OtaActivity.smali" ] && [ -x "$MODPATH/build_ota_java.sh" ]; then
+        "$MODPATH/build_ota_java.sh" || {
+            ABORT "Failed to compile Carbon OTA Java client" || return 1
+        }
+    fi
+    if [ -f "$OTA_SMALI_DIR/OtaActivity.smali" ]; then
+        rm -f "$SEC_DECODE/smali_classes4/io/mesalabs/unica/ota/OtaActivity"*.smali
+        cp -f "$OTA_SMALI_DIR/"*.smali "$SEC_DECODE/smali_classes4/io/mesalabs/unica/ota/"
+    fi
+
     for smali_file in \
         "$SEC_DECODE/smali_classes4/io/mesalabs/unica/ota/OtaTrust.smali" \
         "$SEC_DECODE/smali_classes4/io/mesalabs/unica/ota/OtaPackage.smali"; do
@@ -46,18 +58,38 @@ if [ -f "$TRUST_DER" ]; then
         fi
     done
 
-    if [ -f "$SEC_DECODE/AndroidManifest.xml" ] && ! grep -q "io.mesalabs.unica.ota.OtaActivity" "$SEC_DECODE/AndroidManifest.xml"; then
+    if [ -f "$SEC_DECODE/AndroidManifest.xml" ] && ! grep -q "io.mesalabs.unica.ota.OtaCheckJobService" "$SEC_DECODE/AndroidManifest.xml"; then
         python3 - "$SEC_DECODE/AndroidManifest.xml" "$MODPATH/SecSettings.apk/AndroidManifest.ota.xml" <<'PY' || return 1
 from pathlib import Path
+import re
 import sys
 
 manifest = Path(sys.argv[1])
 entry = Path(sys.argv[2]).read_text().rstrip()
 text = manifest.read_text()
+# Remove legacy single-line OtaActivity entry if present before inserting full OTA block
+text = re.sub(r'^[ \t]*<activity[^>]*io\.mesalabs\.unica\.ota\.OtaActivity[^>]*/>\r?\n?', '', text, flags=re.MULTILINE)
 anchor = "    </application>"
 if anchor not in text:
     raise SystemExit("Unexpected SecSettings AndroidManifest.xml structure")
 manifest.write_text(text.replace(anchor, entry + "\n" + anchor, 1))
+PY
+    fi
+
+    # Redirect native Samsung Settings -> "Software update" directly to UN1CA Carbon OTA
+    if [ -f "$SEC_DECODE/res/xml/sec_top_level_settings.xml" ]; then
+        python3 - "$SEC_DECODE/res/xml/sec_top_level_settings.xml" <<'PY' || return 1
+from pathlib import Path
+import sys
+
+p = Path(sys.argv[1])
+text = p.read_text()
+old = 'android:targetPackage="com.wssyncmldm" android:targetClass="com.idm.fotaagent.enabler.ui.userinit.UserInitEntryActivity"'
+new = 'android:targetPackage="com.android.settings" android:targetClass="io.mesalabs.unica.ota.OtaActivity"'
+if old in text:
+    p.write_text(text.replace(old, new, 1))
+elif new not in text:
+    raise SystemExit("Unexpected sec_top_level_settings.xml Software Update intent")
 PY
     fi
     LOG "  ✔ Provisioned Carbon OTA trust key and SecSettings OTA updater (https://un1ca-carbon.alri.dev/ota/dm1q.json)"

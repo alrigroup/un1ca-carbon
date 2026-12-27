@@ -1,0 +1,9 @@
+# vendors_rezoss/Carbonfile — Ordered list of upstream Rezoss modules
+
+[subdirs]
+01 = mods_rezoss
+02 = mods_hma
+03 = patches_signature
+04 = mods_dressroom
+05 = mods_island
+06 = mods_viper

@@ -10,9 +10,10 @@
         <Preference android:title="@string/carbon_credit_root" android:summary="rifsxd &amp; tiann (KernelSU-Next v3.4.2)">
             <intent android:action="android.intent.action.VIEW" android:data="https://github.com/rifsxd/KernelSU-Next" />
         </Preference>
-        <Preference android:title="@string/carbon_credit_recovery" android:summary="Team Win Recovery Project (TWRP)">
+        <Preference android:title="@string/carbon_credit_recovery" android:summary="Archer, TWRP Team &amp; ALRI Development">
             <intent android:action="android.intent.action.VIEW" android:data="https://twrp.me" />
         </Preference>
+        <Preference android:title="@string/carbon_credit_audio" android:summary="Ronan" />
         <Preference android:title="@string/carbon_credit_upstream_framework" android:summary="Rezoss-Reza (@Rezoss-Reza)">
             <intent android:action="android.intent.action.VIEW" android:data="https://github.com/Rezoss-Reza" />
         </Preference>

@@ -4,15 +4,31 @@ This document catalogs the complete technical changelog and historical evolution
 
 ---
 
-## 🚀 UN1CA Carbon IX v1.3 (Active Development • Branch dev-carbon-ix-v1.3)
-**Target Base:** `S911BXXSAGZK4` (Official Samsung Production Base • Firmware Bit A)  
-**Security Patch:** 2026-10-05 • Android 17 (One UI 9.0 Stable • SDK 37)  
-**Branch:** `dev-carbon-ix-v1.3` (Target Milestone v1.3)  
+## 🚀 UN1CA Carbon IX v1.3 (Official Production Release)
+**Target Base:** `S911BXXSAGZL3` (Official Samsung Production Base • Firmware Bit A)  
+**Security Patch:** 2026-12-05 • Android 17 (One UI 9.0 Stable • SDK 37)  
+**Branch:** `carbon-ix-v1.3` • **Tag:** `IX-v1.3`  
 **Lead Architect:** Alexsander "AlexsAR" ALRI (`alexsanderalri@alrigroup.com`)
 
-### 1. 🎛️ Ongoing Implementations & Milestone Tracking
-* **Firmware Base Promotion:** Updated target base firmware from `S911BXXUAGZIF` to `S911BXXSAGZK4` (Firmware Bit A).
-* *(Active development tracking for release v1.3)*
+### 1. 🏗️ Base Firmware, SELinux & Official Signing
+* **Firmware Base Promotion:** Upgraded target base from `S911BXXUAGZIF` to **`S911BXXSAGZL3`** (Security Patch `2026-12-05`, Firmware Bit A).
+* **End-to-End Official Signing:** Signed with `OFFICIAL_CARBON_KEYS` (`user/release-keys`, zero `test-keys`, zero `.dirty`).
+* **SELinux Policy Fix (`prophide`):** Replaced malformed `sed` rules in `plat_sepolicy.cil` with additive CIL `(typeattributeset ...)` declarations (`Enforcing`, `secilc RC=0`).
+
+### 2. 📷 Camera & HDR10+ Definitive Fix (Issue #17)
+* **Playback & Recording Fixed:** Set `MMFW_SUPPORT_PHOTOHDR=FALSE` for real HDR10+ playback (`DISPLAY_P3`, `hdrSdrRatio: 2.4`), removed `SUPPORT_HLG` (keeping `Log Video V1.0` and `Preview LUT`), and restored `hdr10="true"` on 60FPS modes (`HEVC Main 10 / bt2020nc / smpte2084`).
+* **Extras:** Added Camera Smooth Zoom (`0011`) and Audio Eraser.
+
+### 3. 🔄 Native UN1CA Carbon OTA System
+* **Java + C++ Native Client:** Redesigned One UI × Carbon `OtaActivity` (`CarbonRingView` 120Hz), `unica-ota-stage` daemon, 12h periodic `OtaCheckJobService` notifications, Google Drive large-file support with multi-mirror fallback, wildcard `base_timestamp="0"` for Full OTA, and automatic RSA-4096 `unica/ota/update.json` embedding verified against `trust.der`.
+
+### 4. 🔊 Audio, UI & Rezoss Ports
+* **Audio:** Integrated **Ronan** S25 Ultra audio (`ronan_s25u_audio`), **ViPER4Android-RE v2.1.1** + Carbon Settings controller, and shutdown power sound toggle fix.
+* **Ports & Polish:** **Dynamic Island**, **Dressroom-Advanced (`GZL3`)**, **Maximum Power Saving** essential app switches, **M3 Expressive UI Kit** + **Troubleshooting** menu, **Samsung Sharp Sans** bootanimation (24fps), `SemanticSearchCore` (`ssco`) privapp permissions + AI APK `999999999` version bumps, and `TalkBack` / `TalkbackSE`.
+
+### 5. 🛠️ Custom Recovery & Carbon Engine
+* **Embedded Carbon TWRP Modded:** Integrated custom `dm1q` recovery (`Archer, TWRP Team & ALRI Development`).
+* **Carbon Engine C++20:** Declarative `Carbonfile` pipeline, ephemeral `out/.carbon_security/` signing view, and forensic manifests.
 
 ---
 

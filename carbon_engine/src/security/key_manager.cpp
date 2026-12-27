@@ -34,30 +34,53 @@ static std::string extract_der_hex_from_pem(const fs::path& pem_path) {
 CarbonResult<KeyBundle> KeyManager::DiscoverActiveKeys(const std::optional<fs::path>& custom_keys_dir) {
     KeyBundle bundle;
 
-    // 1. Caminho customizado da CLI
-    if (custom_keys_dir && fs::exists(*custom_keys_dir)) {
-        fs::path p_pk8 = *custom_keys_dir / "platform.pk8";
-        fs::path p_pem = *custom_keys_dir / "platform.x509.pem";
-        if (fs::exists(p_pk8) && fs::exists(p_pem)) {
-            bundle.profile = KeyProfile::DEVELOPER_RELEASE_KEYS;
-            bundle.platform_pk8 = p_pk8;
-            bundle.platform_pem = p_pem;
-            bundle.platform_der_hex = extract_der_hex_from_pem(p_pem);
-            return bundle;
+    auto try_load_pair = [&](const fs::path& pk8, const fs::path& pem, KeyProfile profile) -> bool {
+        std::error_code ec;
+        if (fs::is_regular_file(pk8, ec) && fs::is_regular_file(pem, ec)) {
+            bundle.profile = profile;
+            bundle.platform_pk8 = pk8;
+            bundle.platform_pem = pem;
+            bundle.platform_der_hex = extract_der_hex_from_pem(pem);
+            return true;
         }
+        return false;
+    };
+
+    // 1. Caminho customizado da CLI ou /Carbonfile [paths] keys_dir
+    if (custom_keys_dir && fs::exists(*custom_keys_dir)) {
+        std::string dir_str = custom_keys_dir->string();
+        bool is_official_dir = (dir_str.find("carbon_ours/security_keys") != std::string::npos) ||
+                               (custom_keys_dir->filename() == "security_keys") ||
+                               (custom_keys_dir->filename() == "security");
+        KeyProfile target_profile = is_official_dir
+                                        ? KeyProfile::OFFICIAL_CARBON_KEYS
+                                        : KeyProfile::DEVELOPER_RELEASE_KEYS;
+
+        if (try_load_pair(*custom_keys_dir / "platform.pk8", *custom_keys_dir / "platform.x509.pem", target_profile))
+            return bundle;
+        if (try_load_pair(*custom_keys_dir / "keys" / "platform.pk8", *custom_keys_dir / "keys" / "platform.x509.pem", target_profile))
+            return bundle;
+        if (try_load_pair(*custom_keys_dir / "unica_platform.pk8", *custom_keys_dir / "unica_platform.x509.pem", target_profile))
+            return bundle;
     }
 
-    // 2. Chaves privadas em security/keys/
-    fs::path sec_dir = project_root_ / "security" / "keys";
-    fs::path p_pk8 = sec_dir / "platform.pk8";
-    fs::path p_pem = sec_dir / "platform.x509.pem";
-    if (fs::exists(p_pk8) && fs::exists(p_pem)) {
-        bundle.profile = KeyProfile::OFFICIAL_CARBON_KEYS;
-        bundle.platform_pk8 = p_pk8;
-        bundle.platform_pem = p_pem;
-        bundle.platform_der_hex = extract_der_hex_from_pem(p_pem);
+    // 2. Chaves privadas oficiais (carbon_ours/security_keys/ ou symlink security/)
+    if (try_load_pair(project_root_ / "carbon_ours" / "security_keys" / "keys" / "platform.pk8",
+                      project_root_ / "carbon_ours" / "security_keys" / "keys" / "platform.x509.pem",
+                      KeyProfile::OFFICIAL_CARBON_KEYS))
         return bundle;
-    }
+    if (try_load_pair(project_root_ / "carbon_ours" / "security_keys" / "unica_platform.pk8",
+                      project_root_ / "carbon_ours" / "security_keys" / "unica_platform.x509.pem",
+                      KeyProfile::OFFICIAL_CARBON_KEYS))
+        return bundle;
+    if (try_load_pair(project_root_ / "security" / "keys" / "platform.pk8",
+                      project_root_ / "security" / "keys" / "platform.x509.pem",
+                      KeyProfile::OFFICIAL_CARBON_KEYS))
+        return bundle;
+    if (try_load_pair(project_root_ / "security" / "unica_platform.pk8",
+                      project_root_ / "security" / "unica_platform.x509.pem",
+                      KeyProfile::OFFICIAL_CARBON_KEYS))
+        return bundle;
 
     // 3. Fallback AOSP
     fs::path aosp_dir = project_root_ / "carbon_ours" / "security_keys";
@@ -65,16 +88,10 @@ CarbonResult<KeyBundle> KeyManager::DiscoverActiveKeys(const std::optional<fs::p
         aosp_dir = project_root_ / "security";
     }
 
-    fs::path aosp_pk8 = aosp_dir / "aosp_platform.pk8";
-    fs::path aosp_pem = aosp_dir / "aosp_platform.x509.pem";
-
-    if (fs::exists(aosp_pk8) && fs::exists(aosp_pem)) {
-        bundle.profile = KeyProfile::AOSP_TEST_KEYS_FALLBACK;
-        bundle.platform_pk8 = aosp_pk8;
-        bundle.platform_pem = aosp_pem;
-        bundle.platform_der_hex = extract_der_hex_from_pem(aosp_pem);
+    if (try_load_pair(aosp_dir / "aosp_platform.pk8",
+                      aosp_dir / "aosp_platform.x509.pem",
+                      KeyProfile::AOSP_TEST_KEYS_FALLBACK))
         return bundle;
-    }
 
     return CarbonError(ErrorCode::ERR_KEY_INVALID, "Nenhuma chave de plataforma valida encontrada");
 }
