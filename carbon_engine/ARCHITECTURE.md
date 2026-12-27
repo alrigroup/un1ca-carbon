@@ -1,26 +1,26 @@
-# Carbon Engine — Arquitetura Declarativa (estilo Make / Kbuild)
+# Carbon Engine — Declarative Architecture (Make / Kbuild Style)
 
-Sem "v2": um único **`carbon_engine`** que funciona como o **`make` do C** para compilar, editar, assinar, gerar OTA e publicar ROMs Android.
+No "v2": a single **`carbon_engine`** that works like C's **`make`** to build, patch, sign, generate OTA metadata, and publish Android ROMs.
 
-## 1. Ideia central (Root → Subpastas → Ledger & Logs automáticos)
+## 1. Core Idea (Root → Subdirectories → Automatic Ledger & Logs)
 
-1. O `carbon-engine` lê **um único arquivo raiz** (`Carbonfile` na raiz do repositório).
-2. O `Carbonfile` raiz declara:
-   - metadados da ROM (`name`, `version`, `target`, `base_pda`, `sdk`),
-   - políticas globais (`keys`, `kernel`, `ota`, `release`),
-   - **`ORDER` / `ROOT_FOLDERS`**: quais pastas raiz existem e **exatamente em que ordem** cada camada roda.
-3. Dentro de **cada subpasta** existe o seu próprio `Carbonfile` declarando **o que ela faz** (copy, remove, prop, floating_feature, smali_patch, binary_patch, script legado, dependências e saída).
-4. O `carbon-engine` varre tudo, monta o **DAG** (detecta ciclos), calcula o **fingerprint SHA-256** de cada nó, consulta o **Ledger SQLite WAL**, executa só o que mudou (em paralelo com OOM Guard) e **grava automaticamente**:
-   - logs estruturados (`out/logs/build_engine.log` + log por nó),
-   - fingerprint composto e métricas de tempo/cache no `ledger.db`,
+1. `carbon-engine` reads **a single root file** (`Carbonfile` at the repository root).
+2. The root `Carbonfile` declares:
+   - ROM metadata (`name`, `version`, `target`, `base_pda`, `sdk`),
+   - global policies (`keys`, `kernel`, `ota`, `release`),
+   - **`ORDER` / `ROOT_FOLDERS`**: which root directories exist and **the exact order** each layer runs.
+3. Inside **each subdirectory**, its own `Carbonfile` declares **what it does** (copy, remove, prop, floating_feature, smali_patch, binary_patch, legacy script, dependencies, and outputs).
+4. `carbon-engine` scans the tree, builds the **DAG** (detects cycles), computes each node's **SHA-256 fingerprint**, queries the **SQLite WAL Ledger**, runs only changed nodes (in parallel with OOM Guard), and **automatically records**:
+   - structured logs (`out/logs/build_engine.log` + per-node logs),
+   - composite fingerprints and timing/cache metrics in `ledger.db`,
    - `out/build_manifest.json` (SLSA/SBOM),
    - `out/build_forensic_audit.log`,
-   - `out/dm1q.json` (OTA) e `.sha256` (release).
+   - `out/dm1q.json` (OTA) and `.sha256` (release).
 
-## 2. Exemplo do `Carbonfile` Raiz (controle de ordem)
+## 2. Root `Carbonfile` Example (order control)
 
 ```ini
-# /Carbonfile — Orquestrador raiz (lido pelo carbon-engine)
+# /Carbonfile — Root orchestrator (read by carbon-engine)
 
 [rom]
 name      = UN1CA Carbon
@@ -45,7 +45,7 @@ channel      = stable
 manifest_url = https://un1ca-carbon.alri.dev/ota/dm1q.json
 hosting      = gdrive
 
-# Pastas raiz e ordem exata de execução (igual ao SUBDIRS de um Makefile)
+# Root folders and exact execution order (like SUBDIRS in a Makefile)
 [order]
 10_core    = core_unica
 20_target  = carbon_ours/target_dm1q
@@ -53,10 +53,10 @@ hosting      = gdrive
 40_carbon  = carbon_ours
 ```
 
-## 3. Exemplo de `Carbonfile` dentro de uma pasta pai (`carbon_ours/Carbonfile`)
+## 3. Parent Folder `Carbonfile` Example (`carbon_ours/Carbonfile`)
 
 ```ini
-# /carbon_ours/Carbonfile — lista os módulos desta pasta raiz em ordem
+# /carbon_ours/Carbonfile — lists modules in this root folder in order
 
 [subdirs]
 01 = telemetry_debloat
@@ -68,10 +68,10 @@ hosting      = gdrive
 07 = zz_speaker_profile26
 08 = zzz_legacy_compression
 09 = zzz_speaker_streams26
-# disabled: ronan_s25u_audio  (aguarda calibração dm1q GZL3 + re-assinatura LHDC)
+# ronan_s25u_audio replaces legacy 26% speaker modules on dm1q GZL3
 ```
 
-## 4. Exemplo de `Carbonfile` de um módulo (`carbon_ours/camera_hdr_audio_eraser/Carbonfile`)
+## 4. Module `Carbonfile` Example (`carbon_ours/camera_hdr_audio_eraser/Carbonfile`)
 
 ```ini
 [module]
@@ -80,11 +80,12 @@ author  = ALRI Development
 targets = dm1q
 depends = 20_target
 
-# Edições nativas (sem bash solto) — cada op vira nó no DAG com fingerprint próprio
+# Native edits (no loose bash) — each op becomes a DAG node with its own fingerprint
 [floating_feature]
 SEC_FLOATING_FEATURE_MMFW_SUPPORT_HDR10_PLUS     = TRUE
 SEC_FLOATING_FEATURE_LCD_SUPPORT_HDR10_PLUS      = TRUE
 SEC_FLOATING_FEATURE_CAMERA_SUPPORT_HDR10_PLUS   = TRUE
+SEC_FLOATING_FEATURE_MMFW_SUPPORT_PHOTOHDR       = FALSE
 SEC_FLOATING_FEATURE_CAMERA_CONFIG_LOG_VIDEO     = V1.0
 SEC_FLOATING_FEATURE_GALLERY_SUPPORT_LOG_CORRECT_COLOR = TRUE
 
@@ -92,43 +93,43 @@ SEC_FLOATING_FEATURE_GALLERY_SUPPORT_LOG_CORRECT_COLOR = TRUE
 payload/system -> system/system   uid=0 gid=0 mode=0644 selabel=u:object_r:system_file:s0
 ```
 
-## 5. Fluxo automático do `carbon-engine`
+## 5. Automatic `carbon-engine` Flow
 
 ```mermaid
 flowchart TD
-    A["carbon-engine build"] --> B["Lê /Carbonfile (ordem + configs globais)"]
-    B --> C["Descobre */Carbonfile em cada ROOT_FOLDER"]
-    C --> D["Monta DAG (ordem + depends) & detecta ciclos"]
-    D --> E["Calcula Fingerprint SHA-256 de cada nó\n(inputs + patches + env + toolchain)"]
-    E --> F{"Cache HIT no ledger.db?"}
-    F -- "Sim" --> G["SKIP (0s) + registra economia no log"]
-    F -- "Não" --> H["Executa nó (ProcessSupervisor + OOM Guard + staging atômico)"]
-    H --> I["Commit no ledger.db + Log estruturado + Forensic Audit"]
-    G --> J["Empacota imagens (EROFS/Brotli) & assina ZIP"]
+    A["carbon-engine build"] --> B["Read /Carbonfile (order + global config)"]
+    B --> C["Discover */Carbonfile in each ROOT_FOLDER"]
+    C --> D["Build DAG (order + depends) & detect cycles"]
+    D --> E["Compute SHA-256 fingerprint for each node\n(inputs + patches + env + toolchain)"]
+    E --> F{"Cache HIT in ledger.db?"}
+    F -- "Yes" --> G["SKIP (0s) + log time saved"]
+    F -- "No" --> H["Execute node (ProcessSupervisor + OOM Guard + atomic staging)"]
+    H --> I["Commit to ledger.db + structured log + Forensic Audit"]
+    G --> J["Pack images (EROFS/Brotli) & sign ZIP"]
     I --> J
-    J --> K["Gera build_manifest.json + .sha256 + dm1q.json (OTA)"]
+    J --> K["Generate build_manifest.json + .sha256 + dm1q.json (OTA)"]
 ```
 
-## 6. Status Implementado (2026-12-25)
+## 6. Implemented Status (2026-12-26)
 
-### Subcomandos ativos no `carbon-engine`
-- `plan` — lê `/Carbonfile` e toda a árvore `[order]` / `[subdirs]`, exibindo módulos `[CARBONFILE]`, `[UN1CA-SH]` (`customize.sh`), `[DISABLED]` e `[CONTAINER]`.
-- `plan --dump-recipe` — exporta o `RecipeManifest` linearizado como JSON limpo (sem banner) para auditoria/checagem de paridade.
-- `doctor` — verifica ferramentas CLI, espaço livre, `fw_dir`, `trust.der` e perfil de chaves (sem nunca imprimir chaves privadas).
-- `recipe` — executa o `/Carbonfile` hierárquico por padrão (suporta `--json` para o `carbon_engine/Carbonfile.json` legado).
-- `ota-manifest` — gera o manifesto OTA JSON (`dm1q.json`).
+### Active `carbon-engine` subcommands
+- `plan` — reads `/Carbonfile` and the full `[order]` / `[subdirs]` tree, displaying `[CARBONFILE]`, `[UN1CA-SH]` (`customize.sh`), `[DISABLED]`, and `[CONTAINER]` modules.
+- `plan --dump-recipe` — exports the linearized `RecipeManifest` as clean JSON (no banner) for parity/audit checks.
+- `doctor` — checks CLI tools, free disk space, `fw_dir`, `trust.der`, and active key profile (never prints private keys).
+- `recipe` — runs the hierarchical `/Carbonfile` by default (supports `--json` for legacy `carbon_engine/Carbonfile.json`).
+- `ota-manifest` — generates the OTA JSON manifest (`dm1q.json`).
 
-### Sintaxe das seções nativas suportadas
+### Supported native section syntax
 - `[module]`: `id`, `name`, `category`, `author`, `targets`, `compat`, `if`.
-- `[subdirs]`: ordem de subpastas filhas (recursivo).
-- `[copy]`: `id | src -> dst [uid=N gid=N mode=0MMM selabel=...] [| cat=...] [| if=...]` *(também aceita `src -> dst` sem `id |`)*.
+- `[subdirs]`: child subdirectory ordering (recursive).
+- `[copy]`: `id | src -> dst [uid=N gid=N mode=0MMM selabel=...] [| cat=...] [| if=...]` *(also accepts `src -> dst` without `id |`)*.
 - `[delete]`: `id | path [| cat=...] [| if=...]`.
 - `[prop]`: `id | key = value [| file=...] [| cat=...] [| if=...]`.
-- `[floating_feature]`: `id | KEY = VALUE [| file=...] [| cat=...] [| if=...]` *(também aceita `KEY = VALUE` sem `id |`)*.
+- `[floating_feature]`: `id | KEY = VALUE [| file=...] [| cat=...] [| if=...]` *(also accepts `KEY = VALUE` without `id |`)*.
 - `[apk_patch]`: `id | apk | patch [| cat=...] [| if=...]`.
 - `[script]`: `id | executable [| arg1 | arg2 ...] [| cat=...] [| if=...]`.
 
-### Cobertura atual
-- **Paridade 181/181 verificada** contra `carbon_engine/Carbonfile.json` (0 duplicados, 0 faltando, 0 divergências).
-- **9 módulos nativos (`187` passos declarativos)** + **9 módulos `customize.sh` (UN1CA-compat)**.
-- **Testes unitários:** `./carbon_engine/build/test_engine` — 7/7 PASSED.
+### Current coverage
+- **181/181 parity verified** against `carbon_engine/Carbonfile.json` (0 duplicates, 0 missing, 0 mismatches).
+- **9 native modules (`187` declarative steps)** + **9 `customize.sh` modules (UN1CA-compat)**.
+- **Unit tests:** `./carbon_engine/build/test_engine` — 7/7 PASSED.
