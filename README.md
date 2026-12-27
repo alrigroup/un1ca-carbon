@@ -26,6 +26,7 @@
 [![Kernel](https://img.shields.io/badge/Kernel-GoRhanHee%205.15.220-red.svg)](https://github.com/alrigroup/un1ca-carbon)
 [![Root](https://img.shields.io/badge/Root-KernelSU--Next-blueviolet.svg)](https://github.com/alrigroup/un1ca-carbon)
 [![Website](https://img.shields.io/badge/Website-un1ca--carbon.alri.dev-black.svg)](https://un1ca-carbon.alri.dev/)
+[![Docs](https://img.shields.io/badge/Docs-OpenDocs-09090B.svg)](https://opendocs.alrigroup.com/#/docs/alri-development/un1ca-carbon)
 [![Recovery](https://img.shields.io/badge/Recovery-Carbon%20TWRP-orange.svg)](https://github.com/alrigroup/carbon-twrp)
 [![License](https://img.shields.io/badge/License-ARGLP-brightgreen.svg)](LICENSE)
 
@@ -75,6 +76,7 @@ Built from official Samsung firmware, UN1CA Carbon combines enterprise security 
 | **Release Branch / Tag** | `carbon-ix-v1.3` / `IX-v1.3` |
 | **Official Release Folder**| 📂 **[Browse Official Google Drive Folder](https://drive.google.com/drive/folders/1JfrnLCyikeH_eIIPW_vBN_mlB9qgh7MI?usp=drive_link)** |
 | **Official Website** | 🌐 **[https://un1ca-carbon.alri.dev/](https://un1ca-carbon.alri.dev/)** |
+| **Official Documentation** | 📚 **[OpenDocs — UN1CA Carbon](https://opendocs.alrigroup.com/#/docs/alri-development/un1ca-carbon)** |
 | **Custom Recovery** | 🛠️ **[Carbon TWRP Modded (`alrigroup/carbon-twrp`)](https://github.com/alrigroup/carbon-twrp)** |
 | **Current Release Notes** | 📋 **[UN1CA Carbon IX v1.3 Official Notes](docs/releases/RELEASE_NOTES_v1.3.md)** |
 | **Previous Stable Release** | 📋 **[UN1CA Carbon IX v1.2.1 Hotfix Notes](docs/releases/RELEASE_NOTES_v1.2.1.md)** |
