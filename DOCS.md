@@ -6,6 +6,8 @@ overview; this file maps the deeper material in `docs/` and records the reposito
 - **Target device:** Samsung Galaxy S23 base (`SM-S911B` / `SM-S9110` / `dm1q`)
 - **Base:** One UI 9.0 Stable, Android 17 (SDK 37)
 - **Release:** IX v1.3 (stable, S911BXXSAGZL3)
+- **Official website:** [https://un1ca-carbon.alri.dev/](https://un1ca-carbon.alri.dev/)
+- **Custom recovery:** Carbon TWRP Modded — [alrigroup/carbon-twrp](https://github.com/alrigroup/carbon-twrp)
 - **License:** ARGLP for ALRI engineering; upstream components keep their own licenses
 
 ## Documentation map

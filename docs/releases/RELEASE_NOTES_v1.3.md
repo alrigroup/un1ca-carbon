@@ -11,7 +11,8 @@
 **Base Firmware:** `S911BXXSAGZL3` (Official Production Base)  
 **Firmware Bootloader Bit:** **FIRMWARE BIT A** (Binary A / SW REV A)  
 **Kernel:** GoRhanHee Linux 5.15.220 + KernelSU-Next (build 33452) + SuSFS v2.3.0 + NoMount v2.2.0  
-**Recovery:** Carbon TWRP Modded (`dm1q`, OTA DE-layer ready — Archer, TWRP Team & ALRI Development)  
+**Recovery:** [Carbon TWRP Modded (`alrigroup/carbon-twrp`)](https://github.com/alrigroup/carbon-twrp) (`dm1q`, OTA DE-layer ready — Archer, TWRP Team & ALRI Development)  
+**Official Website:** [https://un1ca-carbon.alri.dev/](https://un1ca-carbon.alri.dev/)  
 **Release Tag:** `IX-v1.3`  
 **Branch:** `carbon-ix-v1.3`  
 **Signature Profile:** `OFFICIAL_CARBON_KEYS` (RSA 4096-bit ALRI GROUP • `user/release-keys`)  
@@ -77,7 +78,7 @@
 * **Accessibility:** Verified `TalkBack.apk` and `TalkbackSE.apk` included.
 
 ### 6. 🛠️ Custom Recovery & Build Infrastructure
-* **Embedded Carbon TWRP Modded:** Integrated custom `dm1q` recovery image (`SHA-256: fc9e8fbc872210caec22d439bbfbc650c382f2fb911a2cc310d028e5608454da`).
+* **Embedded Carbon TWRP Modded ([alrigroup/carbon-twrp](https://github.com/alrigroup/carbon-twrp)):** Integrated our own modded `dm1q` recovery image with custom modifications (`SHA-256: fc9e8fbc872210caec22d439bbfbc650c382f2fb911a2cc310d028e5608454da`).
 * **Carbon Engine C++20:** Declarative `Carbonfile` pipeline, ephemeral `out/.carbon_security/` signing view, forensic build manifests, and direct-to-storage ZIP output.
 
 ---
@@ -90,7 +91,7 @@
 
 ## 🙏 Credits & Acknowledgements
 * **Audio Modifications & Enhancements:** **Ronan** (`ronan_s25u_audio`)
-* **Custom Recovery (TWRP):** **Archer, TWRP Team & ALRI Development**
+* **Custom Recovery (Carbon TWRP):** **Archer, TWRP Team & ALRI Development** — [alrigroup/carbon-twrp](https://github.com/alrigroup/carbon-twrp)
 * **Kernel:** **GoRhanHee** (Linux 5.15.220 + KernelSU-Next + SuSFS + NoMount)
 * **Framework & Feature Ports:** **Rezoss**
 * **UN1CA Base:** **salvo_giangri**

@@ -27,7 +27,7 @@ This document catalogs the complete technical changelog and historical evolution
 * **Ports & Polish:** **Dynamic Island**, **Dressroom-Advanced (`GZL3`)**, **Maximum Power Saving** essential app switches, **M3 Expressive UI Kit** + **Troubleshooting** menu, **Samsung Sharp Sans** bootanimation (24fps), `SemanticSearchCore` (`ssco`) privapp permissions + AI APK `999999999` version bumps, and `TalkBack` / `TalkbackSE`.
 
 ### 5. 🛠️ Custom Recovery & Carbon Engine
-* **Embedded Carbon TWRP Modded:** Integrated custom `dm1q` recovery (`Archer, TWRP Team & ALRI Development`).
+* **Embedded Carbon TWRP Modded ([alrigroup/carbon-twrp](https://github.com/alrigroup/carbon-twrp)):** Integrated our own modded `dm1q` TWRP recovery with custom modifications and OTA DE-layer support (**Archer, TWRP Team & ALRI Development**).
 * **Carbon Engine C++20:** Declarative `Carbonfile` pipeline, ephemeral `out/.carbon_security/` signing view, and forensic manifests.
 
 ---

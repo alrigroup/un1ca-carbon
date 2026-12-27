@@ -19,5 +19,5 @@ jobs:
   compile:
     uses: alrigroup/opendocs-compiler/.github/workflows/compile.yml@v1
     with:
-      version: "1.3"
+      version: "1.3.0"
       status: "stable"

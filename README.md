@@ -25,6 +25,8 @@
 [![Device](https://img.shields.io/badge/Target-Galaxy%20S23%20(dm1q)-orange.svg)](https://github.com/alrigroup/un1ca-carbon)
 [![Kernel](https://img.shields.io/badge/Kernel-GoRhanHee%205.15.220-red.svg)](https://github.com/alrigroup/un1ca-carbon)
 [![Root](https://img.shields.io/badge/Root-KernelSU--Next-blueviolet.svg)](https://github.com/alrigroup/un1ca-carbon)
+[![Website](https://img.shields.io/badge/Website-un1ca--carbon.alri.dev-black.svg)](https://un1ca-carbon.alri.dev/)
+[![Recovery](https://img.shields.io/badge/Recovery-Carbon%20TWRP-orange.svg)](https://github.com/alrigroup/carbon-twrp)
 [![License](https://img.shields.io/badge/License-ARGLP-brightgreen.svg)](LICENSE)
 
 </div>
@@ -49,7 +51,7 @@ Built from official Samsung firmware, UN1CA Carbon combines enterprise security 
 * 🔊 **S25 Ultra Audio by Ronan & ViPER4Android-RE v2.1.1:** Dedicated audio profile with per-file SELinux contexts and Carbon Settings controller.
 * 🏝️ **Dynamic Island, Dressroom-Advanced (`GZL3`), Maximum Power Saving & Troubleshooting:** Full Rezoss & Carbon extras suite integrated into Carbon Settings with M3 Expressive UI Kit.
 * 🔒 **Authentic FBE v2 Encryption:** Genuine Samsung Hardware File-Based Encryption preserved on UFS 4.0 storage without unstable DFE hacks.
-* ⚡ **GoRhanHee Kernel (Linux 5.15.220) + Carbon TWRP Modded:** Integrated kernel (KernelSU-Next build 33452, SuSFS v2.3.0, NoMount v2.2.0) and custom `dm1q` recovery (**Archer, TWRP Team & ALRI Development**).
+* ⚡ **GoRhanHee Kernel (Linux 5.15.220) + Custom Carbon TWRP Modded:** Integrated kernel (KernelSU-Next build 33452, SuSFS v2.3.0, NoMount v2.2.0) and our own modded `dm1q` recovery ([alrigroup/carbon-twrp](https://github.com/alrigroup/carbon-twrp) — **Archer, TWRP Team & ALRI Development**).
 * 🛡️ **Play Integrity Strong:** Passes `MEETS_BASIC_INTEGRITY`, `MEETS_DEVICE_INTEGRITY`, and `MEETS_STRONG_INTEGRITY` (0 detections on Native Detector & Duck Detector).
 * 🔐 **Enterprise Private Signing:** Fully signed with ALRI GROUP's dedicated RSA 4096-bit keyset (`OFFICIAL_CARBON_KEYS`, `user/release-keys`).
 * 🎨 **Authentic Samsung Sharp Sans Boot Animation:** Re-rendered smoother 24fps pulse alongside UN1CA Carbon and AOSP styles.
@@ -72,6 +74,8 @@ Built from official Samsung firmware, UN1CA Carbon combines enterprise security 
 | **Direct ZIP Link** | 🔗 **[Download v1.3 ZIP (Google Drive)](https://drive.google.com/file/d/1zMP0v5usSVnNqSCt1xUQe8hZcx3jhZ8a/view?usp=drive_link)** |
 | **Release Branch / Tag** | `carbon-ix-v1.3` / `IX-v1.3` |
 | **Official Release Folder**| 📂 **[Browse Official Google Drive Folder](https://drive.google.com/drive/folders/1JfrnLCyikeH_eIIPW_vBN_mlB9qgh7MI?usp=drive_link)** |
+| **Official Website** | 🌐 **[https://un1ca-carbon.alri.dev/](https://un1ca-carbon.alri.dev/)** |
+| **Custom Recovery** | 🛠️ **[Carbon TWRP Modded (`alrigroup/carbon-twrp`)](https://github.com/alrigroup/carbon-twrp)** |
 | **Current Release Notes** | 📋 **[UN1CA Carbon IX v1.3 Official Notes](docs/releases/RELEASE_NOTES_v1.3.md)** |
 | **Previous Stable Release** | 📋 **[UN1CA Carbon IX v1.2.1 Hotfix Notes](docs/releases/RELEASE_NOTES_v1.2.1.md)** |
 | **Older Release** | 📋 **[UN1CA Carbon IX v1.2 Notes](docs/releases/RELEASE_NOTES_v1.2.md)** |
