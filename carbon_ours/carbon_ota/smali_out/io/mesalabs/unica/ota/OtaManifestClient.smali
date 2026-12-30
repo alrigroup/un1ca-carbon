@@ -337,7 +337,7 @@
     .line 116
     const-string v4, "User-Agent"
 
-    const-string v5, "UN1CA-Carbon-OTA/1.3"
+    const-string v5, "UN1CA-Carbon-OTA/1.4"
 
     invoke-virtual {v3, v4, v5}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 

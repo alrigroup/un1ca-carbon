@@ -902,7 +902,7 @@ public final class OtaActivity extends Activity {
     }
 
     private static String shortCarbonVersion(String raw) {
-        if (raw == null || raw.trim().isEmpty()) return "IX 1.3";
+        if (raw == null || raw.trim().isEmpty()) return "IX 1.4";
         String v = raw.trim();
         if (v.startsWith("UN1CA Carbon ")) {
             return v.substring("UN1CA Carbon ".length());

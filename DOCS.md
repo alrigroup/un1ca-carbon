@@ -5,7 +5,7 @@ overview; this file maps the deeper material in `docs/` and records the reposito
 
 - **Target device:** Samsung Galaxy S23 base (`SM-S911B` / `SM-S9110` / `dm1q`)
 - **Base:** One UI 9.0 Stable, Android 17 (SDK 37)
-- **Release:** IX v1.3 (stable, S911BXXSAGZL3)
+- **Release:** IX v1.4 (in development on `dev-carbon-ix-v1.4`, base `S911BXXSAGZL3`)
 - **Official website:** [https://un1ca-carbon.alri.dev/](https://un1ca-carbon.alri.dev/)
 - **Custom recovery:** Carbon TWRP Modded — [alrigroup/carbon-twrp](https://github.com/alrigroup/carbon-twrp)
 - **License:** ARGLP for ALRI engineering; upstream components keep their own licenses
@@ -20,6 +20,7 @@ overview; this file maps the deeper material in `docs/` and records the reposito
 | Release notes v1.2.1 | [docs/releases/RELEASE_NOTES_v1.2.1.md](docs/releases/RELEASE_NOTES_v1.2.1.md) |
 | Release notes v1.2 | [docs/releases/RELEASE_NOTES_v1.2.md](docs/releases/RELEASE_NOTES_v1.2.md) |
 | Release notes v1.3 | [docs/releases/RELEASE_NOTES_v1.3.md](docs/releases/RELEASE_NOTES_v1.3.md) |
+| Release notes v1.4 (draft) | [docs/releases/RELEASE_NOTES_v1.4.md](docs/releases/RELEASE_NOTES_v1.4.md) |
 | v1.3 build handoff | [docs/v1.3/BUILD_HANDOFF_v1.3.md](docs/v1.3/BUILD_HANDOFF_v1.3.md) |
 | Security and signing keys | [docs/SECURITY_AND_KEYS.md](docs/SECURITY_AND_KEYS.md) |
 | Debloat inventory | [docs/reports/debloat_inventory.md](docs/reports/debloat_inventory.md) |

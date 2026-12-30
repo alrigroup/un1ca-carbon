@@ -1235,7 +1235,7 @@
       "action": "prop.set",
       "file": "${WORK_DIR}/system/system/build.prop",
       "key": "ro.build.display.id",
-      "value": "UN1CA Carbon IX v1.3 (GZL3)"
+      "value": "UN1CA Carbon IX v1.4 (GZL3)"
     },
     {
       "id": "prop_rom_version",
@@ -1245,7 +1245,7 @@
       "action": "prop.set",
       "file": "${WORK_DIR}/system/system/build.prop",
       "key": "ro.unica.version",
-      "value": "UN1CA Carbon IX 1.3"
+      "value": "UN1CA Carbon IX 1.4"
     },
     {
       "id": "prop_vulkan_default",

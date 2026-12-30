@@ -8,7 +8,7 @@ Concise operational contract for AI coding agents working in this repository.
 - Report only **verified facts and command output**. Never guess root causes without logs, diffs, or file evidence.
 
 ## 2. Device Scope & Portability
-- **Primary target:** Samsung Galaxy S23 Base — `dm1q` (`SM-S911B` / `SM-S9110`), One UI 9.0, Android 17 (SDK 37), Binary A (`S911BXXSAGZL3` on `IX v1.3`).
+- **Primary target:** Samsung Galaxy S23 Base — `dm1q` (`SM-S911B` / `SM-S9110`), One UI 9.0, Android 17 (SDK 37), Binary A (`S911BXXSAGZL3` on `IX v1.4` dev).
 - **Multi-device / other-ROM adaptations:** Although all default calibrations, stock hashes, and partition sizes target `dm1q`, `carbon_engine` and the hierarchical `/Carbonfile` model are designed to adapt to other targets (`dm2q`, `dm3q`, or other Samsung/UN1CA ROMs). Before enabling a module or building for a different target:
   1. Update `[rom]` (`target`, `base_pda`, `sdk`) and `[paths]` in `/Carbonfile`.
   2. Supply the target's own partition sizes, `floating_feature.xml` / `camera-feature.xml`, and stock audio/calibration hashes.

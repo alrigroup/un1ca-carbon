@@ -3834,7 +3834,7 @@
     .line 905
     :cond_2
     :goto_0
-    const-string p0, "IX 1.3"
+    const-string p0, "IX 1.4"
 
     return-object p0
 .end method

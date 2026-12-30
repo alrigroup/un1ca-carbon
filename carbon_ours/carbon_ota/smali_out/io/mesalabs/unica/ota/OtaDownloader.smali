@@ -40,7 +40,7 @@
 
 .field private static final READ_TIMEOUT_MS:I = 0xafc8
 
-.field private static final USER_AGENT:Ljava/lang/String; = "Mozilla/5.0 (Linux; Android 17; SM-S911B) UN1CA-Carbon-OTA/1.3"
+.field private static final USER_AGENT:Ljava/lang/String; = "Mozilla/5.0 (Linux; Android 17; SM-S911B) UN1CA-Carbon-OTA/1.4"
 
 .field private static final VALUE_ATTR:Ljava/util/regex/Pattern;
 
@@ -895,7 +895,7 @@
     .line 135
     const-string v11, "User-Agent"
 
-    const-string v12, "Mozilla/5.0 (Linux; Android 17; SM-S911B) UN1CA-Carbon-OTA/1.3"
+    const-string v12, "Mozilla/5.0 (Linux; Android 17; SM-S911B) UN1CA-Carbon-OTA/1.4"
 
     invoke-virtual {v10, v11, v12}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 

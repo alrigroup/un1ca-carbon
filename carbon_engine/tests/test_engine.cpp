@@ -213,7 +213,7 @@ static void test_ota_manifest_generation() {
     fs::remove_all(tmp_dir);
     fs::create_directories(tmp_dir);
 
-    fs::path fake_zip = tmp_dir / "UN1CA_Carbon_IX_1.3_dm1q.zip";
+    fs::path fake_zip = tmp_dir / "UN1CA_Carbon_IX_1.4_dm1q.zip";
     {
         std::ofstream zf(fake_zip, std::ios::binary);
         zf << "PK\x05\x06" << std::string(18, '\0');
@@ -223,7 +223,7 @@ static void test_ota_manifest_generation() {
     opts.target_device = "dm1q";
     opts.zip_path = fake_zip;
     opts.output_path = tmp_dir / "dm1q.json";
-    opts.version = "UN1CA_Carbon_IX_1.3";
+    opts.version = "UN1CA_Carbon_IX_1.4";
     opts.security_patch = "2026-12-01";
     opts.datetime = 1797465600;
 

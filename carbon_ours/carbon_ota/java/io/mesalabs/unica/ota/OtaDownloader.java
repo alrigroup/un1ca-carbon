@@ -35,7 +35,7 @@ final class OtaDownloader {
     private static final int READ_TIMEOUT_MS = 45000;
     private static final long PROGRESS_INTERVAL_MS = 250L;
     private static final String USER_AGENT =
-            "Mozilla/5.0 (Linux; Android 17; SM-S911B) UN1CA-Carbon-OTA/1.3";
+            "Mozilla/5.0 (Linux; Android 17; SM-S911B) UN1CA-Carbon-OTA/1.4";
 
     private static final Pattern GDRIVE_FILE_D =
             Pattern.compile("/(?:file/)?d/([a-zA-Z0-9_-]{10,})");

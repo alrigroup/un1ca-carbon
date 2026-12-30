@@ -113,7 +113,7 @@ final class OtaManifestClient {
             conn.setRequestMethod("GET");
             conn.setRequestProperty("Accept", "application/json");
             conn.setRequestProperty("Cache-Control", "no-cache");
-            conn.setRequestProperty("User-Agent", "UN1CA-Carbon-OTA/1.3");
+            conn.setRequestProperty("User-Agent", "UN1CA-Carbon-OTA/1.4");
             try {
                 int code = conn.getResponseCode();
                 if (code == HttpURLConnection.HTTP_MOVED_PERM

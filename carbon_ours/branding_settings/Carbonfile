@@ -16,8 +16,8 @@ inject_secsettings_gpu_icon | carbon_ours/branding_settings/SecSettings.apk/res/
 inject_secsettings_intelligence_icon | carbon_ours/branding_settings/SecSettings.apk/res/drawable/ic_settings_intelligence.xml -> ${APKTOOL_DIR}/system/priv-app/SecSettings/SecSettings.apk/res/drawable/ic_settings_intelligence.xml | cat=Carbon Settings UI
 
 [prop]
-prop_build_display_id | ro.build.display.id = UN1CA Carbon IX v1.3 (GZL3) | file=${WORK_DIR}/system/system/build.prop | cat=System Identity & Branding
-prop_rom_version | ro.unica.version = UN1CA Carbon IX 1.3 | file=${WORK_DIR}/system/system/build.prop | cat=System Identity & Branding
+prop_build_display_id | ro.build.display.id = UN1CA Carbon IX v1.4 (GZL3) | file=${WORK_DIR}/system/system/build.prop | cat=System Identity & Branding
+prop_rom_version | ro.unica.version = UN1CA Carbon IX 1.4 | file=${WORK_DIR}/system/system/build.prop | cat=System Identity & Branding
 prop_vulkan_default | persist.sys.unica.vulkan = false | file=${WORK_DIR}/system/system/build.prop | cat=Graphics & Display
 
 [apk_patch]

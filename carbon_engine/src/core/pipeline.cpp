@@ -529,7 +529,7 @@ CarbonResult<void> PipelineOrchestrator::Stage8_AssemblePackage() {
     }
 
     if (final_zip_path_.empty()) {
-        final_zip_path_ = out_dir_ / ("UN1CA_Carbon_IX_1.3_" + config_.target_device + "_GZL3.zip");
+        final_zip_path_ = out_dir_ / ("UN1CA_Carbon_IX_1.4_" + config_.target_device + "_GZL3.zip");
     }
 
     // Compute SHA-256 of the flashable package
@@ -582,7 +582,7 @@ CarbonResult<void> PipelineOrchestrator::Stage8_AssemblePackage() {
 
     json project_info;
     project_info["name"] = "UN1CA Carbon IX";
-    project_info["version"] = "1.3";
+    project_info["version"] = "1.4";
     project_info["target_device"] = config_.target_device;
     project_info["base_pda"] = pda_version_;
     project_info["security_patch"] = "2026-12-05";

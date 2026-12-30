@@ -25,7 +25,7 @@ No "v2": a single **`carbon_engine`** that works like C's **`make`** to build, p
 [rom]
 name      = UN1CA Carbon
 edition   = IX
-version   = 1.3
+version   = 1.4
 target    = dm1q
 base_pda  = S911BXXSAGZL3
 sdk       = 37

@@ -533,7 +533,7 @@ CarbonResult<RootPlan> CarbonfileLoader::LoadRoot(const fs::path& project_root) 
     plan.root_doc = std::move(doc_res.value());
     plan.rom_name = plan.root_doc.Get("rom", "name", "UN1CA Carbon");
     plan.edition  = plan.root_doc.Get("rom", "edition", "IX");
-    plan.version  = plan.root_doc.Get("rom", "version", "1.3");
+    plan.version  = plan.root_doc.Get("rom", "version", "1.4");
     plan.target   = plan.root_doc.Get("rom", "target", "dm1q");
     plan.base_pda = plan.root_doc.Get("rom", "base_pda", "");
     plan.sdk      = plan.root_doc.Get("rom", "sdk", "37");
