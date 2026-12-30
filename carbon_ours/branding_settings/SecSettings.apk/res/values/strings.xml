@@ -109,6 +109,7 @@
     <string name="carbon_credit_root">Root Engine</string>
     <string name="carbon_credit_recovery">Custom Recovery</string>
     <string name="carbon_credit_audio">Audio Modifications &amp; Enhancements</string>
+    <string name="carbon_credit_hdr_libs">HDR Libraries Patching</string>
     <string name="carbon_credit_upstream_framework">One UI 9 Framework Engine</string>
     <string name="carbon_credit_core_engine">UN1CA Core Engine</string>
     <string name="carbon_credit_visuals_wallpapers">Visuals &amp; Wallpapers</string>

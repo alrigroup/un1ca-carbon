@@ -19,7 +19,7 @@ Concise operational contract for AI coding agents working in this repository.
 2. **Explicit confirmation:** Do NOT run `git commit`, `git push`, firmware downloads, full ROM builds, TWRP flashes, or destructive deletions without aligning with the user first.
 3. **Filesystem safety:** Never run Android `work_dir`/`out/fw` extraction or builds on NTFS (`fuseblk`). Storing cold `.tar.md5` archives or finished `.zip` releases on NTFS via symlink is fine.
 4. **Selective XML edits:** Never overwrite stock `floating_feature.xml` or `camera-feature.xml` wholesale; merge only required keys.
-5. **Honor upstream credits:** Preserve attribution (`@Rezoss-Reza`, `@salvogiangri`, `@GoRhanHee`, `@cosinemyan`, `@Ronan`, `@AhmdHaris`, etc.).
+5. **Honor upstream credits:** Preserve attribution (`@Rezoss-Reza`, `@salvogiangri`, `@GoRhanHee`, `@cosinemyan`, `@Ronan`, `@Io2349io`, `@AhmdHaris`, etc.).
 
 ## 4. Repository Map
 | Path | Purpose |

@@ -68,6 +68,7 @@
     <string name="carbon_credits_title">Créditos &amp; Contribuidores</string>
     <string name="carbon_credits_summary">Engenheiros, mantenedores e projetos de código aberto</string>
     <string name="carbon_credit_audio">Modificações e Aprimoramentos de Áudio</string>
+    <string name="carbon_credit_hdr_libs">Patch de Bibliotecas HDR</string>
     <string name="carbon_gpu_tuning_title">Ajuste Avançado de GPU (Adreno 740)</string>
     <string name="carbon_gpu_tuning_summary">Overclock, undervolt e curvas de voltagem da GPU</string>
     <string name="carbon_local_llm_title">IA Local Offline (Qwen 2.5 LLM)</string>

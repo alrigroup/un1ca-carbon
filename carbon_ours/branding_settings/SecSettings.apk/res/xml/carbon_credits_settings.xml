@@ -14,6 +14,7 @@
             <intent android:action="android.intent.action.VIEW" android:data="https://twrp.me" />
         </Preference>
         <Preference android:title="@string/carbon_credit_audio" android:summary="Ronan" />
+        <Preference android:title="@string/carbon_credit_hdr_libs" android:summary="\@Io2349io" />
         <Preference android:title="@string/carbon_credit_upstream_framework" android:summary="Rezoss-Reza (@Rezoss-Reza)">
             <intent android:action="android.intent.action.VIEW" android:data="https://github.com/Rezoss-Reza" />
         </Preference>
