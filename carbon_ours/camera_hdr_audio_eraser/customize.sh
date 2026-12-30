@@ -10,6 +10,7 @@
 # =============================================================================
 # UN1CA Carbon — Camera HDR10+ (Issue #17), Log Video & Audio Eraser
 # Organization: ALRI Development (ALRIGROUP)
+# Credits:      HDR libraries patched by @Io2349io
 # Target:       Samsung Galaxy S23 Series (dm1q / dm2q / dm3q)
 #
 # Notes on source package coverage (tpm/File):

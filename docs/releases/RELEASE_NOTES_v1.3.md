@@ -90,6 +90,7 @@
 ---
 
 ## 🙏 Credits & Acknowledgements
+* **HDR Libraries Patching:** **@Io2349io**
 * **Audio Modifications & Enhancements:** **Ronan** (`ronan_s25u_audio`)
 * **Custom Recovery (Carbon TWRP):** **Archer, TWRP Team & ALRI Development** — [alrigroup/carbon-twrp](https://github.com/alrigroup/carbon-twrp)
 * **Kernel:** **GoRhanHee** (Linux 5.15.220 + KernelSU-Next + SuSFS + NoMount)

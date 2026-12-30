@@ -146,6 +146,9 @@ Feel free to open a PR, join discussions in Issues, or connect with us!
 * **Custom Kernel (Linux 5.15.220):** **GoRhanHee** ([@GoRhanHee](https://github.com/GoRhanHee)) — High-performance Snapdragon 8 Gen 2 kernel with SUSFS v2.3.0, NoMount v2.2.0, and KernelSU-Next (build 33452) integration
 * **Root Solution (KernelSU-Next):** **rifsxd** ([@rifsxd](https://github.com/rifsxd)) & [KernelSU-Next Contributors](https://github.com/rifsxd/KernelSU-Next), based on KernelSU by **tiann** ([@tiann](https://github.com/tiann))
 * **Custom Recovery (TWRP):** [Team Win Recovery Project](https://github.com/TeamWin) ([twrp.me](https://twrp.me)) & Galaxy S23 maintainers ([@archer9634](https://github.com/archer9634))
+* **HDR Libraries Patching (HDR10+ / Log Video):** **@Io2349io**
+* **Audio Modifications & Enhancements:** **Ronan** (`ronan_s25u_audio`)
+* **Horizontal Lock 360° Engine:** **Ufuk Kilidi**
 * **One UI 9 Framework Engine:** [@Rezoss-Reza](https://github.com/Rezoss-Reza)
 * **UN1CA Core Architecture:** Salvo Giangri ([@salvogiangri](https://github.com/salvogiangri))
 * **Visuals & Wallpapers:** [@cosinemyan](https://github.com/cosinemyan) (NPL ROM Team)

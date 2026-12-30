@@ -3,7 +3,7 @@
 [module]
 id      = camera_hdr_audio_eraser
 name    = HDR10+, Log Video & Audio Eraser
-author  = ALRI Development
+author  = ALRI Development (HDR libs patched by @Io2349io)
 targets = dm1q
 depends = 20_target
 
