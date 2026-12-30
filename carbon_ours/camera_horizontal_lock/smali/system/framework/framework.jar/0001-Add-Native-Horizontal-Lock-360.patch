@@ -1,0 +1,7387 @@
+From 0000000000000000000000000000000000000001 Mon Sep 17 00:00:00 2001
+From: Alexsander ALRI <alexsanderalri@alrigroup.com>
+Date: Tue, 29 Dec 2026 22:00:00 -0300
+Subject: [PATCH] Add native Super Steady Horizontal Lock 360 hook (zero Xposed)
+
+---
+diff --git a/smali_classes2/android/hardware/camera2/CaptureRequest$Builder.smali b/smali_classes2/android/hardware/camera2/CaptureRequest$Builder.smali
+index 8f7d6bd..7b20c7a 100644
+--- a/smali_classes2/android/hardware/camera2/CaptureRequest$Builder.smali
++++ b/smali_classes2/android/hardware/camera2/CaptureRequest$Builder.smali
+@@ -217,6 +217,8 @@
+ 
+     invoke-virtual {p0, p1, p2}, Landroid/hardware/camera2/impl/CameraMetadataNative;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
+ 
++    invoke-static {p1, p2}, Ltr/ufuk/lock/CarbonBridge;->onCaptureRequestSet(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+diff --git a/smali_classes2/android/hardware/camera2/impl/CameraDeviceImpl.smali b/smali_classes2/android/hardware/camera2/impl/CameraDeviceImpl.smali
+index 2cae65e..04caec2 100644
+--- a/smali_classes2/android/hardware/camera2/impl/CameraDeviceImpl.smali
++++ b/smali_classes2/android/hardware/camera2/impl/CameraDeviceImpl.smali
+@@ -3797,6 +3797,8 @@
+ 
+     monitor-exit v0
+ 
++    invoke-static {p0}, Ltr/ufuk/lock/CarbonBridge;->onCameraClose(Ljava/lang/Object;)V
++
+     return-void
+ 
+     :catchall_0
+@@ -3878,6 +3880,33 @@
+ .end method
+ 
+ .method public blacklist configureStreamsChecked(Landroid/hardware/camera2/params/InputConfiguration;Ljava/util/List;ILandroid/hardware/camera2/CaptureRequest;J)Z
++    .locals 0
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Landroid/hardware/camera2/params/InputConfiguration;",
++            "Ljava/util/List<",
++            "Landroid/hardware/camera2/params/OutputConfiguration;",
++            ">;I",
++            "Landroid/hardware/camera2/CaptureRequest;",
++            "J)Z"
++        }
++    .end annotation
++
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Landroid/hardware/camera2/CameraAccessException;
++        }
++    .end annotation
++
++    invoke-static/range {p0 .. p6}, Ltr/ufuk/lock/CarbonBridge;->configureStreamsChecked(Landroid/hardware/camera2/impl/CameraDeviceImpl;Landroid/hardware/camera2/params/InputConfiguration;Ljava/util/List;ILandroid/hardware/camera2/CaptureRequest;J)Z
++
++    move-result p0
++
++    return p0
++.end method
++
++.method public blacklist configureStreamsChecked_orig(Landroid/hardware/camera2/params/InputConfiguration;Ljava/util/List;ILandroid/hardware/camera2/CaptureRequest;J)Z
+     .locals 18
+     .annotation system Ldalvik/annotation/Signature;
+         value = {
+diff --git a/smali_classes4/android/view/SurfaceView.smali b/smali_classes4/android/view/SurfaceView.smali
+index 779e082..7389449 100644
+--- a/smali_classes4/android/view/SurfaceView.smali
++++ b/smali_classes4/android/view/SurfaceView.smali
+@@ -3797,6 +3797,8 @@
+     iput-boolean v2, p0, Landroid/view/SurfaceView;->mGlobalListenersAdded:Z
+ 
+     :cond_2
++    invoke-static {p0}, Ltr/ufuk/lock/CarbonBridge;->onSurfaceViewAttached(Landroid/view/SurfaceView;)V
++
+     return-void
+ .end method
+ 
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/CarbonBridge$Param.smali b/smali_classes8/tr/ufuk/lock/CarbonBridge$Param.smali
+new file mode 100644
+index 0000000..15b9b9a
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/CarbonBridge$Param.smali
+@@ -0,0 +1,142 @@
++.class public final Ltr/ufuk/lock/CarbonBridge$Param;
++.super Ljava/lang/Object;
++.source "CarbonBridge.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Ltr/ufuk/lock/CarbonBridge;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x19
++    name = "Param"
++.end annotation
++
++
++# instance fields
++.field public args:[Ljava/lang/Object;
++
++.field private extras:Ljava/util/HashMap;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/util/HashMap<",
++            "Ljava/lang/String;",
++            "Ljava/lang/Object;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++.field public method:Ljava/lang/reflect/Member;
++
++.field private result:Ljava/lang/Object;
++
++.field public thisObject:Ljava/lang/Object;
++
++.field private throwable:Ljava/lang/Throwable;
++
++
++# direct methods
++.method public constructor <init>()V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public getObjectExtra(Ljava/lang/String;)Ljava/lang/Object;
++    .locals 1
++
++    iget-object v0, p0, Ltr/ufuk/lock/CarbonBridge$Param;->extras:Ljava/util/HashMap;
++
++    if-nez v0, :cond_0
++
++    const/4 v0, 0x0
++
++    return-object v0
++
++    :cond_0
++    invoke-virtual {v0, p1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    return-object v0
++.end method
++
++.method public getResult()Ljava/lang/Object;
++    .locals 1
++
++    iget-object v0, p0, Ltr/ufuk/lock/CarbonBridge$Param;->result:Ljava/lang/Object;
++
++    return-object v0
++.end method
++
++.method public getThrowable()Ljava/lang/Throwable;
++    .locals 1
++
++    iget-object v0, p0, Ltr/ufuk/lock/CarbonBridge$Param;->throwable:Ljava/lang/Throwable;
++
++    return-object v0
++.end method
++
++.method public hasThrowable()Z
++    .locals 1
++
++    iget-object v0, p0, Ltr/ufuk/lock/CarbonBridge$Param;->throwable:Ljava/lang/Throwable;
++
++    if-eqz v0, :cond_0
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_0
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++.method public setObjectExtra(Ljava/lang/String;Ljava/lang/Object;)V
++    .locals 1
++
++    iget-object v0, p0, Ltr/ufuk/lock/CarbonBridge$Param;->extras:Ljava/util/HashMap;
++
++    if-nez v0, :cond_0
++
++    new-instance v0, Ljava/util/HashMap;
++
++    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
++
++    iput-object v0, p0, Ltr/ufuk/lock/CarbonBridge$Param;->extras:Ljava/util/HashMap;
++
++    :cond_0
++    iget-object v0, p0, Ltr/ufuk/lock/CarbonBridge$Param;->extras:Ljava/util/HashMap;
++
++    invoke-virtual {v0, p1, p2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++
++    return-void
++.end method
++
++.method public setResult(Ljava/lang/Object;)V
++    .locals 1
++
++    iput-object p1, p0, Ltr/ufuk/lock/CarbonBridge$Param;->result:Ljava/lang/Object;
++
++    const/4 v0, 0x0
++
++    iput-object v0, p0, Ltr/ufuk/lock/CarbonBridge$Param;->throwable:Ljava/lang/Throwable;
++
++    return-void
++.end method
++
++.method public setThrowable(Ljava/lang/Throwable;)V
++    .locals 0
++
++    iput-object p1, p0, Ltr/ufuk/lock/CarbonBridge$Param;->throwable:Ljava/lang/Throwable;
++
++    return-void
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/CarbonBridge.smali b/smali_classes8/tr/ufuk/lock/CarbonBridge.smali
+new file mode 100644
+index 0000000..6d09bae
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/CarbonBridge.smali
+@@ -0,0 +1,834 @@
++.class public final Ltr/ufuk/lock/CarbonBridge;
++.super Ljava/lang/Object;
++.source "CarbonBridge.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/MemberClasses;
++    value = {
++        Ltr/ufuk/lock/CarbonBridge$Param;
++    }
++.end annotation
++
++
++# static fields
++.field private static final TAG:Ljava/lang/String; = "CarbonHorizon360"
++
++.field private static final TARGET_PKG:Ljava/lang/String; = "com.sec.android.app.camera"
++
++.field private static sCheckedPkg:Z
++
++.field private static sIsCamera:Z
++
++.field private static sOrbit:Ltr/ufuk/lock/Orbit;
++
++
++# direct methods
++.method public constructor <init>()V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method public static isSamsungCamera()Z
++    .locals 2
++
++    sget-boolean v0, Ltr/ufuk/lock/CarbonBridge;->sCheckedPkg:Z
++
++    if-nez v0, :cond_1
++
++    :try_start_0
++    invoke-static {}, Landroid/app/ActivityThread;->currentPackageName()Ljava/lang/String;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_0
++
++    const-string v1, "com.sec.android.app.camera"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    sput-boolean v0, Ltr/ufuk/lock/CarbonBridge;->sIsCamera:Z
++
++    const/4 v0, 0x1
++
++    sput-boolean v0, Ltr/ufuk/lock/CarbonBridge;->sCheckedPkg:Z
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    :catchall_0
++    :cond_0
++    sget-boolean v0, Ltr/ufuk/lock/CarbonBridge;->sIsCamera:Z
++
++    if-nez v0, :cond_1
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :cond_1
++    sget-boolean v0, Ltr/ufuk/lock/CarbonBridge;->sIsCamera:Z
++
++    if-nez v0, :cond_2
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :cond_2
++    :try_start_1
++    const-string v0, "persist.sys.unica.horizon_lock"
++
++    const/4 v1, 0x1
++
++    invoke-static {v0, v1}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result v0
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_1
++
++    return v0
++
++    :catchall_1
++    const/4 v0, 0x1
++
++    return v0
++.end method
++
++.method private static declared-synchronized getOrbit()Ltr/ufuk/lock/Orbit;
++    .locals 2
++
++    const-class v0, Ltr/ufuk/lock/CarbonBridge;
++
++    monitor-enter v0
++
++    :try_start_0
++    sget-object v1, Ltr/ufuk/lock/CarbonBridge;->sOrbit:Ltr/ufuk/lock/Orbit;
++
++    if-nez v1, :cond_0
++
++    new-instance v1, Ltr/ufuk/lock/Orbit;
++
++    invoke-direct {v1}, Ltr/ufuk/lock/Orbit;-><init>()V
++
++    sput-object v1, Ltr/ufuk/lock/CarbonBridge;->sOrbit:Ltr/ufuk/lock/Orbit;
++
++    :cond_0
++    sget-object v1, Ltr/ufuk/lock/CarbonBridge;->sOrbit:Ltr/ufuk/lock/Orbit;
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    monitor-exit v0
++
++    return-object v1
++
++    :catchall_0
++    move-exception v1
++
++    monitor-exit v0
++
++    throw v1
++.end method
++
++.method public static configureStreamsChecked(Landroid/hardware/camera2/impl/CameraDeviceImpl;Landroid/hardware/camera2/params/InputConfiguration;Ljava/util/List;ILandroid/hardware/camera2/CaptureRequest;J)Z
++    .locals 9
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Landroid/hardware/camera2/impl/CameraDeviceImpl;",
++            "Landroid/hardware/camera2/params/InputConfiguration;",
++            "Ljava/util/List<",
++            "Landroid/hardware/camera2/params/OutputConfiguration;",
++            ">;I",
++            "Landroid/hardware/camera2/CaptureRequest;",
++            "J)Z"
++        }
++    .end annotation
++
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Landroid/hardware/camera2/CameraAccessException;
++        }
++    .end annotation
++
++    invoke-static {}, Ltr/ufuk/lock/CarbonBridge;->isSamsungCamera()Z
++
++    move-result v0
++
++    if-nez v0, :cond_0
++
++    invoke-virtual/range {p0 .. p6}, Landroid/hardware/camera2/impl/CameraDeviceImpl;->configureStreamsChecked_orig(Landroid/hardware/camera2/params/InputConfiguration;Ljava/util/List;ILandroid/hardware/camera2/CaptureRequest;J)Z
++
++    move-result v0
++
++    return v0
++
++    :cond_0
++    new-instance v7, Ltr/ufuk/lock/CarbonBridge$Param;
++
++    invoke-direct {v7}, Ltr/ufuk/lock/CarbonBridge$Param;-><init>()V
++
++    iput-object p0, v7, Ltr/ufuk/lock/CarbonBridge$Param;->thisObject:Ljava/lang/Object;
++
++    const/4 v0, 0x5
++
++    new-array v0, v0, [Ljava/lang/Object;
++
++    const/4 v1, 0x0
++
++    aput-object p1, v0, v1
++
++    const/4 v1, 0x1
++
++    aput-object p2, v0, v1
++
++    const/4 v1, 0x2
++
++    invoke-static {p3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v2
++
++    aput-object v2, v0, v1
++
++    const/4 v1, 0x3
++
++    aput-object p4, v0, v1
++
++    const/4 v1, 0x4
++
++    invoke-static {p5, p6}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
++
++    move-result-object v2
++
++    aput-object v2, v0, v1
++
++    iput-object v0, v7, Ltr/ufuk/lock/CarbonBridge$Param;->args:[Ljava/lang/Object;
++
++    invoke-static {}, Ltr/ufuk/lock/CarbonBridge;->getOrbit()Ltr/ufuk/lock/Orbit;
++
++    move-result-object v8
++
++    :try_start_0
++    invoke-virtual {v8, v7}, Ltr/ufuk/lock/Orbit;->beforeHookedMethod(Ltr/ufuk/lock/CarbonBridge$Param;)V
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    :catchall_0
++    :try_start_1
++    iget-object v0, v7, Ltr/ufuk/lock/CarbonBridge$Param;->args:[Ljava/lang/Object;
++
++    const/4 v1, 0x0
++
++    aget-object v1, v0, v1
++
++    check-cast v1, Landroid/hardware/camera2/params/InputConfiguration;
++
++    const/4 v2, 0x1
++
++    aget-object v2, v0, v2
++
++    check-cast v2, Ljava/util/List;
++
++    const/4 v3, 0x2
++
++    aget-object v3, v0, v3
++
++    check-cast v3, Ljava/lang/Integer;
++
++    invoke-virtual {v3}, Ljava/lang/Integer;->intValue()I
++
++    move-result v3
++
++    const/4 v4, 0x3
++
++    aget-object v4, v0, v4
++
++    check-cast v4, Landroid/hardware/camera2/CaptureRequest;
++
++    const/4 v5, 0x4
++
++    aget-object v0, v0, v5
++
++    check-cast v0, Ljava/lang/Long;
++
++    invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
++
++    move-result-wide v5
++
++    move-object v0, p0
++
++    invoke-virtual/range {v0 .. v6}, Landroid/hardware/camera2/impl/CameraDeviceImpl;->configureStreamsChecked_orig(Landroid/hardware/camera2/params/InputConfiguration;Ljava/util/List;ILandroid/hardware/camera2/CaptureRequest;J)Z
++
++    move-result v0
++
++    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
++
++    move-result-object v0
++
++    invoke-virtual {v7, v0}, Ltr/ufuk/lock/CarbonBridge$Param;->setResult(Ljava/lang/Object;)V
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_1
++
++    goto :goto_0
++
++    :catchall_1
++    move-exception v0
++
++    invoke-virtual {v7, v0}, Ltr/ufuk/lock/CarbonBridge$Param;->setThrowable(Ljava/lang/Throwable;)V
++
++    :goto_0
++    :try_start_2
++    invoke-virtual {v8, v7}, Ltr/ufuk/lock/Orbit;->afterHookedMethod(Ltr/ufuk/lock/CarbonBridge$Param;)V
++    :try_end_2
++    .catchall {:try_start_2 .. :try_end_2} :catchall_2
++
++    :catchall_2
++    invoke-virtual {v7}, Ltr/ufuk/lock/CarbonBridge$Param;->hasThrowable()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_3
++
++    invoke-virtual {v7}, Ltr/ufuk/lock/CarbonBridge$Param;->getThrowable()Ljava/lang/Throwable;
++
++    move-result-object v0
++
++    instance-of v1, v0, Landroid/hardware/camera2/CameraAccessException;
++
++    if-eqz v1, :cond_1
++
++    check-cast v0, Landroid/hardware/camera2/CameraAccessException;
++
++    throw v0
++
++    :cond_1
++    instance-of v1, v0, Ljava/lang/RuntimeException;
++
++    if-eqz v1, :cond_2
++
++    check-cast v0, Ljava/lang/RuntimeException;
++
++    throw v0
++
++    :cond_2
++    new-instance v1, Ljava/lang/RuntimeException;
++
++    invoke-direct {v1, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V
++
++    throw v1
++
++    :cond_3
++    invoke-virtual {v7}, Ltr/ufuk/lock/CarbonBridge$Param;->getResult()Ljava/lang/Object;
++
++    move-result-object v0
++
++    sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
++
++    invoke-virtual {v1, v0}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    return v0
++.end method
++
++.method public static onCameraClose(Ljava/lang/Object;)V
++    .locals 1
++
++    invoke-static {}, Ltr/ufuk/lock/CarbonBridge;->isSamsungCamera()Z
++
++    move-result v0
++
++    if-nez v0, :cond_0
++
++    return-void
++
++    :cond_0
++    const/4 v0, 0x0
++
++    :try_start_0
++    invoke-static {p0, v0}, Ltr/ufuk/lock/Orbit;->detach(Ljava/lang/Object;Z)V
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    :catchall_0
++    return-void
++.end method
++
++.method public static onCaptureRequestSet(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
++    .locals 2
++
++    if-nez p0, :cond_0
++
++    return-void
++
++    :cond_0
++    invoke-static {}, Ltr/ufuk/lock/CarbonBridge;->isSamsungCamera()Z
++
++    move-result v0
++
++    if-nez v0, :cond_1
++
++    return-void
++
++    :cond_1
++    :try_start_0
++    const-string v0, "samsung.android.control.swSuperVideoStabilization"
++
++    invoke-virtual {p0}, Landroid/hardware/camera2/CaptureRequest$Key;->getName()Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_2
++
++    return-void
++
++    :cond_2
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->-$$Nest$sfputknownKey(Landroid/hardware/camera2/CaptureRequest$Key;)V
++
++    invoke-static {}, Ltr/ufuk/lock/Orbit;->-$$Nest$sfgetlatest()Ljava/lang/ThreadLocal;
++
++    move-result-object v0
++
++    new-instance v1, Ltr/ufuk/lock/Orbit$Signal;
++
++    invoke-static {p1}, Ltr/ufuk/lock/Mode;->number(Ljava/lang/Object;)I
++
++    move-result p1
++
++    invoke-direct {v1, p1}, Ltr/ufuk/lock/Orbit$Signal;-><init>(I)V
++
++    invoke-virtual {v0, v1}, Ljava/lang/ThreadLocal;->set(Ljava/lang/Object;)V
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    :catchall_0
++    return-void
++.end method
++
++.method public static onSurfaceViewAttached(Landroid/view/SurfaceView;)V
++    .locals 3
++
++    invoke-static {}, Ltr/ufuk/lock/CarbonBridge;->isSamsungCamera()Z
++
++    move-result v0
++
++    if-nez v0, :cond_0
++
++    return-void
++
++    :cond_0
++    :try_start_0
++    invoke-virtual {p0}, Landroid/view/SurfaceView;->getId()I
++
++    move-result v0
++
++    const/4 v1, -0x1
++
++    if-eq v0, v1, :cond_2
++
++    invoke-virtual {p0}, Landroid/view/SurfaceView;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v1
++
++    invoke-virtual {v1, v0}, Landroid/content/res/Resources;->getResourceEntryName(I)Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "camera_preview"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_1
++
++    goto :goto_0
++
++    :cond_1
++    invoke-static {}, Ltr/ufuk/lock/PreviewLayout;->-$$Nest$sfgetLAYOUT()Landroid/view/View$OnLayoutChangeListener;
++
++    move-result-object v0
++
++    invoke-virtual {p0, v0}, Landroid/view/SurfaceView;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
++
++    invoke-static {}, Ltr/ufuk/lock/PreviewLayout;->-$$Nest$sfgetLIFE()Landroid/view/View$OnAttachStateChangeListener;
++
++    move-result-object v1
++
++    invoke-virtual {p0, v1}, Landroid/view/SurfaceView;->removeOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
++
++    invoke-virtual {p0, v0}, Landroid/view/SurfaceView;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
++
++    invoke-virtual {p0, v1}, Landroid/view/SurfaceView;->addOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
++
++    invoke-static {p0}, Ltr/ufuk/lock/PreviewLayout;->-$$Nest$smcapture(Landroid/view/SurfaceView;)V
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    :catchall_0
++    :cond_2
++    :goto_0
++    return-void
++.end method
++
++.method public static log(Ljava/lang/String;)V
++    .locals 1
++
++    const-string v0, "CarbonHorizon360"
++
++    invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    return-void
++.end method
++
++.method public static invokeOriginalMethod(Ljava/lang/reflect/Member;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++    .locals 7
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Throwable;
++        }
++    .end annotation
++
++    move-object v0, p1
++
++    check-cast v0, Landroid/hardware/camera2/impl/CameraDeviceImpl;
++
++    const/4 v1, 0x0
++
++    aget-object v1, p2, v1
++
++    check-cast v1, Landroid/hardware/camera2/params/InputConfiguration;
++
++    const/4 v2, 0x1
++
++    aget-object v2, p2, v2
++
++    check-cast v2, Ljava/util/List;
++
++    const/4 v3, 0x2
++
++    aget-object v3, p2, v3
++
++    check-cast v3, Ljava/lang/Integer;
++
++    invoke-virtual {v3}, Ljava/lang/Integer;->intValue()I
++
++    move-result v3
++
++    const/4 v4, 0x3
++
++    aget-object v4, p2, v4
++
++    check-cast v4, Landroid/hardware/camera2/CaptureRequest;
++
++    const/4 v5, 0x4
++
++    aget-object v5, p2, v5
++
++    check-cast v5, Ljava/lang/Long;
++
++    invoke-virtual {v5}, Ljava/lang/Long;->longValue()J
++
++    move-result-wide v5
++
++    invoke-virtual/range {v0 .. v6}, Landroid/hardware/camera2/impl/CameraDeviceImpl;->configureStreamsChecked_orig(Landroid/hardware/camera2/params/InputConfiguration;Ljava/util/List;ILandroid/hardware/camera2/CaptureRequest;J)Z
++
++    move-result v0
++
++    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
++
++    move-result-object v0
++
++    return-object v0
++.end method
++
++.method public static findField(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
++    .locals 2
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Ljava/lang/Class<",
++            "*>;",
++            "Ljava/lang/String;",
++            ")",
++            "Ljava/lang/reflect/Field;"
++        }
++    .end annotation
++
++    move-object v0, p0
++
++    :goto_0
++    if-eqz v0, :cond_0
++
++    :try_start_0
++    invoke-virtual {v0, p1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v1
++
++    const/4 p0, 0x1
++
++    invoke-virtual {v1, p0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
++    :try_end_0
++    .catch Ljava/lang/NoSuchFieldException; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-object v1
++
++    :catch_0
++    invoke-virtual {v0}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    goto :goto_0
++
++    :cond_0
++    new-instance v0, Ljava/lang/RuntimeException;
++
++    invoke-direct {v0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
++
++    throw v0
++.end method
++
++.method public static getObjectField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++    .locals 1
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    invoke-static {v0, p1}, Ltr/ufuk/lock/CarbonBridge;->findField(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++    :try_end_0
++    .catch Ljava/lang/IllegalAccessException; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-object v0
++
++    :catch_0
++    move-exception v0
++
++    new-instance p0, Ljava/lang/RuntimeException;
++
++    invoke-direct {p0, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V
++
++    throw p0
++.end method
++
++.method public static setObjectField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
++    .locals 1
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    invoke-static {v0, p1}, Ltr/ufuk/lock/CarbonBridge;->findField(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    invoke-virtual {v0, p0, p2}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
++    :try_end_0
++    .catch Ljava/lang/IllegalAccessException; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    new-instance p0, Ljava/lang/RuntimeException;
++
++    invoke-direct {p0, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V
++
++    throw p0
++.end method
++
++.method public static newInstance(Ljava/lang/Class;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
++    .locals 1
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Ljava/lang/Class<",
++            "*>;[",
++            "Ljava/lang/Class<",
++            "*>;[",
++            "Ljava/lang/Object;",
++            ")",
++            "Ljava/lang/Object;"
++        }
++    .end annotation
++
++    :try_start_0
++    invoke-virtual {p0, p1}, Ljava/lang/Class;->getDeclaredConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
++
++    move-result-object v0
++
++    const/4 p1, 0x1
++
++    invoke-virtual {v0, p1}, Ljava/lang/reflect/Constructor;->setAccessible(Z)V
++
++    invoke-virtual {v0, p2}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-object v0
++
++    :catch_0
++    move-exception v0
++
++    new-instance p0, Ljava/lang/RuntimeException;
++
++    invoke-direct {p0, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V
++
++    throw p0
++.end method
++
++.method public static callStaticMethod(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
++    .locals 9
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Ljava/lang/Class<",
++            "*>;",
++            "Ljava/lang/String;",
++            "[",
++            "Ljava/lang/Object;",
++            ")",
++            "Ljava/lang/Object;"
++        }
++    .end annotation
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Class;->getDeclaredMethods()[Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    array-length v1, v0
++
++    const/4 v2, 0x0
++
++    :goto_0
++    if-ge v2, v1, :cond_4
++
++    aget-object v3, v0, v2
++
++    invoke-virtual {v3}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
++
++    move-result-object v4
++
++    invoke-virtual {p1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v4
++
++    if-eqz v4, :cond_3
++
++    invoke-virtual {v3}, Ljava/lang/reflect/Method;->getModifiers()I
++
++    move-result v4
++
++    invoke-static {v4}, Ljava/lang/reflect/Modifier;->isStatic(I)Z
++
++    move-result v4
++
++    if-eqz v4, :cond_3
++
++    invoke-virtual {v3}, Ljava/lang/reflect/Method;->getParameterTypes()[Ljava/lang/Class;
++
++    move-result-object v4
++
++    array-length v5, v4
++
++    array-length v6, p2
++
++    if-ne v5, v6, :cond_3
++
++    const/4 v5, 0x1
++
++    const/4 v6, 0x0
++
++    :goto_1
++    array-length v7, v4
++
++    if-ge v6, v7, :cond_2
++
++    aget-object v7, p2, v6
++
++    if-eqz v7, :cond_1
++
++    aget-object v8, v4, v6
++
++    invoke-virtual {v8, v7}, Ljava/lang/Class;->isInstance(Ljava/lang/Object;)Z
++
++    move-result v8
++
++    if-nez v8, :cond_1
++
++    aget-object v8, v4, v6
++
++    invoke-virtual {v8}, Ljava/lang/Class;->isPrimitive()Z
++
++    move-result v8
++
++    if-nez v8, :cond_1
++
++    const/4 v5, 0x0
++
++    goto :goto_2
++
++    :cond_1
++    add-int/lit8 v6, v6, 0x1
++
++    goto :goto_1
++
++    :cond_2
++    :goto_2
++    if-eqz v5, :cond_3
++
++    const/4 v0, 0x1
++
++    invoke-virtual {v3, v0}, Ljava/lang/reflect/Method;->setAccessible(Z)V
++
++    const/4 v0, 0x0
++
++    invoke-virtual {v3, v0, p2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    return-object v0
++
++    :cond_3
++    add-int/lit8 v2, v2, 0x1
++
++    goto :goto_0
++
++    :cond_4
++    new-instance v0, Ljava/lang/NoSuchMethodException;
++
++    invoke-direct {v0, p1}, Ljava/lang/NoSuchMethodException;-><init>(Ljava/lang/String;)V
++
++    throw v0
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    :catch_0
++    move-exception v0
++
++    new-instance p0, Ljava/lang/RuntimeException;
++
++    invoke-direct {p0, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V
++
++    throw p0
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/Horizon.smali b/smali_classes8/tr/ufuk/lock/Horizon.smali
+new file mode 100644
+index 0000000..ad8c72e
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/Horizon.smali
+@@ -0,0 +1,662 @@
++.class final Ltr/ufuk/lock/Horizon;
++.super Ljava/lang/Object;
++.source "Horizon.java"
++
++
++# static fields
++.field private static final N:I = 0x100
++
++
++# instance fields
++.field private final angle:[D
++
++.field private count:I
++
++.field private head:I
++
++.field private lastEvent:J
++
++.field private nearVertical:Z
++
++.field private final times:[J
++
++
++# direct methods
++.method constructor <init>()V
++    .locals 2
++
++    .line 4
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    const/16 v0, 0x100
++
++    .line 6
++    new-array v1, v0, [J
++
++    iput-object v1, p0, Ltr/ufuk/lock/Horizon;->times:[J
++
++    .line 7
++    new-array v0, v0, [D
++
++    iput-object v0, p0, Ltr/ufuk/lock/Horizon;->angle:[D
++
++    const/4 v0, -0x1
++
++    .line 8
++    iput v0, p0, Ltr/ufuk/lock/Horizon;->head:I
++
++    return-void
++.end method
++
++.method static align(JZJJ)J
++    .locals 9
++
++    if-eqz p2, :cond_0
++
++    sub-long v0, p3, p5
++
++    add-long/2addr v0, p0
++
++    goto :goto_0
++
++    :cond_0
++    move-wide v0, p0
++
++    :goto_0
++    const-wide/32 v2, 0x4c4b40
++
++    add-long/2addr v2, p3
++
++    cmp-long v4, v0, v2
++
++    const-wide/32 v5, 0x53724e00
++
++    if-gtz v4, :cond_1
++
++    sub-long v7, p3, v5
++
++    cmp-long v4, v0, v7
++
++    if-gez v4, :cond_3
++
++    :cond_1
++    if-eqz p2, :cond_2
++
++    goto :goto_1
++
++    :cond_2
++    sub-long p5, p3, p5
++
++    add-long/2addr p0, p5
++
++    :goto_1
++    move-wide v0, p0
++
++    :cond_3
++    cmp-long p0, v0, v2
++
++    if-gtz p0, :cond_4
++
++    sub-long p0, p3, v5
++
++    cmp-long p0, v0, p0
++
++    if-gez p0, :cond_5
++
++    :cond_4
++    const-wide/32 p0, 0x3473bc0
++
++    sub-long v0, p3, p0
++
++    :cond_5
++    return-wide v0
++.end method
++
++.method private static at(I)I
++    .locals 0
++
++    and-int/lit16 p0, p0, 0xff
++
++    return p0
++.end method
++
++.method static base(D)D
++    .locals 2
++
++    const-wide v0, 0x3ff921fb54442d18L    # 1.5707963267948966
++
++    div-double/2addr p0, v0
++
++    .line 49
++    invoke-static {p0, p1}, Ljava/lang/Math;->round(D)J
++
++    move-result-wide p0
++
++    long-to-double p0, p0
++
++    mul-double/2addr p0, v0
++
++    return-wide p0
++.end method
++
++.method static matrix([FIIIDZ)V
++    .locals 9
++
++    int-to-double v0, p3
++
++    .line 77
++    invoke-static {v0, v1}, Ljava/lang/Math;->toRadians(D)D
++
++    move-result-wide v0
++
++    sub-double v5, v0, p4
++
++    const/16 p3, 0x9
++
++    const/16 p4, 0x10
++
++    if-eqz p6, :cond_0
++
++    move v7, p3
++
++    goto :goto_0
++
++    :cond_0
++    move v7, p4
++
++    :goto_0
++    if-eqz p6, :cond_1
++
++    move v8, p4
++
++    goto :goto_1
++
++    :cond_1
++    move v8, p3
++
++    :goto_1
++    move-object v2, p0
++
++    move v3, p1
++
++    move v4, p2
++
++    invoke-static/range {v2 .. v8}, Ltr/ufuk/lock/Horizon;->project([FIIDII)V
++
++    return-void
++.end method
++
++.method static preview([FIIDII)V
++    .locals 7
++
++    .line 70
++    invoke-static {p5, p6}, Ltr/ufuk/lock/Horizon;->usable(II)Z
++
++    move-result v0
++
++    if-nez v0, :cond_0
++
++    const/16 p5, 0x9
++
++    const/16 p6, 0x10
++
++    :cond_0
++    move v5, p5
++
++    move v6, p6
++
++    const-wide p5, 0x3ff921fb54442d18L    # 1.5707963267948966
++
++    sub-double v3, p5, p3
++
++    move-object v0, p0
++
++    move v1, p1
++
++    move v2, p2
++
++    .line 71
++    invoke-static/range {v0 .. v6}, Ltr/ufuk/lock/Horizon;->project([FIIDII)V
++
++    return-void
++.end method
++
++.method private static project([FIIDII)V
++    .locals 14
++
++    .line 80
++    invoke-static/range {p3 .. p4}, Ljava/lang/Math;->cos(D)D
++
++    move-result-wide v0
++
++    invoke-static/range {p3 .. p4}, Ljava/lang/Math;->sin(D)D
++
++    move-result-wide v2
++
++    .line 81
++    invoke-static/range {p1 .. p2}, Ljava/lang/Math;->min(II)I
++
++    move-result v4
++
++    int-to-double v4, v4
++
++    const-wide v6, 0x3fdfae147ae147aeL    # 0.495
++
++    mul-double/2addr v4, v6
++
++    move/from16 v6, p5
++
++    int-to-double v6, v6
++
++    move/from16 v8, p6
++
++    int-to-double v8, v8
++
++    invoke-static {v6, v7, v8, v9}, Ljava/lang/Math;->hypot(DD)D
++
++    move-result-wide v10
++
++    div-double/2addr v4, v10
++
++    mul-double/2addr v0, v4
++
++    mul-double v10, v0, v6
++
++    move v12, p1
++
++    int-to-double v12, v12
++
++    div-double/2addr v10, v12
++
++    double-to-float v10, v10
++
++    const/4 v11, 0x0
++
++    .line 82
++    aput v10, p0, v11
++
++    mul-double v10, v2, v4
++
++    mul-double/2addr v10, v6
++
++    move/from16 v6, p2
++
++    int-to-double v6, v6
++
++    div-double/2addr v10, v6
++
++    double-to-float v10, v10
++
++    const/4 v11, 0x1
++
++    .line 83
++    aput v10, p0, v11
++
++    neg-double v2, v2
++
++    mul-double/2addr v2, v4
++
++    mul-double/2addr v2, v8
++
++    div-double/2addr v2, v12
++
++    double-to-float v2, v2
++
++    const/4 v3, 0x2
++
++    .line 84
++    aput v2, p0, v3
++
++    mul-double/2addr v0, v8
++
++    div-double/2addr v0, v6
++
++    double-to-float v0, v0
++
++    const/4 v1, 0x3
++
++    .line 85
++    aput v0, p0, v1
++
++    return-void
++.end method
++
++.method static usable(II)Z
++    .locals 4
++
++    const/4 v0, 0x0
++
++    const/4 v1, 0x1
++
++    if-lt p0, v1, :cond_1
++
++    if-ge p1, v1, :cond_0
++
++    goto :goto_0
++
++    .line 63
++    :cond_0
++    invoke-static {p0, p1}, Ljava/lang/Math;->max(II)I
++
++    move-result v2
++
++    int-to-double v2, v2
++
++    invoke-static {p0, p1}, Ljava/lang/Math;->min(II)I
++
++    move-result p0
++
++    int-to-double p0, p0
++
++    div-double/2addr v2, p0
++
++    const-wide p0, 0x3ff8cccccccccccdL    # 1.55
++
++    cmpl-double p0, v2, p0
++
++    if-ltz p0, :cond_1
++
++    const-wide p0, 0x4000666666666666L    # 2.05
++
++    cmpg-double p0, v2, p0
++
++    if-gtz p0, :cond_1
++
++    move v0, v1
++
++    :cond_1
++    :goto_0
++    return v0
++.end method
++
++
++# virtual methods
++.method add(JFF)V
++    .locals 6
++
++    .line 15
++    iget-wide v0, p0, Ltr/ufuk/lock/Horizon;->lastEvent:J
++
++    cmp-long v0, p1, v0
++
++    if-lez v0, :cond_5
++
++    invoke-static {p3}, Ljava/lang/Float;->isFinite(F)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_5
++
++    invoke-static {p4}, Ljava/lang/Float;->isFinite(F)Z
++
++    move-result v0
++
++    if-nez v0, :cond_0
++
++    goto :goto_2
++
++    .line 16
++    :cond_0
++    iput-wide p1, p0, Ltr/ufuk/lock/Horizon;->lastEvent:J
++
++    mul-float v0, p3, p3
++
++    mul-float v1, p4, p4
++
++    add-float/2addr v0, v1
++
++    float-to-double v0, v0
++
++    const-wide v2, 0x3f9a36e2eb1c432dL    # 0.0256
++
++    cmpg-double v0, v0, v2
++
++    const/4 v1, 0x1
++
++    if-gez v0, :cond_1
++
++    move v0, v1
++
++    goto :goto_0
++
++    :cond_1
++    const/4 v0, 0x0
++
++    .line 17
++    :goto_0
++    iput-boolean v0, p0, Ltr/ufuk/lock/Horizon;->nearVertical:Z
++
++    if-eqz v0, :cond_2
++
++    .line 18
++    iget v2, p0, Ltr/ufuk/lock/Horizon;->count:I
++
++    if-nez v2, :cond_2
++
++    return-void
++
++    :cond_2
++    if-eqz v0, :cond_3
++
++    .line 19
++    iget-object p3, p0, Ltr/ufuk/lock/Horizon;->angle:[D
++
++    iget p4, p0, Ltr/ufuk/lock/Horizon;->head:I
++
++    aget-wide p3, p3, p4
++
++    goto :goto_1
++
++    :cond_3
++    float-to-double v2, p3
++
++    float-to-double p3, p4
++
++    invoke-static {v2, v3, p3, p4}, Ljava/lang/Math;->atan2(DD)D
++
++    move-result-wide p3
++
++    .line 20
++    :goto_1
++    iget v0, p0, Ltr/ufuk/lock/Horizon;->count:I
++
++    if-lez v0, :cond_4
++
++    .line 21
++    iget-object v0, p0, Ltr/ufuk/lock/Horizon;->angle:[D
++
++    iget v2, p0, Ltr/ufuk/lock/Horizon;->head:I
++
++    aget-wide v2, v0, v2
++
++    sub-double/2addr p3, v2
++
++    .line 22
++    invoke-static {p3, p4}, Ljava/lang/Math;->sin(D)D
++
++    move-result-wide v4
++
++    invoke-static {p3, p4}, Ljava/lang/Math;->cos(D)D
++
++    move-result-wide p3
++
++    invoke-static {v4, v5, p3, p4}, Ljava/lang/Math;->atan2(DD)D
++
++    move-result-wide p3
++
++    add-double/2addr p3, v2
++
++    .line 24
++    :cond_4
++    iget v0, p0, Ltr/ufuk/lock/Horizon;->head:I
++
++    add-int/2addr v0, v1
++
++    invoke-static {v0}, Ltr/ufuk/lock/Horizon;->at(I)I
++
++    move-result v0
++
++    iput v0, p0, Ltr/ufuk/lock/Horizon;->head:I
++
++    .line 25
++    iget-object v2, p0, Ltr/ufuk/lock/Horizon;->times:[J
++
++    aput-wide p1, v2, v0
++
++    .line 26
++    iget-object p1, p0, Ltr/ufuk/lock/Horizon;->angle:[D
++
++    aput-wide p3, p1, v0
++
++    .line 27
++    iget p1, p0, Ltr/ufuk/lock/Horizon;->count:I
++
++    const/16 p2, 0x100
++
++    if-ge p1, p2, :cond_5
++
++    add-int/2addr p1, v1
++
++    iput p1, p0, Ltr/ufuk/lock/Horizon;->count:I
++
++    :cond_5
++    :goto_2
++    return-void
++.end method
++
++.method ready(J)Z
++    .locals 2
++
++    .line 30
++    iget v0, p0, Ltr/ufuk/lock/Horizon;->count:I
++
++    if-lez v0, :cond_0
++
++    iget-wide v0, p0, Ltr/ufuk/lock/Horizon;->lastEvent:J
++
++    sub-long/2addr p1, v0
++
++    const-wide/32 v0, 0x1dcd6500
++
++    cmp-long p0, p1, v0
++
++    if-gez p0, :cond_0
++
++    const/4 p0, 0x1
++
++    goto :goto_0
++
++    :cond_0
++    const/4 p0, 0x0
++
++    :goto_0
++    return p0
++.end method
++
++.method rollAt(J)D
++    .locals 8
++
++    .line 34
++    iget v0, p0, Ltr/ufuk/lock/Horizon;->count:I
++
++    if-nez v0, :cond_0
++
++    const-wide/16 p0, 0x0
++
++    return-wide p0
++
++    .line 35
++    :cond_0
++    iget-object v0, p0, Ltr/ufuk/lock/Horizon;->times:[J
++
++    iget v1, p0, Ltr/ufuk/lock/Horizon;->head:I
++
++    aget-wide v2, v0, v1
++
++    cmp-long v0, p1, v2
++
++    if-ltz v0, :cond_1
++
++    iget-object p0, p0, Ltr/ufuk/lock/Horizon;->angle:[D
++
++    aget-wide p0, p0, v1
++
++    return-wide p0
++
++    :cond_1
++    const/4 v0, 0x1
++
++    .line 37
++    :goto_0
++    iget v2, p0, Ltr/ufuk/lock/Horizon;->count:I
++
++    if-ge v0, v2, :cond_3
++
++    add-int/lit8 v2, v1, -0x1
++
++    .line 38
++    invoke-static {v2}, Ltr/ufuk/lock/Horizon;->at(I)I
++
++    move-result v2
++
++    .line 39
++    iget-object v3, p0, Ltr/ufuk/lock/Horizon;->times:[J
++
++    aget-wide v4, v3, v2
++
++    cmp-long v6, v4, p1
++
++    if-gtz v6, :cond_2
++
++    sub-long/2addr p1, v4
++
++    long-to-double p1, p1
++
++    .line 40
++    aget-wide v6, v3, v1
++
++    sub-long/2addr v6, v4
++
++    long-to-double v3, v6
++
++    div-double/2addr p1, v3
++
++    .line 41
++    iget-object p0, p0, Ltr/ufuk/lock/Horizon;->angle:[D
++
++    aget-wide v2, p0, v2
++
++    aget-wide v0, p0, v1
++
++    sub-double/2addr v0, v2
++
++    mul-double/2addr v0, p1
++
++    add-double/2addr v2, v0
++
++    return-wide v2
++
++    :cond_2
++    add-int/lit8 v0, v0, 0x1
++
++    move v1, v2
++
++    goto :goto_0
++
++    .line 45
++    :cond_3
++    iget-object p0, p0, Ltr/ufuk/lock/Horizon;->angle:[D
++
++    aget-wide p0, p0, v1
++
++    return-wide p0
++.end method
++
++.method vertical()Z
++    .locals 0
++
++    .line 31
++    iget-boolean p0, p0, Ltr/ufuk/lock/Horizon;->nearVertical:Z
++
++    return p0
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/Mode.smali b/smali_classes8/tr/ufuk/lock/Mode.smali
+new file mode 100644
+index 0000000..ab514a8
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/Mode.smali
+@@ -0,0 +1,98 @@
++.class final Ltr/ufuk/lock/Mode;
++.super Ljava/lang/Object;
++.source "Mode.java"
++
++
++# static fields
++.field static final KEY:Ljava/lang/String; = "samsung.android.control.swSuperVideoStabilization"
++
++
++# direct methods
++.method constructor <init>()V
++    .locals 0
++
++    .line 5
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method static number(Ljava/lang/Object;)I
++    .locals 8
++
++    const/4 v0, -0x1
++
++    if-nez p0, :cond_0
++
++    return v0
++
++    .line 9
++    :cond_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Ljava/lang/Class;->isArray()Z
++
++    move-result v1
++
++    const/4 v2, 0x0
++
++    const/4 v3, 0x1
++
++    if-eqz v1, :cond_1
++
++    invoke-static {p0}, Ljava/lang/reflect/Array;->getLength(Ljava/lang/Object;)I
++
++    move-result v1
++
++    if-ne v1, v3, :cond_1
++
++    invoke-static {p0, v2}, Ljava/lang/reflect/Array;->get(Ljava/lang/Object;I)Ljava/lang/Object;
++
++    move-result-object p0
++
++    .line 10
++    :cond_1
++    instance-of v1, p0, Ljava/lang/Number;
++
++    if-eqz v1, :cond_4
++
++    .line 11
++    check-cast p0, Ljava/lang/Number;
++
++    invoke-virtual {p0}, Ljava/lang/Number;->doubleValue()D
++
++    move-result-wide v4
++
++    const-wide/high16 v6, 0x4000000000000000L    # 2.0
++
++    cmpl-double p0, v4, v6
++
++    if-nez p0, :cond_2
++
++    const/4 p0, 0x2
++
++    return p0
++
++    :cond_2
++    const-wide/high16 v6, 0x3ff0000000000000L    # 1.0
++
++    cmpl-double p0, v4, v6
++
++    if-nez p0, :cond_3
++
++    return v3
++
++    :cond_3
++    const-wide/16 v6, 0x0
++
++    cmpl-double p0, v4, v6
++
++    if-nez p0, :cond_4
++
++    return v2
++
++    :cond_4
++    return v0
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/Orbit$$ExternalSyntheticLambda0.smali b/smali_classes8/tr/ufuk/lock/Orbit$$ExternalSyntheticLambda0.smali
+new file mode 100644
+index 0000000..a0a1ec9
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/Orbit$$ExternalSyntheticLambda0.smali
+@@ -0,0 +1,36 @@
++.class public final synthetic Ltr/ufuk/lock/Orbit$$ExternalSyntheticLambda0;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# instance fields
++.field public final synthetic f$0:Ljava/lang/String;
++
++
++# direct methods
++.method public synthetic constructor <init>(Ljava/lang/String;)V
++    .locals 0
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Ltr/ufuk/lock/Orbit$$ExternalSyntheticLambda0;->f$0:Ljava/lang/String;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .locals 0
++
++    .line 0
++    iget-object p0, p0, Ltr/ufuk/lock/Orbit$$ExternalSyntheticLambda0;->f$0:Ljava/lang/String;
++
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->lambda$warn$0(Ljava/lang/String;)V
++
++    return-void
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/Orbit$Change-IA.smali b/smali_classes8/tr/ufuk/lock/Orbit$Change-IA.smali
+new file mode 100644
+index 0000000..d8fc67f
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/Orbit$Change-IA.smali
+@@ -0,0 +1,3 @@
++.class public final synthetic Ltr/ufuk/lock/Orbit$Change-IA;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/Orbit$Change.smali b/smali_classes8/tr/ufuk/lock/Orbit$Change.smali
+new file mode 100644
+index 0000000..257096c
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/Orbit$Change.smali
+@@ -0,0 +1,41 @@
++.class final Ltr/ufuk/lock/Orbit$Change;
++.super Ljava/lang/Object;
++.source "Orbit.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Ltr/ufuk/lock/Orbit;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x1a
++    name = "Change"
++.end annotation
++
++
++# instance fields
++.field original:Ljava/lang/Object;
++
++.field pair:Ltr/ufuk/lock/StreamPair;
++
++.field reuse:Z
++
++
++# direct methods
++.method private constructor <init>()V
++    .locals 0
++
++    .line 122
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method synthetic constructor <init>(Ltr/ufuk/lock/Orbit$Change-IA;)V
++    .locals 0
++
++    invoke-direct {p0}, Ltr/ufuk/lock/Orbit$Change;-><init>()V
++
++    return-void
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/Orbit$Signal.smali b/smali_classes8/tr/ufuk/lock/Orbit$Signal.smali
+new file mode 100644
+index 0000000..d25a4f0
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/Orbit$Signal.smali
+@@ -0,0 +1,41 @@
++.class final Ltr/ufuk/lock/Orbit$Signal;
++.super Ljava/lang/Object;
++.source "Orbit.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Ltr/ufuk/lock/Orbit;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x1a
++    name = "Signal"
++.end annotation
++
++
++# instance fields
++.field final time:J
++
++.field final value:I
++
++
++# direct methods
++.method constructor <init>(I)V
++    .locals 2
++
++    .line 24
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 22
++    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
++
++    move-result-wide v0
++
++    iput-wide v0, p0, Ltr/ufuk/lock/Orbit$Signal;->time:J
++
++    .line 24
++    iput p1, p0, Ltr/ufuk/lock/Orbit$Signal;->value:I
++
++    return-void
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/Orbit.smali b/smali_classes8/tr/ufuk/lock/Orbit.smali
+new file mode 100644
+index 0000000..1633c41
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/Orbit.smali
+@@ -0,0 +1,999 @@
++.class final Ltr/ufuk/lock/Orbit;
++.super Ljava/lang/Object;
++.source "Orbit.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/MemberClasses;
++    value = {
++        Ltr/ufuk/lock/Orbit$Signal;,
++        Ltr/ufuk/lock/Orbit$Change;
++    }
++.end annotation
++
++
++# static fields
++.field private static final SLOT:Ljava/lang/String; = "tr.ufuk.lock.original"
++
++.field private static volatile active:Ltr/ufuk/lock/StreamPair;
++
++.field private static apk:Ljava/lang/String;
++
++.field static volatile failed:Z
++
++.field private static volatile knownKey:Landroid/hardware/camera2/CaptureRequest$Key;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Landroid/hardware/camera2/CaptureRequest$Key<",
++            "*>;"
++        }
++    .end annotation
++.end field
++
++.field private static final latest:Ljava/lang/ThreadLocal;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/lang/ThreadLocal<",
++            "Ltr/ufuk/lock/Orbit$Signal;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++.field private static final live:Ljava/util/Map;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/util/Map<",
++            "Ljava/lang/Object;",
++            "Ltr/ufuk/lock/StreamPair;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++
++# direct methods
++.method static bridge synthetic -$$Nest$sfgetactive()Ltr/ufuk/lock/StreamPair;
++    .locals 1
++
++    sget-object v0, Ltr/ufuk/lock/Orbit;->active:Ltr/ufuk/lock/StreamPair;
++
++    return-object v0
++.end method
++
++.method static bridge synthetic -$$Nest$sfgetlatest()Ljava/lang/ThreadLocal;
++    .locals 1
++
++    sget-object v0, Ltr/ufuk/lock/Orbit;->latest:Ljava/lang/ThreadLocal;
++
++    return-object v0
++.end method
++
++.method static bridge synthetic -$$Nest$sfputknownKey(Landroid/hardware/camera2/CaptureRequest$Key;)V
++    .locals 0
++
++    sput-object p0, Ltr/ufuk/lock/Orbit;->knownKey:Landroid/hardware/camera2/CaptureRequest$Key;
++
++    return-void
++.end method
++
++.method static bridge synthetic -$$Nest$smdetach(Ljava/lang/Object;Z)V
++    .locals 0
++
++    invoke-static {p0, p1}, Ltr/ufuk/lock/Orbit;->detach(Ljava/lang/Object;Z)V
++
++    return-void
++.end method
++
++.method static constructor <clinit>()V
++    .locals 1
++
++    .line 18
++    new-instance v0, Ljava/util/WeakHashMap;
++
++    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
++
++    invoke-static {v0}, Ljava/util/Collections;->synchronizedMap(Ljava/util/Map;)Ljava/util/Map;
++
++    move-result-object v0
++
++    sput-object v0, Ltr/ufuk/lock/Orbit;->live:Ljava/util/Map;
++
++    .line 20
++    new-instance v0, Ljava/lang/ThreadLocal;
++
++    invoke-direct {v0}, Ljava/lang/ThreadLocal;-><init>()V
++
++    sput-object v0, Ltr/ufuk/lock/Orbit;->latest:Ljava/lang/ThreadLocal;
++
++    return-void
++.end method
++
++.method constructor <init>()V
++    .locals 0
++
++    .line 13
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method static detach(Ljava/lang/Object;Z)V
++    .locals 1
++
++    .line 115
++    sget-object v0, Ltr/ufuk/lock/Orbit;->live:Ljava/util/Map;
++
++    invoke-interface {v0, p0}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    check-cast p0, Ltr/ufuk/lock/StreamPair;
++
++    if-nez p0, :cond_0
++
++    return-void
++
++    .line 117
++    :cond_0
++    sget-object v0, Ltr/ufuk/lock/Orbit;->active:Ltr/ufuk/lock/StreamPair;
++
++    if-ne v0, p0, :cond_1
++
++    const/4 v0, 0x0
++
++    sput-object v0, Ltr/ufuk/lock/Orbit;->active:Ltr/ufuk/lock/StreamPair;
++
++    :cond_1
++    if-eqz p1, :cond_2
++
++    const/4 p1, 0x0
++
++    .line 118
++    :try_start_0
++    invoke-virtual {p0, p1}, Ltr/ufuk/lock/StreamPair;->expose(Z)Z
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    goto :goto_0
++
++    :catchall_0
++    move-exception p1
++
++    .line 119
++    invoke-virtual {p0}, Ltr/ufuk/lock/StreamPair;->close()V
++
++    throw p1
++
++    :cond_2
++    :goto_0
++    invoke-virtual {p0}, Ltr/ufuk/lock/StreamPair;->close()V
++
++    return-void
++.end method
++
++.method static error(Ljava/lang/Throwable;)Ljava/lang/String;
++    .locals 3
++
++    .line 41
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
++
++    move-result-object v0
++
++    .line 43
++    instance-of v1, p0, Ljava/lang/IllegalStateException;
++
++    if-eqz v1, :cond_0
++
++    invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
++
++    move-result-object v1
++
++    if-eqz v1, :cond_0
++
++    .line 44
++    invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
++
++    move-result-object v1
++
++    const-string v2, "[A-Za-z0-9 :_-]{1,80}"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_0
++
++    invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
++
++    move-result-object p0
++
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string v0, " "
++
++    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    return-object p0
++
++    :cond_0
++    return-object v0
++.end method
++
++.method static install(Ljava/lang/String;)V
++    .locals 0
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    sput-object p0, Ltr/ufuk/lock/Orbit;->apk:Ljava/lang/String;
++
++    return-void
++.end method
++
++.method static synthetic lambda$warn$0(Ljava/lang/String;)V
++    .locals 2
++
++    .line 31
++    :try_start_0
++    invoke-static {}, Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_0
++
++    const/4 v1, 0x1
++
++    .line 32
++    invoke-static {v0, p0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    :catchall_0
++    :cond_0
++    return-void
++.end method
++
++.method private static mode(Landroid/hardware/camera2/CaptureRequest;)I
++    .locals 6
++
++    .line 90
++    sget-object v0, Ltr/ufuk/lock/Orbit;->latest:Ljava/lang/ThreadLocal;
++
++    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Ltr/ufuk/lock/Orbit$Signal;
++
++    .line 91
++    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->remove()V
++
++    if-eqz p0, :cond_2
++
++    .line 93
++    sget-object v0, Ltr/ufuk/lock/Orbit;->knownKey:Landroid/hardware/camera2/CaptureRequest$Key;
++
++    if-eqz v0, :cond_0
++
++    .line 95
++    :try_start_0
++    invoke-virtual {p0, v0}, Landroid/hardware/camera2/CaptureRequest;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_0
++
++    .line 96
++    invoke-static {v0}, Ltr/ufuk/lock/Mode;->number(Ljava/lang/Object;)I
++
++    move-result p0
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    return p0
++
++    .line 99
++    :catchall_0
++    :cond_0
++    :try_start_1
++    invoke-virtual {p0}, Landroid/hardware/camera2/CaptureRequest;->getKeys()Ljava/util/List;
++
++    move-result-object v0
++
++    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v0
++
++    :goto_0
++    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v2
++
++    if-eqz v2, :cond_2
++
++    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v2
++
++    check-cast v2, Landroid/hardware/camera2/CaptureRequest$Key;
++
++    .line 100
++    const-string v3, "samsung.android.control.swSuperVideoStabilization"
++
++    invoke-virtual {v2}, Landroid/hardware/camera2/CaptureRequest$Key;->getName()Ljava/lang/String;
++
++    move-result-object v4
++
++    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v3
++
++    if-nez v3, :cond_1
++
++    goto :goto_0
++
++    .line 101
++    :cond_1
++    sput-object v2, Ltr/ufuk/lock/Orbit;->knownKey:Landroid/hardware/camera2/CaptureRequest$Key;
++
++    .line 102
++    invoke-virtual {p0, v2}, Landroid/hardware/camera2/CaptureRequest;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    invoke-static {p0}, Ltr/ufuk/lock/Mode;->number(Ljava/lang/Object;)I
++
++    move-result p0
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_1
++
++    return p0
++
++    :catchall_1
++    move-exception p0
++
++    .line 104
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->error(Ljava/lang/Throwable;)Ljava/lang/String;
++
++    move-result-object p0
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    const-string v2, "session read "
++
++    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->note(Ljava/lang/String;)V
++
++    :cond_2
++    if-eqz v1, :cond_3
++
++    .line 108
++    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
++
++    move-result-wide v2
++
++    iget-wide v4, v1, Ltr/ufuk/lock/Orbit$Signal;->time:J
++
++    sub-long/2addr v2, v4
++
++    const-wide/16 v4, 0xfa
++
++    cmp-long p0, v2, v4
++
++    if-gtz p0, :cond_3
++
++    .line 109
++    iget p0, v1, Ltr/ufuk/lock/Orbit$Signal;->value:I
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    const-string v2, "builder signal "
++
++    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->note(Ljava/lang/String;)V
++
++    .line 110
++    iget p0, v1, Ltr/ufuk/lock/Orbit$Signal;->value:I
++
++    return p0
++
++    :cond_3
++    const/4 p0, -0x1
++
++    return p0
++.end method
++
++.method static note(Ljava/lang/String;)V
++    .locals 2
++
++    .line 26
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    const-string v1, "[Ufuk360] "
++
++    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Ltr/ufuk/lock/CarbonBridge;->log(Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method private static stockWarning()V
++    .locals 1
++
++    .line 38
++    const-string v0, "Ufuk 360\u00b0 devreye girmedi. Vector g\u00fcnl\u00fc\u011f\u00fcnde [Ufuk360] sat\u0131rlar\u0131na bak."
++
++    invoke-static {v0}, Ltr/ufuk/lock/Orbit;->warn(Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method static warn(Ljava/lang/String;)V
++    .locals 2
++
++    .line 29
++    :try_start_0
++    new-instance v0, Landroid/os/Handler;
++
++    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
++
++    new-instance v1, Ltr/ufuk/lock/Orbit$$ExternalSyntheticLambda0;
++
++    invoke-direct {v1, p0}, Ltr/ufuk/lock/Orbit$$ExternalSyntheticLambda0;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    :catchall_0
++    return-void
++.end method
++
++
++# virtual methods
++.method public afterHookedMethod(Ltr/ufuk/lock/CarbonBridge$Param;)V
++    .locals 5
++
++    .line 174
++    const-string p0, "tr.ufuk.lock.original"
++
++    invoke-virtual {p1, p0}, Ltr/ufuk/lock/CarbonBridge$Param;->getObjectExtra(Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    check-cast p0, Ltr/ufuk/lock/Orbit$Change;
++
++    if-nez p0, :cond_0
++
++    return-void
++
++    .line 176
++    :cond_0
++    invoke-virtual {p1}, Ltr/ufuk/lock/CarbonBridge$Param;->hasThrowable()Z
++
++    move-result v0
++
++    const/4 v1, 0x0
++
++    const/4 v2, 0x1
++
++    if-nez v0, :cond_1
++
++    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
++
++    invoke-virtual {p1}, Ltr/ufuk/lock/CarbonBridge$Param;->getResult()Ljava/lang/Object;
++
++    move-result-object v3
++
++    invoke-virtual {v0, v3}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_1
++
++    move v0, v2
++
++    goto :goto_0
++
++    :cond_1
++    move v0, v1
++
++    .line 177
++    :goto_0
++    iget-boolean v3, p0, Ltr/ufuk/lock/Orbit$Change;->reuse:Z
++
++    if-eqz v3, :cond_3
++
++    if-nez v0, :cond_2
++
++    .line 178
++    iget-object p0, p1, Ltr/ufuk/lock/CarbonBridge$Param;->thisObject:Ljava/lang/Object;
++
++    invoke-static {p0, v2}, Ltr/ufuk/lock/Orbit;->detach(Ljava/lang/Object;Z)V
++
++    :cond_2
++    return-void
++
++    .line 181
++    :cond_3
++    iget-object v3, p1, Ltr/ufuk/lock/CarbonBridge$Param;->args:[Ljava/lang/Object;
++
++    iget-object v4, p0, Ltr/ufuk/lock/Orbit$Change;->original:Ljava/lang/Object;
++
++    aput-object v4, v3, v2
++
++    .line 182
++    iget-object p0, p0, Ltr/ufuk/lock/Orbit$Change;->pair:Ltr/ufuk/lock/StreamPair;
++
++    if-eqz v0, :cond_4
++
++    .line 183
++    invoke-virtual {p0, v2}, Ltr/ufuk/lock/StreamPair;->expose(Z)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_4
++
++    .line 184
++    sget-object v0, Ltr/ufuk/lock/Orbit;->live:Ljava/util/Map;
++
++    iget-object p1, p1, Ltr/ufuk/lock/CarbonBridge$Param;->thisObject:Ljava/lang/Object;
++
++    invoke-interface {v0, p1, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++
++    .line 185
++    sput-object p0, Ltr/ufuk/lock/Orbit;->active:Ltr/ufuk/lock/StreamPair;
++
++    .line 186
++    const-string p0, "both streams attached"
++
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->note(Ljava/lang/String;)V
++
++    return-void
++
++    :cond_4
++    if-eqz v0, :cond_5
++
++    .line 189
++    invoke-virtual {p0, v1}, Ltr/ufuk/lock/StreamPair;->expose(Z)Z
++
++    .line 190
++    :cond_5
++    invoke-virtual {p0}, Ltr/ufuk/lock/StreamPair;->close()V
++
++    .line 191
++    invoke-static {}, Ltr/ufuk/lock/Orbit;->stockWarning()V
++
++    .line 192
++    invoke-virtual {p1}, Ltr/ufuk/lock/CarbonBridge$Param;->hasThrowable()Z
++
++    move-result p0
++
++    xor-int/2addr p0, v2
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    const-string v2, "stream rejection; stock retry="
++
++    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->note(Ljava/lang/String;)V
++
++    .line 193
++    invoke-virtual {p1}, Ltr/ufuk/lock/CarbonBridge$Param;->hasThrowable()Z
++
++    move-result p0
++
++    if-nez p0, :cond_6
++
++    .line 194
++    :try_start_0
++    iget-object p0, p1, Ltr/ufuk/lock/CarbonBridge$Param;->method:Ljava/lang/reflect/Member;
++
++    iget-object v0, p1, Ltr/ufuk/lock/CarbonBridge$Param;->thisObject:Ljava/lang/Object;
++
++    iget-object v2, p1, Ltr/ufuk/lock/CarbonBridge$Param;->args:[Ljava/lang/Object;
++
++    invoke-static {p0, v0, v2}, Ltr/ufuk/lock/CarbonBridge;->invokeOriginalMethod(Ljava/lang/reflect/Member;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    invoke-virtual {p1, p0}, Ltr/ufuk/lock/CarbonBridge$Param;->setResult(Ljava/lang/Object;)V
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    goto :goto_1
++
++    :catchall_0
++    move-exception p0
++
++    .line 195
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->error(Ljava/lang/Throwable;)Ljava/lang/String;
++
++    move-result-object p0
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    const-string v2, "stock retry "
++
++    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->note(Ljava/lang/String;)V
++
++    invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
++
++    move-result-object p0
++
++    invoke-virtual {p1, p0}, Ltr/ufuk/lock/CarbonBridge$Param;->setResult(Ljava/lang/Object;)V
++
++    :cond_6
++    :goto_1
++    return-void
++.end method
++
++.method public beforeHookedMethod(Ltr/ufuk/lock/CarbonBridge$Param;)V
++    .locals 9
++
++    const-string p0, "configure id="
++
++    const/4 v0, 0x2
++
++    const/4 v1, 0x1
++
++    const/4 v2, 0x0
++
++    const/4 v3, -0x1
++
++    .line 132
++    :try_start_0
++    iget-object v4, p1, Ltr/ufuk/lock/CarbonBridge$Param;->args:[Ljava/lang/Object;
++
++    aget-object v4, v4, v1
++
++    check-cast v4, Ljava/util/List;
++
++    .line 133
++    iget-object v5, p1, Ltr/ufuk/lock/CarbonBridge$Param;->thisObject:Ljava/lang/Object;
++
++    check-cast v5, Landroid/hardware/camera2/CameraDevice;
++
++    invoke-virtual {v5}, Landroid/hardware/camera2/CameraDevice;->getId()Ljava/lang/String;
++
++    move-result-object v5
++
++    .line 134
++    iget-object v6, p1, Ltr/ufuk/lock/CarbonBridge$Param;->args:[Ljava/lang/Object;
++
++    const/4 v7, 0x3
++
++    aget-object v6, v6, v7
++
++    check-cast v6, Landroid/hardware/camera2/CaptureRequest;
++
++    invoke-static {v6}, Ltr/ufuk/lock/Orbit;->mode(Landroid/hardware/camera2/CaptureRequest;)I
++
++    move-result v3
++
++    .line 135
++    sget-object v6, Ltr/ufuk/lock/Orbit;->live:Ljava/util/Map;
++
++    iget-object v7, p1, Ltr/ufuk/lock/CarbonBridge$Param;->thisObject:Ljava/lang/Object;
++
++    invoke-interface {v6, v7}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v6
++
++    check-cast v6, Ltr/ufuk/lock/StreamPair;
++
++    if-eqz v4, :cond_0
++
++    .line 136
++    invoke-interface {v4}, Ljava/util/List;->size()I
++
++    move-result v7
++
++    if-lt v7, v0, :cond_0
++
++    .line 137
++    invoke-interface {v4}, Ljava/util/List;->size()I
++
++    move-result v7
++
++    new-instance v8, Ljava/lang/StringBuilder;
++
++    invoke-direct {v8, p0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v8, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string p0, " key="
++
++    invoke-virtual {v8, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v8, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    const-string p0, " count="
++
++    invoke-virtual {v8, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v8, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->note(Ljava/lang/String;)V
++
++    .line 139
++    :cond_0
++    sget-boolean p0, Ltr/ufuk/lock/Orbit;->failed:Z
++
++    if-nez p0, :cond_1
++
++    if-ne v3, v0, :cond_1
++
++    if-eqz v4, :cond_1
++
++    iget-object p0, p1, Ltr/ufuk/lock/CarbonBridge$Param;->args:[Ljava/lang/Object;
++
++    const/4 v7, 0x0
++
++    aget-object p0, p0, v7
++
++    if-nez p0, :cond_1
++
++    .line 140
++    invoke-static {v4}, Ltr/ufuk/lock/StreamPair;->select(Ljava/util/List;)[Ltr/ufuk/lock/StreamPair$Spec;
++
++    move-result-object p0
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_1
++
++    goto :goto_0
++
++    :cond_1
++    move-object p0, v2
++
++    .line 141
++    :goto_0
++    const-string v7, "tr.ufuk.lock.original"
++
++    if-eqz v6, :cond_2
++
++    :try_start_1
++    invoke-virtual {v6, p0}, Ltr/ufuk/lock/StreamPair;->matches([Ltr/ufuk/lock/StreamPair$Spec;)Z
++
++    move-result v8
++
++    if-eqz v8, :cond_2
++
++    .line 142
++    new-instance p0, Ltr/ufuk/lock/Orbit$Change;
++
++    invoke-direct {p0, v2}, Ltr/ufuk/lock/Orbit$Change;-><init>(Ltr/ufuk/lock/Orbit$Change-IA;)V
++
++    .line 143
++    iput-object v6, p0, Ltr/ufuk/lock/Orbit$Change;->pair:Ltr/ufuk/lock/StreamPair;
++
++    iput-boolean v1, p0, Ltr/ufuk/lock/Orbit$Change;->reuse:Z
++
++    .line 144
++    invoke-virtual {p1, v7, p0}, Ltr/ufuk/lock/CarbonBridge$Param;->setObjectExtra(Ljava/lang/String;Ljava/lang/Object;)V
++
++    return-void
++
++    :cond_2
++    if-eqz v6, :cond_3
++
++    .line 147
++    iget-object v6, p1, Ltr/ufuk/lock/CarbonBridge$Param;->thisObject:Ljava/lang/Object;
++
++    invoke-static {v6, v1}, Ltr/ufuk/lock/Orbit;->detach(Ljava/lang/Object;Z)V
++
++    :cond_3
++    if-nez p0, :cond_6
++
++    if-ne v3, v0, :cond_5
++
++    .line 150
++    sget-boolean p0, Ltr/ufuk/lock/Orbit;->failed:Z
++
++    if-eqz p0, :cond_4
++
++    const-string p0, "disabled after render errors"
++
++    goto :goto_1
++
++    :cond_4
++    const-string p0, "stock: no matching SDR pair"
++
++    :goto_1
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->note(Ljava/lang/String;)V
++
++    .line 151
++    invoke-static {}, Ltr/ufuk/lock/Orbit;->stockWarning()V
++
++    :cond_5
++    return-void
++
++    .line 155
++    :cond_6
++    iget-object v6, p1, Ltr/ufuk/lock/CarbonBridge$Param;->thisObject:Ljava/lang/Object;
++
++    const-string v8, "mConfiguredOutputs"
++
++    .line 156
++    invoke-static {v6, v8}, Ltr/ufuk/lock/CarbonBridge;->getObjectField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v6
++
++    check-cast v6, Landroid/util/SparseArray;
++
++    if-nez v6, :cond_7
++
++    return-void
++
++    .line 158
++    :cond_7
++    new-instance v8, Ltr/ufuk/lock/StreamPair;
++
++    invoke-direct {v8, p0, v6}, Ltr/ufuk/lock/StreamPair;-><init>([Ltr/ufuk/lock/StreamPair$Spec;Landroid/util/SparseArray;)V
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_1
++
++    .line 159
++    :try_start_2
++    sget-object p0, Ltr/ufuk/lock/Orbit;->apk:Ljava/lang/String;
++
++    invoke-virtual {v8, p0, v5}, Ltr/ufuk/lock/StreamPair;->open(Ljava/lang/String;Ljava/lang/String;)V
++
++    .line 160
++    invoke-virtual {v8, v4}, Ltr/ufuk/lock/StreamPair;->map(Ljava/util/List;)Ljava/util/List;
++
++    move-result-object p0
++
++    .line 161
++    new-instance v5, Ltr/ufuk/lock/Orbit$Change;
++
++    invoke-direct {v5, v2}, Ltr/ufuk/lock/Orbit$Change;-><init>(Ltr/ufuk/lock/Orbit$Change-IA;)V
++
++    .line 162
++    iput-object v8, v5, Ltr/ufuk/lock/Orbit$Change;->pair:Ltr/ufuk/lock/StreamPair;
++
++    iput-object v4, v5, Ltr/ufuk/lock/Orbit$Change;->original:Ljava/lang/Object;
++
++    .line 163
++    invoke-virtual {p1, v7, v5}, Ltr/ufuk/lock/CarbonBridge$Param;->setObjectExtra(Ljava/lang/String;Ljava/lang/Object;)V
++
++    .line 164
++    iget-object v2, p1, Ltr/ufuk/lock/CarbonBridge$Param;->args:[Ljava/lang/Object;
++
++    aput-object p0, v2, v1
++
++    .line 165
++    const-string p0, "both inputs ready"
++
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->note(Ljava/lang/String;)V
++    :try_end_2
++    .catchall {:try_start_2 .. :try_end_2} :catchall_0
++
++    goto :goto_3
++
++    :catchall_0
++    move-exception p0
++
++    move-object v2, v8
++
++    goto :goto_2
++
++    :catchall_1
++    move-exception p0
++
++    .line 167
++    :goto_2
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->error(Ljava/lang/Throwable;)Ljava/lang/String;
++
++    move-result-object p0
++
++    new-instance v4, Ljava/lang/StringBuilder;
++
++    const-string v5, "stock before configure "
++
++    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v4, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->note(Ljava/lang/String;)V
++
++    if-ne v3, v0, :cond_8
++
++    .line 168
++    invoke-static {}, Ltr/ufuk/lock/Orbit;->stockWarning()V
++
++    :cond_8
++    if-eqz v2, :cond_9
++
++    .line 169
++    invoke-virtual {v2}, Ltr/ufuk/lock/StreamPair;->close()V
++
++    .line 170
++    :cond_9
++    sget-object p0, Ltr/ufuk/lock/Orbit;->live:Ljava/util/Map;
++
++    iget-object v0, p1, Ltr/ufuk/lock/CarbonBridge$Param;->thisObject:Ljava/lang/Object;
++
++    invoke-interface {p0, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    if-eqz p0, :cond_a
++
++    iget-object p0, p1, Ltr/ufuk/lock/CarbonBridge$Param;->thisObject:Ljava/lang/Object;
++
++    invoke-static {p0, v1}, Ltr/ufuk/lock/Orbit;->detach(Ljava/lang/Object;Z)V
++
++    :cond_a
++    :goto_3
++    return-void
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/Pose.smali b/smali_classes8/tr/ufuk/lock/Pose.smali
+new file mode 100644
+index 0000000..b9793e2
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/Pose.smali
+@@ -0,0 +1,464 @@
++.class final Ltr/ufuk/lock/Pose;
++.super Ljava/lang/Object;
++.source "Pose.java"
++
++# interfaces
++.implements Landroid/hardware/SensorEventListener;
++
++
++# instance fields
++.field private final first:Ljava/util/concurrent/CountDownLatch;
++
++.field private manager:Landroid/hardware/SensorManager;
++
++.field private oldReference:D
++
++.field private reference:D
++
++.field private final rot:[F
++
++.field private final samples:Ltr/ufuk/lock/Horizon;
++
++.field private startTime:J
++
++.field private final worker:Landroid/os/HandlerThread;
++
++
++# direct methods
++.method constructor <init>()V
++    .locals 2
++
++    .line 12
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 13
++    new-instance v0, Ltr/ufuk/lock/Horizon;
++
++    invoke-direct {v0}, Ltr/ufuk/lock/Horizon;-><init>()V
++
++    iput-object v0, p0, Ltr/ufuk/lock/Pose;->samples:Ltr/ufuk/lock/Horizon;
++
++    const/16 v0, 0x9
++
++    .line 14
++    new-array v0, v0, [F
++
++    iput-object v0, p0, Ltr/ufuk/lock/Pose;->rot:[F
++
++    .line 15
++    new-instance v0, Landroid/os/HandlerThread;
++
++    const-string v1, "Ufuk-motion"
++
++    invoke-direct {v0, v1}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
++
++    iput-object v0, p0, Ltr/ufuk/lock/Pose;->worker:Landroid/os/HandlerThread;
++
++    .line 16
++    new-instance v0, Ljava/util/concurrent/CountDownLatch;
++
++    const/4 v1, 0x1
++
++    invoke-direct {v0, v1}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
++
++    iput-object v0, p0, Ltr/ufuk/lock/Pose;->first:Ljava/util/concurrent/CountDownLatch;
++
++    const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
++
++    .line 18
++    iput-wide v0, p0, Ltr/ufuk/lock/Pose;->reference:D
++
++    return-void
++.end method
++
++
++# virtual methods
++.method declared-synchronized correction(JZ)D
++    .locals 9
++
++    monitor-enter p0
++
++    .line 53
++    :try_start_0
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtimeNanos()J
++
++    move-result-wide v7
++
++    .line 54
++    invoke-static {}, Ljava/lang/System;->nanoTime()J
++
++    move-result-wide v5
++
++    move-wide v0, p1
++
++    move v2, p3
++
++    move-wide v3, v7
++
++    invoke-static/range {v0 .. v6}, Ltr/ufuk/lock/Horizon;->align(JZJJ)J
++
++    move-result-wide p1
++
++    .line 55
++    iget-object v0, p0, Ltr/ufuk/lock/Pose;->samples:Ltr/ufuk/lock/Horizon;
++
++    invoke-virtual {v0, v7, v8}, Ltr/ufuk/lock/Horizon;->ready(J)Z
++
++    move-result v0
++
++    if-nez v0, :cond_0
++
++    iget-wide v0, p0, Ltr/ufuk/lock/Pose;->reference:D
++
++    invoke-static {v0, v1}, Ljava/lang/Double;->isFinite(D)Z
++
++    move-result v0
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    if-nez v0, :cond_0
++
++    monitor-exit p0
++
++    const-wide/16 p0, 0x0
++
++    return-wide p0
++
++    .line 56
++    :cond_0
++    :try_start_1
++    iget-object v0, p0, Ltr/ufuk/lock/Pose;->samples:Ltr/ufuk/lock/Horizon;
++
++    invoke-virtual {v0, p1, p2}, Ltr/ufuk/lock/Horizon;->rollAt(J)D
++
++    move-result-wide v0
++
++    .line 57
++    iget-wide v2, p0, Ltr/ufuk/lock/Pose;->reference:D
++
++    invoke-static {v2, v3}, Ljava/lang/Double;->isFinite(D)Z
++
++    move-result v2
++
++    if-nez v2, :cond_1
++
++    invoke-static {v0, v1}, Ltr/ufuk/lock/Horizon;->base(D)D
++
++    move-result-wide v2
++
++    iput-wide v2, p0, Ltr/ufuk/lock/Pose;->reference:D
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_0
++
++    :cond_1
++    if-nez p3, :cond_2
++
++    .line 61
++    monitor-exit p0
++
++    return-wide v0
++
++    .line 62
++    :cond_2
++    :try_start_2
++    iget-wide v2, p0, Ltr/ufuk/lock/Pose;->startTime:J
++
++    cmp-long p1, p1, v2
++
++    if-gez p1, :cond_3
++
++    iget-wide p1, p0, Ltr/ufuk/lock/Pose;->oldReference:D
++
++    invoke-static {p1, p2}, Ljava/lang/Double;->isFinite(D)Z
++
++    move-result p1
++
++    if-eqz p1, :cond_3
++
++    iget-wide p1, p0, Ltr/ufuk/lock/Pose;->oldReference:D
++
++    goto :goto_0
++
++    :cond_3
++    iget-wide p1, p0, Ltr/ufuk/lock/Pose;->reference:D
++    :try_end_2
++    .catchall {:try_start_2 .. :try_end_2} :catchall_0
++
++    :goto_0
++    sub-double/2addr v0, p1
++
++    .line 63
++    monitor-exit p0
++
++    return-wide v0
++
++    :catchall_0
++    move-exception p1
++
++    monitor-exit p0
++
++    throw p1
++.end method
++
++.method public onAccuracyChanged(Landroid/hardware/Sensor;I)V
++    .locals 0
++
++    return-void
++.end method
++
++.method public declared-synchronized onSensorChanged(Landroid/hardware/SensorEvent;)V
++    .locals 5
++
++    monitor-enter p0
++
++    .line 35
++    :try_start_0
++    iget-object v0, p0, Ltr/ufuk/lock/Pose;->rot:[F
++
++    iget-object v1, p1, Landroid/hardware/SensorEvent;->values:[F
++
++    invoke-static {v0, v1}, Landroid/hardware/SensorManager;->getRotationMatrixFromVector([F[F)V
++
++    .line 36
++    iget-object v0, p0, Ltr/ufuk/lock/Pose;->samples:Ltr/ufuk/lock/Horizon;
++
++    iget-wide v1, p1, Landroid/hardware/SensorEvent;->timestamp:J
++
++    iget-object p1, p0, Ltr/ufuk/lock/Pose;->rot:[F
++
++    const/4 v3, 0x6
++
++    aget v3, p1, v3
++
++    const/4 v4, 0x7
++
++    aget p1, p1, v4
++
++    invoke-virtual {v0, v1, v2, v3, p1}, Ltr/ufuk/lock/Horizon;->add(JFF)V
++
++    .line 39
++    iget-object p1, p0, Ltr/ufuk/lock/Pose;->first:Ljava/util/concurrent/CountDownLatch;
++
++    invoke-virtual {p1}, Ljava/util/concurrent/CountDownLatch;->countDown()V
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    .line 40
++    monitor-exit p0
++
++    return-void
++
++    :catchall_0
++    move-exception p1
++
++    monitor-exit p0
++
++    throw p1
++.end method
++
++.method ready()Z
++    .locals 3
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/InterruptedException;
++        }
++    .end annotation
++
++    .line 31
++    iget-object p0, p0, Ltr/ufuk/lock/Pose;->first:Ljava/util/concurrent/CountDownLatch;
++
++    const-wide/16 v0, 0xdc
++
++    sget-object v2, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
++
++    invoke-virtual {p0, v0, v1, v2}, Ljava/util/concurrent/CountDownLatch;->await(JLjava/util/concurrent/TimeUnit;)Z
++
++    move-result p0
++
++    return p0
++.end method
++
++.method declared-synchronized recordStart()V
++    .locals 4
++
++    monitor-enter p0
++
++    .line 45
++    :try_start_0
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtimeNanos()J
++
++    move-result-wide v0
++
++    .line 46
++    iget-object v2, p0, Ltr/ufuk/lock/Pose;->samples:Ltr/ufuk/lock/Horizon;
++
++    invoke-virtual {v2, v0, v1}, Ltr/ufuk/lock/Horizon;->ready(J)Z
++
++    move-result v2
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    if-nez v2, :cond_0
++
++    monitor-exit p0
++
++    return-void
++
++    .line 47
++    :cond_0
++    :try_start_1
++    iget-wide v2, p0, Ltr/ufuk/lock/Pose;->reference:D
++
++    iput-wide v2, p0, Ltr/ufuk/lock/Pose;->oldReference:D
++
++    .line 48
++    iget-object v2, p0, Ltr/ufuk/lock/Pose;->samples:Ltr/ufuk/lock/Horizon;
++
++    invoke-virtual {v2, v0, v1}, Ltr/ufuk/lock/Horizon;->rollAt(J)D
++
++    move-result-wide v2
++
++    invoke-static {v2, v3}, Ltr/ufuk/lock/Horizon;->base(D)D
++
++    move-result-wide v2
++
++    iput-wide v2, p0, Ltr/ufuk/lock/Pose;->reference:D
++
++    .line 49
++    iput-wide v0, p0, Ltr/ufuk/lock/Pose;->startTime:J
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_0
++
++    .line 50
++    monitor-exit p0
++
++    return-void
++
++    :catchall_0
++    move-exception v0
++
++    monitor-exit p0
++
++    throw v0
++.end method
++
++.method start(Landroid/content/Context;)V
++    .locals 6
++
++    .line 23
++    const-class v0, Landroid/hardware/SensorManager;
++
++    invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
++
++    move-result-object p1
++
++    check-cast p1, Landroid/hardware/SensorManager;
++
++    iput-object p1, p0, Ltr/ufuk/lock/Pose;->manager:Landroid/hardware/SensorManager;
++
++    const/16 v0, 0xf
++
++    .line 24
++    invoke-virtual {p1, v0}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
++
++    move-result-object p1
++
++    if-nez p1, :cond_0
++
++    .line 25
++    iget-object p1, p0, Ltr/ufuk/lock/Pose;->manager:Landroid/hardware/SensorManager;
++
++    const/16 v0, 0xb
++
++    invoke-virtual {p1, v0}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
++
++    move-result-object p1
++
++    :cond_0
++    move-object v2, p1
++
++    if-eqz v2, :cond_2
++
++    .line 27
++    iget-object p1, p0, Ltr/ufuk/lock/Pose;->worker:Landroid/os/HandlerThread;
++
++    invoke-virtual {p1}, Landroid/os/HandlerThread;->start()V
++
++    .line 28
++    iget-object v0, p0, Ltr/ufuk/lock/Pose;->manager:Landroid/hardware/SensorManager;
++
++    new-instance v5, Landroid/os/Handler;
++
++    iget-object p1, p0, Ltr/ufuk/lock/Pose;->worker:Landroid/os/HandlerThread;
++
++    invoke-virtual {p1}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
++
++    move-result-object p1
++
++    invoke-direct {v5, p1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
++
++    const/16 v3, 0x1388
++
++    const/4 v4, 0x0
++
++    move-object v1, p0
++
++    invoke-virtual/range {v0 .. v5}, Landroid/hardware/SensorManager;->registerListener(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;IILandroid/os/Handler;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_1
++
++    return-void
++
++    .line 29
++    :cond_1
++    new-instance p0, Ljava/lang/IllegalStateException;
++
++    const-string p1, "motion listener"
++
++    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++
++    .line 26
++    :cond_2
++    new-instance p0, Ljava/lang/IllegalStateException;
++
++    const-string p1, "missing rotation sensor"
++
++    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++.end method
++
++.method stop()V
++    .locals 1
++
++    .line 66
++    :try_start_0
++    iget-object v0, p0, Ltr/ufuk/lock/Pose;->manager:Landroid/hardware/SensorManager;
++
++    if-eqz v0, :cond_0
++
++    invoke-virtual {v0, p0}, Landroid/hardware/SensorManager;->unregisterListener(Landroid/hardware/SensorEventListener;)V
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    .line 67
++    :cond_0
++    iget-object p0, p0, Ltr/ufuk/lock/Pose;->worker:Landroid/os/HandlerThread;
++
++    invoke-virtual {p0}, Landroid/os/HandlerThread;->quitSafely()Z
++
++    return-void
++
++    :catchall_0
++    move-exception v0
++
++    iget-object p0, p0, Ltr/ufuk/lock/Pose;->worker:Landroid/os/HandlerThread;
++
++    invoke-virtual {p0}, Landroid/os/HandlerThread;->quitSafely()Z
++
++    throw v0
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/PreviewLayout$$ExternalSyntheticLambda0.smali b/smali_classes8/tr/ufuk/lock/PreviewLayout$$ExternalSyntheticLambda0.smali
+new file mode 100644
+index 0000000..3bd45e5
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/PreviewLayout$$ExternalSyntheticLambda0.smali
+@@ -0,0 +1,28 @@
++.class public final synthetic Ltr/ufuk/lock/PreviewLayout$$ExternalSyntheticLambda0;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/view/View$OnLayoutChangeListener;
++
++
++# direct methods
++.method public synthetic constructor <init>()V
++    .locals 0
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onLayoutChange(Landroid/view/View;IIIIIIII)V
++    .locals 0
++
++    .line 0
++    invoke-static/range {p1 .. p9}, Ltr/ufuk/lock/PreviewLayout;->lambda$static$0(Landroid/view/View;IIIIIIII)V
++
++    return-void
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/PreviewLayout$1.smali b/smali_classes8/tr/ufuk/lock/PreviewLayout$1.smali
+new file mode 100644
+index 0000000..b81ed44
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/PreviewLayout$1.smali
+@@ -0,0 +1,84 @@
++.class Ltr/ufuk/lock/PreviewLayout$1;
++.super Ljava/lang/Object;
++.source "PreviewLayout.java"
++
++# interfaces
++.implements Landroid/view/View$OnAttachStateChangeListener;
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Ltr/ufuk/lock/PreviewLayout;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x0
++    name = null
++.end annotation
++
++
++# direct methods
++.method constructor <init>()V
++    .locals 0
++
++    .line 28
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public onViewAttachedToWindow(Landroid/view/View;)V
++    .locals 0
++
++    return-void
++.end method
++
++.method public onViewDetachedFromWindow(Landroid/view/View;)V
++    .locals 1
++
++    .line 31
++    invoke-static {}, Ltr/ufuk/lock/PreviewLayout;->-$$Nest$sfgetLAYOUT()Landroid/view/View$OnLayoutChangeListener;
++
++    move-result-object v0
++
++    invoke-virtual {p1, v0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
++
++    .line 32
++    invoke-virtual {p1, p0}, Landroid/view/View;->removeOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
++
++    .line 33
++    invoke-static {}, Ltr/ufuk/lock/PreviewLayout;->-$$Nest$sfgetvisible()Ltr/ufuk/lock/PreviewLayout$Bounds;
++
++    move-result-object p0
++
++    if-eqz p0, :cond_0
++
++    .line 34
++    iget-object p0, p0, Ltr/ufuk/lock/PreviewLayout$Bounds;->surface:Ljava/lang/ref/WeakReference;
++
++    invoke-virtual {p0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
++
++    move-result-object p0
++
++    check-cast p1, Landroid/view/SurfaceView;
++
++    invoke-virtual {p1}, Landroid/view/SurfaceView;->getHolder()Landroid/view/SurfaceHolder;
++
++    move-result-object p1
++
++    invoke-interface {p1}, Landroid/view/SurfaceHolder;->getSurface()Landroid/view/Surface;
++
++    move-result-object p1
++
++    if-ne p0, p1, :cond_0
++
++    const/4 p0, 0x0
++
++    .line 35
++    invoke-static {p0}, Ltr/ufuk/lock/PreviewLayout;->-$$Nest$sfputvisible(Ltr/ufuk/lock/PreviewLayout$Bounds;)V
++
++    :cond_0
++    return-void
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/PreviewLayout$Bounds.smali b/smali_classes8/tr/ufuk/lock/PreviewLayout$Bounds.smali
+new file mode 100644
+index 0000000..1ea758d
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/PreviewLayout$Bounds.smali
+@@ -0,0 +1,52 @@
++.class final Ltr/ufuk/lock/PreviewLayout$Bounds;
++.super Ljava/lang/Object;
++.source "PreviewLayout.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Ltr/ufuk/lock/PreviewLayout;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x1a
++    name = "Bounds"
++.end annotation
++
++
++# instance fields
++.field final height:I
++
++.field final surface:Ljava/lang/ref/WeakReference;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/lang/ref/WeakReference<",
++            "Landroid/view/Surface;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++.field final width:I
++
++
++# direct methods
++.method constructor <init>(Landroid/view/Surface;II)V
++    .locals 1
++
++    .line 20
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 21
++    new-instance v0, Ljava/lang/ref/WeakReference;
++
++    invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
++
++    iput-object v0, p0, Ltr/ufuk/lock/PreviewLayout$Bounds;->surface:Ljava/lang/ref/WeakReference;
++
++    iput p2, p0, Ltr/ufuk/lock/PreviewLayout$Bounds;->width:I
++
++    iput p3, p0, Ltr/ufuk/lock/PreviewLayout$Bounds;->height:I
++
++    return-void
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/PreviewLayout.smali b/smali_classes8/tr/ufuk/lock/PreviewLayout.smali
+new file mode 100644
+index 0000000..e111f4b
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/PreviewLayout.smali
+@@ -0,0 +1,406 @@
++.class final Ltr/ufuk/lock/PreviewLayout;
++.super Ljava/lang/Object;
++.source "PreviewLayout.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/MemberClasses;
++    value = {
++        Ltr/ufuk/lock/PreviewLayout$Bounds;
++    }
++.end annotation
++
++
++# static fields
++.field private static final LAYOUT:Landroid/view/View$OnLayoutChangeListener;
++
++.field private static final LIFE:Landroid/view/View$OnAttachStateChangeListener;
++
++.field private static volatile visible:Ltr/ufuk/lock/PreviewLayout$Bounds;
++
++
++# instance fields
++.field private display:Landroid/view/Display;
++
++.field height:I
++
++.field private last:Ltr/ufuk/lock/PreviewLayout$Bounds;
++
++.field private final original:Landroid/view/Surface;
++
++.field private polls:I
++
++.field private reported:Z
++
++.field width:I
++
++
++# direct methods
++.method static bridge synthetic -$$Nest$sfgetLAYOUT()Landroid/view/View$OnLayoutChangeListener;
++    .locals 1
++
++    sget-object v0, Ltr/ufuk/lock/PreviewLayout;->LAYOUT:Landroid/view/View$OnLayoutChangeListener;
++
++    return-object v0
++.end method
++
++.method static bridge synthetic -$$Nest$sfgetLIFE()Landroid/view/View$OnAttachStateChangeListener;
++    .locals 1
++
++    sget-object v0, Ltr/ufuk/lock/PreviewLayout;->LIFE:Landroid/view/View$OnAttachStateChangeListener;
++
++    return-object v0
++.end method
++
++.method static bridge synthetic -$$Nest$sfgetvisible()Ltr/ufuk/lock/PreviewLayout$Bounds;
++    .locals 1
++
++    sget-object v0, Ltr/ufuk/lock/PreviewLayout;->visible:Ltr/ufuk/lock/PreviewLayout$Bounds;
++
++    return-object v0
++.end method
++
++.method static bridge synthetic -$$Nest$sfputvisible(Ltr/ufuk/lock/PreviewLayout$Bounds;)V
++    .locals 0
++
++    sput-object p0, Ltr/ufuk/lock/PreviewLayout;->visible:Ltr/ufuk/lock/PreviewLayout$Bounds;
++
++    return-void
++.end method
++
++.method static bridge synthetic -$$Nest$smcapture(Landroid/view/SurfaceView;)V
++    .locals 0
++
++    invoke-static {p0}, Ltr/ufuk/lock/PreviewLayout;->capture(Landroid/view/SurfaceView;)V
++
++    return-void
++.end method
++
++.method static constructor <clinit>()V
++    .locals 1
++
++    .line 25
++    new-instance v0, Ltr/ufuk/lock/PreviewLayout$$ExternalSyntheticLambda0;
++
++    invoke-direct {v0}, Ltr/ufuk/lock/PreviewLayout$$ExternalSyntheticLambda0;-><init>()V
++
++    sput-object v0, Ltr/ufuk/lock/PreviewLayout;->LAYOUT:Landroid/view/View$OnLayoutChangeListener;
++
++    .line 27
++    new-instance v0, Ltr/ufuk/lock/PreviewLayout$1;
++
++    invoke-direct {v0}, Ltr/ufuk/lock/PreviewLayout$1;-><init>()V
++
++    sput-object v0, Ltr/ufuk/lock/PreviewLayout;->LIFE:Landroid/view/View$OnAttachStateChangeListener;
++
++    return-void
++.end method
++
++.method constructor <init>(Landroid/view/Surface;)V
++    .locals 1
++
++    .line 71
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    const/16 v0, 0x9
++
++    .line 68
++    iput v0, p0, Ltr/ufuk/lock/PreviewLayout;->width:I
++
++    const/16 v0, 0x10
++
++    iput v0, p0, Ltr/ufuk/lock/PreviewLayout;->height:I
++
++    .line 72
++    iput-object p1, p0, Ltr/ufuk/lock/PreviewLayout;->original:Landroid/view/Surface;
++
++    .line 74
++    :try_start_0
++    invoke-static {}, Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application;
++
++    move-result-object p1
++
++    const-class v0, Landroid/hardware/display/DisplayManager;
++
++    .line 75
++    invoke-virtual {p1, v0}, Landroid/app/Application;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
++
++    move-result-object p1
++
++    check-cast p1, Landroid/hardware/display/DisplayManager;
++
++    const/4 v0, 0x0
++
++    invoke-virtual {p1, v0}, Landroid/hardware/display/DisplayManager;->getDisplay(I)Landroid/view/Display;
++
++    move-result-object p1
++
++    iput-object p1, p0, Ltr/ufuk/lock/PreviewLayout;->display:Landroid/view/Display;
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    :catchall_0
++    return-void
++.end method
++
++.method private static capture(Landroid/view/SurfaceView;)V
++    .locals 3
++
++    .line 40
++    :try_start_0
++    invoke-virtual {p0}, Landroid/view/SurfaceView;->getHolder()Landroid/view/SurfaceHolder;
++
++    move-result-object v0
++
++    invoke-interface {v0}, Landroid/view/SurfaceHolder;->getSurface()Landroid/view/Surface;
++
++    move-result-object v0
++
++    .line 41
++    invoke-virtual {p0}, Landroid/view/SurfaceView;->getWidth()I
++
++    move-result v1
++
++    invoke-virtual {p0}, Landroid/view/SurfaceView;->getHeight()I
++
++    move-result p0
++
++    if-eqz v0, :cond_0
++
++    if-lez v1, :cond_0
++
++    if-lez p0, :cond_0
++
++    .line 42
++    new-instance v2, Ltr/ufuk/lock/PreviewLayout$Bounds;
++
++    invoke-direct {v2, v0, v1, p0}, Ltr/ufuk/lock/PreviewLayout$Bounds;-><init>(Landroid/view/Surface;II)V
++
++    sput-object v2, Ltr/ufuk/lock/PreviewLayout;->visible:Ltr/ufuk/lock/PreviewLayout$Bounds;
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    :catchall_0
++    :cond_0
++    return-void
++.end method
++
++.method static install()V
++    .locals 0
++
++    return-void
++.end method
++
++.method static synthetic lambda$static$0(Landroid/view/View;IIIIIIII)V
++    .locals 0
++
++    .line 26
++    check-cast p0, Landroid/view/SurfaceView;
++
++    invoke-static {p0}, Ltr/ufuk/lock/PreviewLayout;->capture(Landroid/view/SurfaceView;)V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method refresh()Z
++    .locals 7
++
++    .line 81
++    sget-object v0, Ltr/ufuk/lock/PreviewLayout;->visible:Ltr/ufuk/lock/PreviewLayout$Bounds;
++
++    const/4 v1, 0x1
++
++    const/4 v2, 0x0
++
++    if-eqz v0, :cond_0
++
++    .line 83
++    iget-object v3, v0, Ltr/ufuk/lock/PreviewLayout$Bounds;->surface:Ljava/lang/ref/WeakReference;
++
++    invoke-virtual {v3}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
++
++    move-result-object v3
++
++    iget-object v4, p0, Ltr/ufuk/lock/PreviewLayout;->original:Landroid/view/Surface;
++
++    if-ne v3, v4, :cond_0
++
++    iget v3, v0, Ltr/ufuk/lock/PreviewLayout$Bounds;->width:I
++
++    iget v4, v0, Ltr/ufuk/lock/PreviewLayout$Bounds;->height:I
++
++    invoke-static {v3, v4}, Ltr/ufuk/lock/Horizon;->usable(II)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_0
++
++    move v3, v1
++
++    goto :goto_0
++
++    :cond_0
++    move v3, v2
++
++    :goto_0
++    if-eqz v3, :cond_2
++
++    .line 85
++    iget-object v4, p0, Ltr/ufuk/lock/PreviewLayout;->last:Ltr/ufuk/lock/PreviewLayout$Bounds;
++
++    if-ne v0, v4, :cond_1
++
++    return v2
++
++    .line 86
++    :cond_1
++    iput-object v0, p0, Ltr/ufuk/lock/PreviewLayout;->last:Ltr/ufuk/lock/PreviewLayout$Bounds;
++
++    iget v4, v0, Ltr/ufuk/lock/PreviewLayout$Bounds;->width:I
++
++    iget v0, v0, Ltr/ufuk/lock/PreviewLayout$Bounds;->height:I
++
++    goto :goto_4
++
++    .line 88
++    :cond_2
++    iget-object v0, p0, Ltr/ufuk/lock/PreviewLayout;->last:Ltr/ufuk/lock/PreviewLayout$Bounds;
++
++    if-nez v0, :cond_3
++
++    iget v0, p0, Ltr/ufuk/lock/PreviewLayout;->polls:I
++
++    add-int/lit8 v4, v0, 0x1
++
++    iput v4, p0, Ltr/ufuk/lock/PreviewLayout;->polls:I
++
++    and-int/lit8 v0, v0, 0x3
++
++    if-eqz v0, :cond_3
++
++    return v2
++
++    :cond_3
++    const/4 v0, 0x0
++
++    .line 89
++    iput-object v0, p0, Ltr/ufuk/lock/PreviewLayout;->last:Ltr/ufuk/lock/PreviewLayout$Bounds;
++
++    .line 90
++    iget-object v0, p0, Ltr/ufuk/lock/PreviewLayout;->display:Landroid/view/Display;
++
++    if-nez v0, :cond_4
++
++    return v2
++
++    .line 92
++    :cond_4
++    :try_start_0
++    invoke-virtual {v0}, Landroid/view/Display;->getRotation()I
++
++    move-result v0
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    and-int/2addr v0, v1
++
++    if-eqz v0, :cond_5
++
++    move v0, v1
++
++    goto :goto_1
++
++    :cond_5
++    move v0, v2
++
++    :goto_1
++    const/16 v4, 0x10
++
++    const/16 v5, 0x9
++
++    if-eqz v0, :cond_6
++
++    move v6, v4
++
++    goto :goto_2
++
++    :cond_6
++    move v6, v5
++
++    :goto_2
++    if-eqz v0, :cond_7
++
++    move v0, v5
++
++    goto :goto_3
++
++    :cond_7
++    move v0, v4
++
++    :goto_3
++    move v4, v6
++
++    .line 96
++    :goto_4
++    iget-boolean v5, p0, Ltr/ufuk/lock/PreviewLayout;->reported:Z
++
++    if-eqz v5, :cond_8
++
++    iget v5, p0, Ltr/ufuk/lock/PreviewLayout;->width:I
++
++    if-ne v5, v4, :cond_8
++
++    iget v5, p0, Ltr/ufuk/lock/PreviewLayout;->height:I
++
++    if-ne v5, v0, :cond_8
++
++    return v2
++
++    .line 97
++    :cond_8
++    iput v4, p0, Ltr/ufuk/lock/PreviewLayout;->width:I
++
++    iput v0, p0, Ltr/ufuk/lock/PreviewLayout;->height:I
++
++    iput-boolean v1, p0, Ltr/ufuk/lock/PreviewLayout;->reported:Z
++
++    if-eqz v3, :cond_9
++
++    .line 98
++    const-string p0, " view"
++
++    goto :goto_5
++
++    :cond_9
++    const-string p0, " display"
++
++    :goto_5
++    new-instance v2, Ljava/lang/StringBuilder;
++
++    const-string v3, "preview aspect "
++
++    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    const-string v3, "x"
++
++    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->note(Ljava/lang/String;)V
++
++    return v1
++
++    :catchall_0
++    return v2
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/Renderer$$ExternalSyntheticLambda0.smali b/smali_classes8/tr/ufuk/lock/Renderer$$ExternalSyntheticLambda0.smali
+new file mode 100644
+index 0000000..26d33d4
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/Renderer$$ExternalSyntheticLambda0.smali
+@@ -0,0 +1,36 @@
++.class public final synthetic Ltr/ufuk/lock/Renderer$$ExternalSyntheticLambda0;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# instance fields
++.field public final synthetic f$0:Ltr/ufuk/lock/Renderer;
++
++
++# direct methods
++.method public synthetic constructor <init>(Ltr/ufuk/lock/Renderer;)V
++    .locals 0
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Ltr/ufuk/lock/Renderer$$ExternalSyntheticLambda0;->f$0:Ltr/ufuk/lock/Renderer;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .locals 0
++
++    .line 0
++    iget-object p0, p0, Ltr/ufuk/lock/Renderer$$ExternalSyntheticLambda0;->f$0:Ltr/ufuk/lock/Renderer;
++
++    invoke-virtual {p0}, Ltr/ufuk/lock/Renderer;->lambda$start$0$tr-ufuk-lock-Renderer()V
++
++    return-void
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/Renderer$$ExternalSyntheticLambda1.smali b/smali_classes8/tr/ufuk/lock/Renderer$$ExternalSyntheticLambda1.smali
+new file mode 100644
+index 0000000..c0924cb
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/Renderer$$ExternalSyntheticLambda1.smali
+@@ -0,0 +1,36 @@
++.class public final synthetic Ltr/ufuk/lock/Renderer$$ExternalSyntheticLambda1;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# instance fields
++.field public final synthetic f$0:Ltr/ufuk/lock/Renderer;
++
++
++# direct methods
++.method public synthetic constructor <init>(Ltr/ufuk/lock/Renderer;)V
++    .locals 0
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Ltr/ufuk/lock/Renderer$$ExternalSyntheticLambda1;->f$0:Ltr/ufuk/lock/Renderer;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .locals 0
++
++    .line 0
++    iget-object p0, p0, Ltr/ufuk/lock/Renderer$$ExternalSyntheticLambda1;->f$0:Ltr/ufuk/lock/Renderer;
++
++    invoke-virtual {p0}, Ltr/ufuk/lock/Renderer;->lambda$finish$1$tr-ufuk-lock-Renderer()V
++
++    return-void
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/Renderer.smali b/smali_classes8/tr/ufuk/lock/Renderer.smali
+new file mode 100644
+index 0000000..c04b0b4
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/Renderer.smali
+@@ -0,0 +1,1951 @@
++.class final Ltr/ufuk/lock/Renderer;
++.super Ljava/lang/Object;
++.source "Renderer.java"
++
++# interfaces
++.implements Landroid/media/ImageReader$OnImageAvailableListener;
++
++
++# static fields
++.field private static final FRAG:Ljava/lang/String; = "#extension GL_OES_EGL_image_external : require\nprecision highp float; uniform samplerExternalOES source; varying highp vec2 uv;\nvoid main(){gl_FragColor=texture2D(source,uv);}"
++
++.field private static final VERT:Ljava/lang/String; = "attribute vec2 pos; uniform mat2 uvMap; varying highp vec2 uv;\nvoid main(){gl_Position=vec4(pos,0.,1.); uv=vec2(.5)+uvMap*pos; uv.y=1.-uv.y;}"
++
++.field private static final WAIT:Ljava/time/Duration;
++
++.field private static loaded:Z
++
++
++# instance fields
++.field private final bufferSize:[I
++
++.field private context:Landroid/opengl/EGLContext;
++
++.field private display:Landroid/opengl/EGLDisplay;
++
++.field private errors:I
++
++.field private failure:Ljava/lang/Throwable;
++
++.field private handler:Landroid/os/Handler;
++
++.field final height:I
++
++.field private initialized:Z
++
++.field private lastNs:J
++
++.field private layout:Ltr/ufuk/lock/PreviewLayout;
++
++.field private mapLoc:I
++
++.field final name:Ljava/lang/String;
++
++.field final original:Landroid/view/Surface;
++
++.field private final pose:Ltr/ufuk/lock/Pose;
++
++.field private final prepared:Ljava/util/concurrent/CountDownLatch;
++
++.field private final quad:Ljava/nio/FloatBuffer;
++
++.field private reader:Landroid/media/ImageReader;
++
++.field private final released:Ljava/util/concurrent/CountDownLatch;
++
++.field private volatile stopping:Z
++
++.field private total:I
++
++.field private final uv:[F
++
++.field final video:Z
++
++.field private viewportH:I
++
++.field private viewportW:I
++
++.field final width:I
++
++.field private window:Landroid/opengl/EGLSurface;
++
++.field private final worker:Landroid/os/HandlerThread;
++
++
++# direct methods
++.method static constructor <clinit>()V
++    .locals 2
++
++    const-wide/16 v0, 0x23
++
++    .line 69
++    invoke-static {v0, v1}, Ljava/time/Duration;->ofMillis(J)Ljava/time/Duration;
++
++    move-result-object v0
++
++    sput-object v0, Ltr/ufuk/lock/Renderer;->WAIT:Ljava/time/Duration;
++
++    return-void
++.end method
++
++.method constructor <init>(Ltr/ufuk/lock/Pose;Landroid/view/Surface;IIZ)V
++    .locals 2
++
++    .line 71
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 51
++    new-instance v0, Ljava/util/concurrent/CountDownLatch;
++
++    const/4 v1, 0x1
++
++    invoke-direct {v0, v1}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
++
++    iput-object v0, p0, Ltr/ufuk/lock/Renderer;->prepared:Ljava/util/concurrent/CountDownLatch;
++
++    .line 52
++    new-instance v0, Ljava/util/concurrent/CountDownLatch;
++
++    invoke-direct {v0, v1}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
++
++    iput-object v0, p0, Ltr/ufuk/lock/Renderer;->released:Ljava/util/concurrent/CountDownLatch;
++
++    const/16 v0, 0x20
++
++    .line 56
++    invoke-static {v0}, Ljava/nio/ByteBuffer;->allocateDirect(I)Ljava/nio/ByteBuffer;
++
++    move-result-object v0
++
++    invoke-static {}, Ljava/nio/ByteOrder;->nativeOrder()Ljava/nio/ByteOrder;
++
++    move-result-object v1
++
++    invoke-virtual {v0, v1}, Ljava/nio/ByteBuffer;->order(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
++
++    move-result-object v0
++
++    .line 57
++    invoke-virtual {v0}, Ljava/nio/ByteBuffer;->asFloatBuffer()Ljava/nio/FloatBuffer;
++
++    move-result-object v0
++
++    const/16 v1, 0x8
++
++    new-array v1, v1, [F
++
++    fill-array-data v1, :array_0
++
++    invoke-virtual {v0, v1}, Ljava/nio/FloatBuffer;->put([F)Ljava/nio/FloatBuffer;
++
++    move-result-object v0
++
++    iput-object v0, p0, Ltr/ufuk/lock/Renderer;->quad:Ljava/nio/FloatBuffer;
++
++    const/4 v0, 0x4
++
++    .line 58
++    new-array v0, v0, [F
++
++    iput-object v0, p0, Ltr/ufuk/lock/Renderer;->uv:[F
++
++    const/4 v0, 0x2
++
++    .line 60
++    new-array v0, v0, [I
++
++    iput-object v0, p0, Ltr/ufuk/lock/Renderer;->bufferSize:[I
++
++    .line 63
++    sget-object v0, Landroid/opengl/EGL14;->EGL_NO_DISPLAY:Landroid/opengl/EGLDisplay;
++
++    iput-object v0, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    .line 64
++    sget-object v0, Landroid/opengl/EGL14;->EGL_NO_CONTEXT:Landroid/opengl/EGLContext;
++
++    iput-object v0, p0, Ltr/ufuk/lock/Renderer;->context:Landroid/opengl/EGLContext;
++
++    .line 65
++    sget-object v0, Landroid/opengl/EGL14;->EGL_NO_SURFACE:Landroid/opengl/EGLSurface;
++
++    iput-object v0, p0, Ltr/ufuk/lock/Renderer;->window:Landroid/opengl/EGLSurface;
++
++    .line 72
++    iput-boolean p5, p0, Ltr/ufuk/lock/Renderer;->video:Z
++
++    iput-object p2, p0, Ltr/ufuk/lock/Renderer;->original:Landroid/view/Surface;
++
++    iput p3, p0, Ltr/ufuk/lock/Renderer;->width:I
++
++    iput p4, p0, Ltr/ufuk/lock/Renderer;->height:I
++
++    iput-object p1, p0, Ltr/ufuk/lock/Renderer;->pose:Ltr/ufuk/lock/Pose;
++
++    if-eqz p5, :cond_0
++
++    .line 73
++    const-string p1, "record"
++
++    goto :goto_0
++
++    :cond_0
++    const-string p1, "preview"
++
++    :goto_0
++    iput-object p1, p0, Ltr/ufuk/lock/Renderer;->name:Ljava/lang/String;
++
++    .line 74
++    new-instance p2, Landroid/os/HandlerThread;
++
++    new-instance p3, Ljava/lang/StringBuilder;
++
++    const-string p4, "Ufuk-"
++
++    invoke-direct {p3, p4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {p3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {p3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    const/4 p3, -0x4
++
++    invoke-direct {p2, p1, p3}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;I)V
++
++    iput-object p2, p0, Ltr/ufuk/lock/Renderer;->worker:Landroid/os/HandlerThread;
++
++    return-void
++
++    nop
++
++    :array_0
++    .array-data 4
++        -0x40800000    # -1.0f
++        -0x40800000    # -1.0f
++        0x3f800000    # 1.0f
++        -0x40800000    # -1.0f
++        -0x40800000    # -1.0f
++        0x3f800000    # 1.0f
++        0x3f800000    # 1.0f
++        0x3f800000    # 1.0f
++    .end array-data
++.end method
++
++.method private check(ZLjava/lang/String;)V
++    .locals 1
++
++    if-eqz p1, :cond_0
++
++    return-void
++
++    .line 99
++    :cond_0
++    new-instance p0, Ljava/lang/IllegalStateException;
++
++    invoke-static {}, Landroid/opengl/EGL14;->eglGetError()I
++
++    move-result p1
++
++    invoke-static {p1}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
++
++    move-result-object p1
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string p2, " EGL "
++
++    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++.end method
++
++.method private static compile(ILjava/lang/String;)I
++    .locals 3
++
++    .line 102
++    invoke-static {p0}, Landroid/opengl/GLES20;->glCreateShader(I)I
++
++    move-result v0
++
++    .line 103
++    invoke-static {v0, p1}, Landroid/opengl/GLES20;->glShaderSource(ILjava/lang/String;)V
++
++    .line 104
++    invoke-static {v0}, Landroid/opengl/GLES20;->glCompileShader(I)V
++
++    const/4 p1, 0x1
++
++    .line 105
++    new-array p1, p1, [I
++
++    const v1, 0x8b81
++
++    const/4 v2, 0x0
++
++    .line 106
++    invoke-static {v0, v1, p1, v2}, Landroid/opengl/GLES20;->glGetShaderiv(II[II)V
++
++    .line 107
++    aget p1, p1, v2
++
++    if-eqz p1, :cond_0
++
++    return v0
++
++    :cond_0
++    new-instance p1, Ljava/lang/IllegalStateException;
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    const-string v1, "shader "
++
++    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-direct {p1, p0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p1
++.end method
++
++.method private static native importFrame(Landroid/hardware/HardwareBuffer;)I
++.end method
++
++.method private init()V
++    .locals 13
++
++    const/4 v0, 0x0
++
++    .line 111
++    invoke-static {v0}, Landroid/opengl/EGL14;->eglGetDisplay(I)Landroid/opengl/EGLDisplay;
++
++    move-result-object v1
++
++    iput-object v1, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    .line 112
++    sget-object v2, Landroid/opengl/EGL14;->EGL_NO_DISPLAY:Landroid/opengl/EGLDisplay;
++
++    const/4 v3, 0x1
++
++    if-eq v1, v2, :cond_0
++
++    move v1, v3
++
++    goto :goto_0
++
++    :cond_0
++    move v1, v0
++
++    :goto_0
++    const-string v2, "display"
++
++    invoke-direct {p0, v1, v2}, Ltr/ufuk/lock/Renderer;->check(ZLjava/lang/String;)V
++
++    const/4 v1, 0x2
++
++    .line 113
++    new-array v2, v1, [I
++
++    .line 114
++    iget-object v4, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    invoke-static {v4, v2, v0, v2, v3}, Landroid/opengl/EGL14;->eglInitialize(Landroid/opengl/EGLDisplay;[II[II)Z
++
++    move-result v4
++
++    iput-boolean v4, p0, Ltr/ufuk/lock/Renderer;->initialized:Z
++
++    .line 115
++    const-string v5, "initialize"
++
++    invoke-direct {p0, v4, v5}, Ltr/ufuk/lock/Renderer;->check(ZLjava/lang/String;)V
++
++    const/16 v4, 0xf
++
++    .line 116
++    new-array v5, v4, [I
++
++    fill-array-data v5, :array_0
++
++    .line 119
++    new-array v12, v3, [Landroid/opengl/EGLConfig;
++
++    .line 120
++    iget-object v4, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    const/4 v9, 0x1
++
++    const/4 v11, 0x0
++
++    const/4 v6, 0x0
++
++    const/4 v8, 0x0
++
++    move-object v7, v12
++
++    move-object v10, v2
++
++    invoke-static/range {v4 .. v11}, Landroid/opengl/EGL14;->eglChooseConfig(Landroid/opengl/EGLDisplay;[II[Landroid/opengl/EGLConfig;II[II)Z
++
++    move-result v4
++
++    if-eqz v4, :cond_1
++
++    aget v4, v2, v0
++
++    if-lez v4, :cond_1
++
++    move v4, v3
++
++    goto :goto_1
++
++    :cond_1
++    move v4, v0
++
++    :goto_1
++    const-string v5, "config"
++
++    invoke-direct {p0, v4, v5}, Ltr/ufuk/lock/Renderer;->check(ZLjava/lang/String;)V
++
++    .line 121
++    iget-object v4, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    aget-object v5, v12, v0
++
++    sget-object v6, Landroid/opengl/EGL14;->EGL_NO_CONTEXT:Landroid/opengl/EGLContext;
++
++    const/16 v7, 0x3098
++
++    const/16 v8, 0x3038
++
++    filled-new-array {v7, v1, v8}, [I
++
++    move-result-object v1
++
++    invoke-static {v4, v5, v6, v1, v0}, Landroid/opengl/EGL14;->eglCreateContext(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLConfig;Landroid/opengl/EGLContext;[II)Landroid/opengl/EGLContext;
++
++    move-result-object v1
++
++    iput-object v1, p0, Ltr/ufuk/lock/Renderer;->context:Landroid/opengl/EGLContext;
++
++    .line 122
++    sget-object v4, Landroid/opengl/EGL14;->EGL_NO_CONTEXT:Landroid/opengl/EGLContext;
++
++    if-eq v1, v4, :cond_2
++
++    move v1, v3
++
++    goto :goto_2
++
++    :cond_2
++    move v1, v0
++
++    :goto_2
++    const-string v4, "context"
++
++    invoke-direct {p0, v1, v4}, Ltr/ufuk/lock/Renderer;->check(ZLjava/lang/String;)V
++
++    .line 123
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    aget-object v4, v12, v0
++
++    iget-object v5, p0, Ltr/ufuk/lock/Renderer;->original:Landroid/view/Surface;
++
++    filled-new-array {v8}, [I
++
++    move-result-object v6
++
++    invoke-static {v1, v4, v5, v6, v0}, Landroid/opengl/EGL14;->eglCreateWindowSurface(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLConfig;Ljava/lang/Object;[II)Landroid/opengl/EGLSurface;
++
++    move-result-object v1
++
++    iput-object v1, p0, Ltr/ufuk/lock/Renderer;->window:Landroid/opengl/EGLSurface;
++
++    .line 124
++    sget-object v4, Landroid/opengl/EGL14;->EGL_NO_SURFACE:Landroid/opengl/EGLSurface;
++
++    if-eq v1, v4, :cond_3
++
++    move v1, v3
++
++    goto :goto_3
++
++    :cond_3
++    move v1, v0
++
++    :goto_3
++    const-string v4, "window"
++
++    invoke-direct {p0, v1, v4}, Ltr/ufuk/lock/Renderer;->check(ZLjava/lang/String;)V
++
++    .line 125
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    iget-object v4, p0, Ltr/ufuk/lock/Renderer;->window:Landroid/opengl/EGLSurface;
++
++    iget-object v5, p0, Ltr/ufuk/lock/Renderer;->context:Landroid/opengl/EGLContext;
++
++    invoke-static {v1, v4, v4, v5}, Landroid/opengl/EGL14;->eglMakeCurrent(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLSurface;Landroid/opengl/EGLSurface;Landroid/opengl/EGLContext;)Z
++
++    move-result v1
++
++    const-string v4, "bind"
++
++    invoke-direct {p0, v1, v4}, Ltr/ufuk/lock/Renderer;->check(ZLjava/lang/String;)V
++
++    .line 126
++    iget-boolean v1, p0, Ltr/ufuk/lock/Renderer;->video:Z
++
++    if-nez v1, :cond_4
++
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    invoke-static {v1, v0}, Landroid/opengl/EGL14;->eglSwapInterval(Landroid/opengl/EGLDisplay;I)Z
++
++    :cond_4
++    const v1, 0x8b31
++
++    .line 127
++    const-string v4, "attribute vec2 pos; uniform mat2 uvMap; varying highp vec2 uv;\nvoid main(){gl_Position=vec4(pos,0.,1.); uv=vec2(.5)+uvMap*pos; uv.y=1.-uv.y;}"
++
++    invoke-static {v1, v4}, Ltr/ufuk/lock/Renderer;->compile(ILjava/lang/String;)I
++
++    move-result v1
++
++    const v4, 0x8b30
++
++    const-string v5, "#extension GL_OES_EGL_image_external : require\nprecision highp float; uniform samplerExternalOES source; varying highp vec2 uv;\nvoid main(){gl_FragColor=texture2D(source,uv);}"
++
++    invoke-static {v4, v5}, Ltr/ufuk/lock/Renderer;->compile(ILjava/lang/String;)I
++
++    move-result v4
++
++    .line 128
++    invoke-static {}, Landroid/opengl/GLES20;->glCreateProgram()I
++
++    move-result v5
++
++    .line 129
++    invoke-static {v5, v1}, Landroid/opengl/GLES20;->glAttachShader(II)V
++
++    invoke-static {v5, v4}, Landroid/opengl/GLES20;->glAttachShader(II)V
++
++    .line 130
++    const-string v6, "pos"
++
++    invoke-static {v5, v0, v6}, Landroid/opengl/GLES20;->glBindAttribLocation(IILjava/lang/String;)V
++
++    .line 131
++    invoke-static {v5}, Landroid/opengl/GLES20;->glLinkProgram(I)V
++
++    const v6, 0x8b82
++
++    .line 132
++    invoke-static {v5, v6, v2, v0}, Landroid/opengl/GLES20;->glGetProgramiv(II[II)V
++
++    .line 133
++    aget v6, v2, v0
++
++    if-eqz v6, :cond_9
++
++    .line 134
++    invoke-static {v1}, Landroid/opengl/GLES20;->glDeleteShader(I)V
++
++    invoke-static {v4}, Landroid/opengl/GLES20;->glDeleteShader(I)V
++
++    .line 135
++    invoke-static {v5}, Landroid/opengl/GLES20;->glUseProgram(I)V
++
++    .line 136
++    const-string v1, "uvMap"
++
++    invoke-static {v5, v1}, Landroid/opengl/GLES20;->glGetUniformLocation(ILjava/lang/String;)I
++
++    move-result v1
++
++    iput v1, p0, Ltr/ufuk/lock/Renderer;->mapLoc:I
++
++    .line 137
++    const-string v1, "source"
++
++    invoke-static {v5, v1}, Landroid/opengl/GLES20;->glGetUniformLocation(ILjava/lang/String;)I
++
++    move-result v1
++
++    invoke-static {v1, v0}, Landroid/opengl/GLES20;->glUniform1i(II)V
++
++    .line 138
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->quad:Ljava/nio/FloatBuffer;
++
++    invoke-virtual {v1, v0}, Ljava/nio/FloatBuffer;->position(I)Ljava/nio/FloatBuffer;
++
++    .line 139
++    invoke-static {v0}, Landroid/opengl/GLES20;->glEnableVertexAttribArray(I)V
++
++    const/4 v8, 0x0
++
++    .line 140
++    iget-object v9, p0, Ltr/ufuk/lock/Renderer;->quad:Ljava/nio/FloatBuffer;
++
++    const/4 v4, 0x0
++
++    const/4 v5, 0x2
++
++    const/16 v6, 0x1406
++
++    const/4 v7, 0x0
++
++    invoke-static/range {v4 .. v9}, Landroid/opengl/GLES20;->glVertexAttribPointer(IIIZILjava/nio/Buffer;)V
++
++    const v1, 0x84c0
++
++    .line 141
++    invoke-static {v1}, Landroid/opengl/GLES20;->glActiveTexture(I)V
++
++    .line 142
++    invoke-static {v3, v2, v0}, Landroid/opengl/GLES20;->glGenTextures(I[II)V
++
++    .line 143
++    aget v1, v2, v0
++
++    const v4, 0x8d65
++
++    invoke-static {v4, v1}, Landroid/opengl/GLES20;->glBindTexture(II)V
++
++    const/16 v1, 0x2802
++
++    const v5, 0x812f
++
++    .line 144
++    invoke-static {v4, v1, v5}, Landroid/opengl/GLES20;->glTexParameteri(III)V
++
++    const/16 v1, 0x2803
++
++    .line 145
++    invoke-static {v4, v1, v5}, Landroid/opengl/GLES20;->glTexParameteri(III)V
++
++    const/16 v1, 0x2801
++
++    const/16 v5, 0x2601
++
++    .line 146
++    invoke-static {v4, v1, v5}, Landroid/opengl/GLES20;->glTexParameteri(III)V
++
++    const/16 v1, 0x2800
++
++    .line 147
++    invoke-static {v4, v1, v5}, Landroid/opengl/GLES20;->glTexParameteri(III)V
++
++    .line 148
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    iget-object v4, p0, Ltr/ufuk/lock/Renderer;->window:Landroid/opengl/EGLSurface;
++
++    const/16 v5, 0x3057
++
++    invoke-static {v1, v4, v5, v2, v0}, Landroid/opengl/EGL14;->eglQuerySurface(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLSurface;I[II)Z
++
++    move-result v1
++
++    const-string v4, "width"
++
++    invoke-direct {p0, v1, v4}, Ltr/ufuk/lock/Renderer;->check(ZLjava/lang/String;)V
++
++    .line 149
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    iget-object v4, p0, Ltr/ufuk/lock/Renderer;->window:Landroid/opengl/EGLSurface;
++
++    const/16 v5, 0x3056
++
++    invoke-static {v1, v4, v5, v2, v3}, Landroid/opengl/EGL14;->eglQuerySurface(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLSurface;I[II)Z
++
++    move-result v1
++
++    const-string v4, "height"
++
++    invoke-direct {p0, v1, v4}, Ltr/ufuk/lock/Renderer;->check(ZLjava/lang/String;)V
++
++    .line 150
++    aget v1, v2, v0
++
++    if-lt v1, v3, :cond_8
++
++    aget v4, v2, v3
++
++    if-lt v4, v3, :cond_8
++
++    iget-boolean v5, p0, Ltr/ufuk/lock/Renderer;->video:Z
++
++    if-eqz v5, :cond_5
++
++    iget v6, p0, Ltr/ufuk/lock/Renderer;->width:I
++
++    if-ne v1, v6, :cond_8
++
++    iget v1, p0, Ltr/ufuk/lock/Renderer;->height:I
++
++    if-ne v4, v1, :cond_8
++
++    :cond_5
++    if-nez v5, :cond_6
++
++    .line 152
++    new-instance v1, Ltr/ufuk/lock/PreviewLayout;
++
++    iget-object v4, p0, Ltr/ufuk/lock/Renderer;->original:Landroid/view/Surface;
++
++    invoke-direct {v1, v4}, Ltr/ufuk/lock/PreviewLayout;-><init>(Landroid/view/Surface;)V
++
++    iput-object v1, p0, Ltr/ufuk/lock/Renderer;->layout:Ltr/ufuk/lock/PreviewLayout;
++
++    .line 153
++    :cond_6
++    aget v1, v2, v0
++
++    iput v1, p0, Ltr/ufuk/lock/Renderer;->viewportW:I
++
++    aget v2, v2, v3
++
++    iput v2, p0, Ltr/ufuk/lock/Renderer;->viewportH:I
++
++    .line 154
++    invoke-static {v0, v0, v1, v2}, Landroid/opengl/GLES20;->glViewport(IIII)V
++
++    .line 155
++    invoke-static {}, Landroid/opengl/GLES20;->glGetError()I
++
++    move-result p0
++
++    if-nez p0, :cond_7
++
++    return-void
++
++    :cond_7
++    new-instance p0, Ljava/lang/IllegalStateException;
++
++    const-string v0, "gl setup"
++
++    invoke-direct {p0, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++
++    .line 151
++    :cond_8
++    new-instance p0, Ljava/lang/IllegalStateException;
++
++    aget v0, v2, v0
++
++    aget v1, v2, v3
++
++    new-instance v2, Ljava/lang/StringBuilder;
++
++    const-string v3, "destination "
++
++    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    const-string v0, "x"
++
++    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-direct {p0, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++
++    .line 133
++    :cond_9
++    new-instance p0, Ljava/lang/IllegalStateException;
++
++    const-string v0, "link"
++
++    invoke-direct {p0, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++
++    nop
++
++    :array_0
++    .array-data 4
++        0x3024
++        0x8
++        0x3023
++        0x8
++        0x3022
++        0x8
++        0x3021
++        0x8
++        0x3033
++        0x4
++        0x3040
++        0x4
++        0x3142
++        0x1
++        0x3038
++    .end array-data
++.end method
++
++.method static declared-synchronized load(Ljava/lang/String;)V
++    .locals 2
++
++    const-class v0, Ltr/ufuk/lock/Renderer;
++
++    monitor-enter v0
++
++    .line 35
++    :try_start_0
++    sget-boolean v1, Ltr/ufuk/lock/Renderer;->loaded:Z
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    if-eqz v1, :cond_0
++
++    monitor-exit v0
++
++    return-void
++
++    .line 36
++    :cond_0
++    :try_start_1
++    const-string v1, "ufuk360"
++
++    invoke-static {v1}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
++    :try_end_1
++    .catch Ljava/lang/UnsatisfiedLinkError; {:try_start_1 .. :try_end_1} :catch_0
++    .catchall {:try_start_1 .. :try_end_1} :catchall_0
++
++    goto :goto_0
++
++    :catch_0
++    move-exception v1
++
++    if-eqz p0, :cond_1
++
++    .line 39
++    :try_start_2
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string p0, "!/lib/arm64-v8a/libufuk360.so"
++
++    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Ljava/lang/System;->load(Ljava/lang/String;)V
++
++    :goto_0
++    const/4 p0, 0x1
++
++    .line 41
++    sput-boolean p0, Ltr/ufuk/lock/Renderer;->loaded:Z
++    :try_end_2
++    .catchall {:try_start_2 .. :try_end_2} :catchall_0
++
++    .line 42
++    monitor-exit v0
++
++    return-void
++
++    .line 38
++    :cond_1
++    :try_start_3
++    throw v1
++    :try_end_3
++    .catchall {:try_start_3 .. :try_end_3} :catchall_0
++
++    :catchall_0
++    move-exception p0
++
++    monitor-exit v0
++
++    throw p0
++.end method
++
++.method private updateViewport()V
++    .locals 6
++
++    .line 159
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->window:Landroid/opengl/EGLSurface;
++
++    iget-object v2, p0, Ltr/ufuk/lock/Renderer;->bufferSize:[I
++
++    const/16 v3, 0x3057
++
++    const/4 v4, 0x0
++
++    invoke-static {v0, v1, v3, v2, v4}, Landroid/opengl/EGL14;->eglQuerySurface(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLSurface;I[II)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_2
++
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->window:Landroid/opengl/EGLSurface;
++
++    const/16 v2, 0x3056
++
++    iget-object v3, p0, Ltr/ufuk/lock/Renderer;->bufferSize:[I
++
++    const/4 v5, 0x1
++
++    .line 160
++    invoke-static {v0, v1, v2, v3, v5}, Landroid/opengl/EGL14;->eglQuerySurface(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLSurface;I[II)Z
++
++    move-result v0
++
++    if-nez v0, :cond_0
++
++    goto :goto_0
++
++    .line 161
++    :cond_0
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->bufferSize:[I
++
++    aget v1, v0, v4
++
++    aget v0, v0, v5
++
++    if-lez v1, :cond_2
++
++    if-lez v0, :cond_2
++
++    .line 162
++    iget v2, p0, Ltr/ufuk/lock/Renderer;->viewportW:I
++
++    if-ne v1, v2, :cond_1
++
++    iget v2, p0, Ltr/ufuk/lock/Renderer;->viewportH:I
++
++    if-eq v0, v2, :cond_2
++
++    .line 163
++    :cond_1
++    iput v1, p0, Ltr/ufuk/lock/Renderer;->viewportW:I
++
++    iput v0, p0, Ltr/ufuk/lock/Renderer;->viewportH:I
++
++    .line 164
++    invoke-static {v4, v4, v1, v0}, Landroid/opengl/GLES20;->glViewport(IIII)V
++
++    :cond_2
++    :goto_0
++    return-void
++.end method
++
++
++# virtual methods
++.method awaitClose()V
++    .locals 3
++
++    .line 235
++    :try_start_0
++    iget-object p0, p0, Ltr/ufuk/lock/Renderer;->released:Ljava/util/concurrent/CountDownLatch;
++
++    sget-object v0, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
++
++    const-wide/16 v1, 0xb4
++
++    invoke-virtual {p0, v1, v2, v0}, Ljava/util/concurrent/CountDownLatch;->await(JLjava/util/concurrent/TimeUnit;)Z
++    :try_end_0
++    .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
++
++    goto :goto_0
++
++    .line 236
++    :catch_0
++    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/Thread;->interrupt()V
++
++    :goto_0
++    return-void
++.end method
++
++.method awaitReady(J)V
++    .locals 3
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Throwable;
++        }
++    .end annotation
++
++    .line 93
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->prepared:Ljava/util/concurrent/CountDownLatch;
++
++    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
++
++    move-result-wide v1
++
++    sub-long/2addr p1, v1
++
++    const-wide/16 v1, 0x0
++
++    invoke-static {v1, v2, p1, p2}, Ljava/lang/Math;->max(JJ)J
++
++    move-result-wide p1
++
++    sget-object v1, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
++
++    invoke-virtual {v0, p1, p2, v1}, Ljava/util/concurrent/CountDownLatch;->await(JLjava/util/concurrent/TimeUnit;)Z
++
++    move-result p1
++
++    if-eqz p1, :cond_2
++
++    .line 95
++    iget-object p1, p0, Ltr/ufuk/lock/Renderer;->failure:Ljava/lang/Throwable;
++
++    if-nez p1, :cond_1
++
++    .line 96
++    iget-object p1, p0, Ltr/ufuk/lock/Renderer;->reader:Landroid/media/ImageReader;
++
++    if-eqz p1, :cond_0
++
++    invoke-virtual {p0}, Ltr/ufuk/lock/Renderer;->input()Landroid/view/Surface;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Landroid/view/Surface;->isValid()Z
++
++    move-result p1
++
++    if-eqz p1, :cond_0
++
++    return-void
++
++    :cond_0
++    new-instance p1, Ljava/lang/IllegalStateException;
++
++    iget-object p0, p0, Ltr/ufuk/lock/Renderer;->name:Ljava/lang/String;
++
++    new-instance p2, Ljava/lang/StringBuilder;
++
++    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {p2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string p0, " input"
++
++    invoke-virtual {p2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-direct {p1, p0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p1
++
++    .line 95
++    :cond_1
++    new-instance p1, Ljava/lang/IllegalStateException;
++
++    iget-object p2, p0, Ltr/ufuk/lock/Renderer;->name:Ljava/lang/String;
++
++    iget-object p0, p0, Ltr/ufuk/lock/Renderer;->failure:Ljava/lang/Throwable;
++
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->error(Ljava/lang/Throwable;)Ljava/lang/String;
++
++    move-result-object p0
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string p2, " "
++
++    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-direct {p1, p0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p1
++
++    .line 94
++    :cond_2
++    new-instance p1, Ljava/lang/IllegalStateException;
++
++    iget-object p0, p0, Ltr/ufuk/lock/Renderer;->name:Ljava/lang/String;
++
++    new-instance p2, Ljava/lang/StringBuilder;
++
++    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {p2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string p0, " timeout"
++
++    invoke-virtual {p2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-direct {p1, p0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p1
++.end method
++
++.method finish()V
++    .locals 2
++
++    const/4 v0, 0x1
++
++    .line 216
++    iput-boolean v0, p0, Ltr/ufuk/lock/Renderer;->stopping:Z
++
++    .line 217
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->handler:Landroid/os/Handler;
++
++    if-nez v0, :cond_0
++
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->worker:Landroid/os/HandlerThread;
++
++    invoke-virtual {v0}, Landroid/os/HandlerThread;->quitSafely()Z
++
++    iget-object p0, p0, Ltr/ufuk/lock/Renderer;->released:Ljava/util/concurrent/CountDownLatch;
++
++    invoke-virtual {p0}, Ljava/util/concurrent/CountDownLatch;->countDown()V
++
++    return-void
++
++    .line 218
++    :cond_0
++    new-instance v1, Ltr/ufuk/lock/Renderer$$ExternalSyntheticLambda1;
++
++    invoke-direct {v1, p0}, Ltr/ufuk/lock/Renderer$$ExternalSyntheticLambda1;-><init>(Ltr/ufuk/lock/Renderer;)V
++
++    invoke-virtual {v0, v1}, Landroid/os/Handler;->postAtFrontOfQueue(Ljava/lang/Runnable;)Z
++
++    return-void
++.end method
++
++.method input()Landroid/view/Surface;
++    .locals 0
++
++    .line 91
++    iget-object p0, p0, Ltr/ufuk/lock/Renderer;->reader:Landroid/media/ImageReader;
++
++    invoke-virtual {p0}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method synthetic lambda$finish$1$tr-ufuk-lock-Renderer()V
++    .locals 4
++
++    .line 220
++    :try_start_0
++    iget-boolean v0, p0, Ltr/ufuk/lock/Renderer;->initialized:Z
++
++    if-eqz v0, :cond_2
++
++    .line 221
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    sget-object v1, Landroid/opengl/EGL14;->EGL_NO_SURFACE:Landroid/opengl/EGLSurface;
++
++    sget-object v2, Landroid/opengl/EGL14;->EGL_NO_SURFACE:Landroid/opengl/EGLSurface;
++
++    sget-object v3, Landroid/opengl/EGL14;->EGL_NO_CONTEXT:Landroid/opengl/EGLContext;
++
++    invoke-static {v0, v1, v2, v3}, Landroid/opengl/EGL14;->eglMakeCurrent(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLSurface;Landroid/opengl/EGLSurface;Landroid/opengl/EGLContext;)Z
++
++    .line 222
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->window:Landroid/opengl/EGLSurface;
++
++    sget-object v1, Landroid/opengl/EGL14;->EGL_NO_SURFACE:Landroid/opengl/EGLSurface;
++
++    if-eq v0, v1, :cond_0
++
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->window:Landroid/opengl/EGLSurface;
++
++    invoke-static {v0, v1}, Landroid/opengl/EGL14;->eglDestroySurface(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLSurface;)Z
++
++    .line 223
++    :cond_0
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->context:Landroid/opengl/EGLContext;
++
++    sget-object v1, Landroid/opengl/EGL14;->EGL_NO_CONTEXT:Landroid/opengl/EGLContext;
++
++    if-eq v0, v1, :cond_1
++
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->context:Landroid/opengl/EGLContext;
++
++    invoke-static {v0, v1}, Landroid/opengl/EGL14;->eglDestroyContext(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLContext;)Z
++
++    .line 224
++    :cond_1
++    invoke-static {}, Landroid/opengl/EGL14;->eglReleaseThread()Z
++
++    .line 225
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    invoke-static {v0}, Landroid/opengl/EGL14;->eglTerminate(Landroid/opengl/EGLDisplay;)Z
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    .line 228
++    :catchall_0
++    :cond_2
++    :try_start_1
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->reader:Landroid/media/ImageReader;
++
++    if-eqz v0, :cond_3
++
++    invoke-virtual {v0}, Landroid/media/ImageReader;->close()V
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_1
++
++    .line 229
++    :catchall_1
++    :cond_3
++    iget v0, p0, Ltr/ufuk/lock/Renderer;->total:I
++
++    if-gtz v0, :cond_4
++
++    iget v1, p0, Ltr/ufuk/lock/Renderer;->errors:I
++
++    if-lez v1, :cond_5
++
++    :cond_4
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->name:Ljava/lang/String;
++
++    iget v2, p0, Ltr/ufuk/lock/Renderer;->errors:I
++
++    new-instance v3, Ljava/lang/StringBuilder;
++
++    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string v1, " frames="
++
++    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    const-string v0, " errors="
++
++    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {v0}, Ltr/ufuk/lock/Orbit;->note(Ljava/lang/String;)V
++
++    .line 230
++    :cond_5
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->released:Ljava/util/concurrent/CountDownLatch;
++
++    invoke-virtual {v0}, Ljava/util/concurrent/CountDownLatch;->countDown()V
++
++    .line 231
++    iget-object p0, p0, Ltr/ufuk/lock/Renderer;->worker:Landroid/os/HandlerThread;
++
++    invoke-virtual {p0}, Landroid/os/HandlerThread;->quit()Z
++
++    return-void
++.end method
++
++.method synthetic lambda$start$0$tr-ufuk-lock-Renderer()V
++    .locals 8
++
++    .line 82
++    :try_start_0
++    iget-boolean v0, p0, Ltr/ufuk/lock/Renderer;->video:Z
++
++    if-eqz v0, :cond_0
++
++    const-wide/32 v0, 0x10100
++
++    goto :goto_0
++
++    :cond_0
++    const-wide/16 v0, 0x100
++
++    :goto_0
++    move-wide v6, v0
++
++    .line 83
++    iget v2, p0, Ltr/ufuk/lock/Renderer;->width:I
++
++    iget v3, p0, Ltr/ufuk/lock/Renderer;->height:I
++
++    const/16 v4, 0x22
++
++    const/4 v5, 0x4
++
++    invoke-static/range {v2 .. v7}, Landroid/media/ImageReader;->newInstance(IIIIJ)Landroid/media/ImageReader;
++
++    move-result-object v0
++
++    iput-object v0, p0, Ltr/ufuk/lock/Renderer;->reader:Landroid/media/ImageReader;
++
++    .line 84
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->handler:Landroid/os/Handler;
++
++    invoke-virtual {v0, p0, v1}, Landroid/media/ImageReader;->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
++
++    .line 85
++    invoke-direct {p0}, Ltr/ufuk/lock/Renderer;->init()V
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    goto :goto_1
++
++    :catchall_0
++    move-exception v0
++
++    .line 87
++    :try_start_1
++    iput-object v0, p0, Ltr/ufuk/lock/Renderer;->failure:Ljava/lang/Throwable;
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_1
++
++    .line 88
++    :goto_1
++    iget-object p0, p0, Ltr/ufuk/lock/Renderer;->prepared:Ljava/util/concurrent/CountDownLatch;
++
++    invoke-virtual {p0}, Ljava/util/concurrent/CountDownLatch;->countDown()V
++
++    return-void
++
++    :catchall_1
++    move-exception v0
++
++    iget-object p0, p0, Ltr/ufuk/lock/Renderer;->prepared:Ljava/util/concurrent/CountDownLatch;
++
++    invoke-virtual {p0}, Ljava/util/concurrent/CountDownLatch;->countDown()V
++
++    throw v0
++.end method
++
++.method public onImageAvailable(Landroid/media/ImageReader;)V
++    .locals 14
++
++    const-string v0, "draw "
++
++    const-string v1, "import "
++
++    .line 169
++    iget-boolean v2, p0, Ltr/ufuk/lock/Renderer;->stopping:Z
++
++    if-eqz v2, :cond_0
++
++    return-void
++
++    :cond_0
++    const/4 v2, 0x1
++
++    .line 172
++    :try_start_0
++    iget-boolean v3, p0, Ltr/ufuk/lock/Renderer;->video:Z
++
++    if-eqz v3, :cond_1
++
++    invoke-virtual {p1}, Landroid/media/ImageReader;->acquireNextImage()Landroid/media/Image;
++
++    move-result-object p1
++
++    goto :goto_0
++
++    :cond_1
++    invoke-virtual {p1}, Landroid/media/ImageReader;->acquireLatestImage()Landroid/media/Image;
++
++    move-result-object p1
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_6
++
++    :goto_0
++    if-eqz p1, :cond_15
++
++    .line 173
++    :try_start_1
++    iget-boolean v3, p0, Ltr/ufuk/lock/Renderer;->stopping:Z
++
++    if-eqz v3, :cond_2
++
++    goto/16 :goto_7
++
++    .line 174
++    :cond_2
++    invoke-virtual {p1}, Landroid/media/Image;->getTimestamp()J
++
++    move-result-wide v3
++
++    .line 175
++    invoke-virtual {p1}, Landroid/media/Image;->getFence()Landroid/hardware/SyncFence;
++
++    move-result-object v5
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_4
++
++    if-eqz v5, :cond_5
++
++    .line 176
++    :try_start_2
++    invoke-virtual {v5}, Landroid/hardware/SyncFence;->isValid()Z
++
++    move-result v6
++
++    if-eqz v6, :cond_5
++
++    sget-object v6, Ltr/ufuk/lock/Renderer;->WAIT:Ljava/time/Duration;
++
++    invoke-virtual {v5, v6}, Landroid/hardware/SyncFence;->await(Ljava/time/Duration;)Z
++
++    move-result v6
++
++    if-eqz v6, :cond_3
++
++    goto :goto_2
++
++    .line 177
++    :cond_3
++    new-instance v0, Ljava/lang/IllegalStateException;
++
++    const-string v1, "input fence"
++
++    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw v0
++    :try_end_2
++    .catchall {:try_start_2 .. :try_end_2} :catchall_0
++
++    :catchall_0
++    move-exception v0
++
++    if-eqz v5, :cond_4
++
++    .line 175
++    :try_start_3
++    invoke-virtual {v5}, Landroid/hardware/SyncFence;->close()V
++    :try_end_3
++    .catchall {:try_start_3 .. :try_end_3} :catchall_1
++
++    goto :goto_1
++
++    :catchall_1
++    move-exception v1
++
++    :try_start_4
++    invoke-virtual {v0, v1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
++
++    :cond_4
++    :goto_1
++    throw v0
++
++    :cond_5
++    :goto_2
++    if-eqz v5, :cond_6
++
++    .line 178
++    invoke-virtual {v5}, Landroid/hardware/SyncFence;->close()V
++
++    .line 179
++    :cond_6
++    invoke-virtual {p1}, Landroid/media/Image;->getHardwareBuffer()Landroid/hardware/HardwareBuffer;
++
++    move-result-object v5
++    :try_end_4
++    .catchall {:try_start_4 .. :try_end_4} :catchall_4
++
++    if-eqz v5, :cond_12
++
++    .line 181
++    :try_start_5
++    invoke-static {v5}, Ltr/ufuk/lock/Renderer;->importFrame(Landroid/hardware/HardwareBuffer;)I
++
++    move-result v6
++
++    if-nez v6, :cond_11
++
++    .line 183
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->pose:Ltr/ufuk/lock/Pose;
++
++    iget-boolean v6, p0, Ltr/ufuk/lock/Renderer;->video:Z
++
++    invoke-virtual {v1, v3, v4, v6}, Ltr/ufuk/lock/Pose;->correction(JZ)D
++
++    move-result-wide v11
++
++    .line 184
++    iget-boolean v1, p0, Ltr/ufuk/lock/Renderer;->video:Z
++
++    if-eqz v1, :cond_7
++
++    .line 185
++    iget-object v7, p0, Ltr/ufuk/lock/Renderer;->uv:[F
++
++    iget v8, p0, Ltr/ufuk/lock/Renderer;->width:I
++
++    iget v9, p0, Ltr/ufuk/lock/Renderer;->height:I
++
++    const/4 v10, 0x0
++
++    const/4 v13, 0x0
++
++    invoke-static/range {v7 .. v13}, Ltr/ufuk/lock/Horizon;->matrix([FIIIDZ)V
++
++    goto :goto_3
++
++    .line 188
++    :cond_7
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->layout:Ltr/ufuk/lock/PreviewLayout;
++
++    invoke-virtual {v1}, Ltr/ufuk/lock/PreviewLayout;->refresh()Z
++
++    move-result v1
++
++    if-nez v1, :cond_8
++
++    iget v1, p0, Ltr/ufuk/lock/Renderer;->total:I
++
++    and-int/lit8 v1, v1, 0x7
++
++    if-nez v1, :cond_9
++
++    :cond_8
++    invoke-direct {p0}, Ltr/ufuk/lock/Renderer;->updateViewport()V
++
++    .line 189
++    :cond_9
++    iget-object v7, p0, Ltr/ufuk/lock/Renderer;->uv:[F
++
++    iget v8, p0, Ltr/ufuk/lock/Renderer;->width:I
++
++    iget v9, p0, Ltr/ufuk/lock/Renderer;->height:I
++
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->layout:Ltr/ufuk/lock/PreviewLayout;
++
++    iget v1, v1, Ltr/ufuk/lock/PreviewLayout;->width:I
++
++    iget-object v6, p0, Ltr/ufuk/lock/Renderer;->layout:Ltr/ufuk/lock/PreviewLayout;
++
++    iget v13, v6, Ltr/ufuk/lock/PreviewLayout;->height:I
++
++    move-wide v10, v11
++
++    move v12, v1
++
++    invoke-static/range {v7 .. v13}, Ltr/ufuk/lock/Horizon;->preview([FIIDII)V
++
++    .line 191
++    :goto_3
++    iget v1, p0, Ltr/ufuk/lock/Renderer;->mapLoc:I
++
++    iget-object v6, p0, Ltr/ufuk/lock/Renderer;->uv:[F
++
++    const/4 v7, 0x0
++
++    invoke-static {v1, v2, v7, v6, v7}, Landroid/opengl/GLES20;->glUniformMatrix2fv(IIZ[FI)V
++
++    const/4 v1, 0x5
++
++    const/4 v6, 0x4
++
++    .line 192
++    invoke-static {v1, v7, v6}, Landroid/opengl/GLES20;->glDrawArrays(III)V
++
++    .line 193
++    invoke-static {}, Landroid/opengl/GLES20;->glFinish()V
++
++    .line 194
++    invoke-static {}, Landroid/opengl/GLES20;->glGetError()I
++
++    move-result v1
++    :try_end_5
++    .catchall {:try_start_5 .. :try_end_5} :catchall_2
++
++    if-nez v1, :cond_10
++
++    if-eqz v5, :cond_a
++
++    .line 196
++    :try_start_6
++    invoke-virtual {v5}, Landroid/hardware/HardwareBuffer;->close()V
++    :try_end_6
++    .catchall {:try_start_6 .. :try_end_6} :catchall_4
++
++    :cond_a
++    if-eqz p1, :cond_b
++
++    .line 197
++    :try_start_7
++    invoke-virtual {p1}, Landroid/media/Image;->close()V
++
++    .line 198
++    :cond_b
++    iget-boolean p1, p0, Ltr/ufuk/lock/Renderer;->stopping:Z
++
++    if-eqz p1, :cond_c
++
++    return-void
++
++    .line 199
++    :cond_c
++    iget-boolean p1, p0, Ltr/ufuk/lock/Renderer;->video:Z
++
++    if-eqz p1, :cond_f
++
++    const-wide/16 v0, 0x0
++
++    cmp-long p1, v3, v0
++
++    if-gtz p1, :cond_d
++
++    .line 200
++    invoke-static {}, Ljava/lang/System;->nanoTime()J
++
++    move-result-wide v3
++
++    .line 201
++    :cond_d
++    iget-wide v0, p0, Ltr/ufuk/lock/Renderer;->lastNs:J
++
++    cmp-long p1, v3, v0
++
++    if-gtz p1, :cond_e
++
++    return-void
++
++    .line 202
++    :cond_e
++    iget-object p1, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->window:Landroid/opengl/EGLSurface;
++
++    invoke-static {p1, v0, v3, v4}, Landroid/opengl/EGLExt;->eglPresentationTimeANDROID(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLSurface;J)Z
++
++    move-result p1
++
++    const-string v0, "timestamp"
++
++    invoke-direct {p0, p1, v0}, Ltr/ufuk/lock/Renderer;->check(ZLjava/lang/String;)V
++
++    .line 203
++    iput-wide v3, p0, Ltr/ufuk/lock/Renderer;->lastNs:J
++
++    .line 205
++    :cond_f
++    iget-object p1, p0, Ltr/ufuk/lock/Renderer;->display:Landroid/opengl/EGLDisplay;
++
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->window:Landroid/opengl/EGLSurface;
++
++    invoke-static {p1, v0}, Landroid/opengl/EGL14;->eglSwapBuffers(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLSurface;)Z
++
++    move-result p1
++
++    const-string v0, "present"
++
++    invoke-direct {p0, p1, v0}, Ltr/ufuk/lock/Renderer;->check(ZLjava/lang/String;)V
++
++    .line 206
++    iget p1, p0, Ltr/ufuk/lock/Renderer;->total:I
++
++    add-int/2addr p1, v2
++
++    iput p1, p0, Ltr/ufuk/lock/Renderer;->total:I
++
++    if-ne p1, v2, :cond_19
++
++    iget-object p1, p0, Ltr/ufuk/lock/Renderer;->name:Ljava/lang/String;
++
++    iget v0, p0, Ltr/ufuk/lock/Renderer;->width:I
++
++    iget v1, p0, Ltr/ufuk/lock/Renderer;->height:I
++
++    new-instance v3, Ljava/lang/StringBuilder;
++
++    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string p1, " frame OK "
++
++    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    const-string p1, "x"
++
++    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-static {p1}, Ltr/ufuk/lock/Orbit;->note(Ljava/lang/String;)V
++    :try_end_7
++    .catchall {:try_start_7 .. :try_end_7} :catchall_6
++
++    goto/16 :goto_8
++
++    .line 195
++    :cond_10
++    :try_start_8
++    new-instance v3, Ljava/lang/IllegalStateException;
++
++    new-instance v4, Ljava/lang/StringBuilder;
++
++    invoke-direct {v4, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-direct {v3, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw v3
++
++    .line 182
++    :cond_11
++    new-instance v0, Ljava/lang/IllegalStateException;
++
++    invoke-static {v6}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
++
++    move-result-object v3
++
++    new-instance v4, Ljava/lang/StringBuilder;
++
++    invoke-direct {v4, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw v0
++
++    :catchall_2
++    move-exception v0
++
++    goto :goto_4
++
++    .line 180
++    :cond_12
++    new-instance v0, Ljava/lang/IllegalStateException;
++
++    const-string v1, "no buffer"
++
++    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw v0
++    :try_end_8
++    .catchall {:try_start_8 .. :try_end_8} :catchall_2
++
++    :goto_4
++    if-eqz v5, :cond_13
++
++    .line 179
++    :try_start_9
++    invoke-virtual {v5}, Landroid/hardware/HardwareBuffer;->close()V
++    :try_end_9
++    .catchall {:try_start_9 .. :try_end_9} :catchall_3
++
++    goto :goto_5
++
++    :catchall_3
++    move-exception v1
++
++    :try_start_a
++    invoke-virtual {v0, v1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
++
++    :cond_13
++    :goto_5
++    throw v0
++    :try_end_a
++    .catchall {:try_start_a .. :try_end_a} :catchall_4
++
++    :catchall_4
++    move-exception v0
++
++    if-eqz p1, :cond_14
++
++    .line 172
++    :try_start_b
++    invoke-virtual {p1}, Landroid/media/Image;->close()V
++    :try_end_b
++    .catchall {:try_start_b .. :try_end_b} :catchall_5
++
++    goto :goto_6
++
++    :catchall_5
++    move-exception p1
++
++    :try_start_c
++    invoke-virtual {v0, p1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
++
++    :cond_14
++    :goto_6
++    throw v0
++
++    :cond_15
++    :goto_7
++    if-eqz p1, :cond_16
++
++    .line 197
++    invoke-virtual {p1}, Landroid/media/Image;->close()V
++    :try_end_c
++    .catchall {:try_start_c .. :try_end_c} :catchall_6
++
++    :cond_16
++    return-void
++
++    :catchall_6
++    move-exception p1
++
++    .line 208
++    iget-boolean v0, p0, Ltr/ufuk/lock/Renderer;->stopping:Z
++
++    const/16 v1, 0xa
++
++    if-nez v0, :cond_18
++
++    iget v0, p0, Ltr/ufuk/lock/Renderer;->errors:I
++
++    add-int/2addr v0, v2
++
++    iput v0, p0, Ltr/ufuk/lock/Renderer;->errors:I
++
++    if-eq v0, v2, :cond_17
++
++    if-ne v0, v1, :cond_18
++
++    :cond_17
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->name:Ljava/lang/String;
++
++    invoke-static {p1}, Ltr/ufuk/lock/Orbit;->error(Ljava/lang/Throwable;)Ljava/lang/String;
++
++    move-result-object p1
++
++    new-instance v3, Ljava/lang/StringBuilder;
++
++    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string v0, " "
++
++    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-static {p1}, Ltr/ufuk/lock/Orbit;->note(Ljava/lang/String;)V
++
++    .line 209
++    :cond_18
++    iget p0, p0, Ltr/ufuk/lock/Renderer;->errors:I
++
++    if-ne p0, v1, :cond_19
++
++    .line 210
++    sput-boolean v2, Ltr/ufuk/lock/Orbit;->failed:Z
++
++    .line 211
++    const-string p0, "Ufuk 360\u00b0 g\u00f6r\u00fcnt\u00fc hatas\u0131. \u00c7ekimi durdurup yatay kilidi kapat."
++
++    invoke-static {p0}, Ltr/ufuk/lock/Orbit;->warn(Ljava/lang/String;)V
++
++    :cond_19
++    :goto_8
++    return-void
++.end method
++
++.method start()V
++    .locals 2
++
++    .line 77
++    iget-object v0, p0, Ltr/ufuk/lock/Renderer;->worker:Landroid/os/HandlerThread;
++
++    invoke-virtual {v0}, Landroid/os/HandlerThread;->start()V
++
++    .line 78
++    new-instance v0, Landroid/os/Handler;
++
++    iget-object v1, p0, Ltr/ufuk/lock/Renderer;->worker:Landroid/os/HandlerThread;
++
++    invoke-virtual {v1}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
++
++    iput-object v0, p0, Ltr/ufuk/lock/Renderer;->handler:Landroid/os/Handler;
++
++    .line 79
++    new-instance v1, Ltr/ufuk/lock/Renderer$$ExternalSyntheticLambda0;
++
++    invoke-direct {v1, p0}, Ltr/ufuk/lock/Renderer$$ExternalSyntheticLambda0;-><init>(Ltr/ufuk/lock/Renderer;)V
++
++    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
++
++    return-void
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/StreamPair$Spec.smali b/smali_classes8/tr/ufuk/lock/StreamPair$Spec.smali
+new file mode 100644
+index 0000000..6189c63
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/StreamPair$Spec.smali
+@@ -0,0 +1,91 @@
++.class final Ltr/ufuk/lock/StreamPair$Spec;
++.super Ljava/lang/Object;
++.source "StreamPair.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Ltr/ufuk/lock/StreamPair;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x18
++    name = "Spec"
++.end annotation
++
++
++# instance fields
++.field final h:I
++
++.field final out:Landroid/hardware/camera2/params/OutputConfiguration;
++
++.field final target:Landroid/view/Surface;
++
++.field final w:I
++
++
++# direct methods
++.method constructor <init>(Landroid/hardware/camera2/params/OutputConfiguration;Landroid/util/Size;)V
++    .locals 0
++
++    .line 23
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 24
++    iput-object p1, p0, Ltr/ufuk/lock/StreamPair$Spec;->out:Landroid/hardware/camera2/params/OutputConfiguration;
++
++    invoke-virtual {p1}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurface()Landroid/view/Surface;
++
++    move-result-object p1
++
++    iput-object p1, p0, Ltr/ufuk/lock/StreamPair$Spec;->target:Landroid/view/Surface;
++
++    invoke-virtual {p2}, Landroid/util/Size;->getWidth()I
++
++    move-result p1
++
++    iput p1, p0, Ltr/ufuk/lock/StreamPair$Spec;->w:I
++
++    invoke-virtual {p2}, Landroid/util/Size;->getHeight()I
++
++    move-result p1
++
++    iput p1, p0, Ltr/ufuk/lock/StreamPair$Spec;->h:I
++
++    return-void
++.end method
++
++
++# virtual methods
++.method same(Ltr/ufuk/lock/StreamPair$Spec;)Z
++    .locals 2
++
++    .line 26
++    iget-object v0, p0, Ltr/ufuk/lock/StreamPair$Spec;->target:Landroid/view/Surface;
++
++    iget-object v1, p1, Ltr/ufuk/lock/StreamPair$Spec;->target:Landroid/view/Surface;
++
++    if-ne v0, v1, :cond_0
++
++    iget v0, p0, Ltr/ufuk/lock/StreamPair$Spec;->w:I
++
++    iget v1, p1, Ltr/ufuk/lock/StreamPair$Spec;->w:I
++
++    if-ne v0, v1, :cond_0
++
++    iget p0, p0, Ltr/ufuk/lock/StreamPair$Spec;->h:I
++
++    iget p1, p1, Ltr/ufuk/lock/StreamPair$Spec;->h:I
++
++    if-ne p0, p1, :cond_0
++
++    const/4 p0, 0x1
++
++    goto :goto_0
++
++    :cond_0
++    const/4 p0, 0x0
++
++    :goto_0
++    return p0
++.end method
+diff --git a/home/alexsanderalri/.gemini/antigravity/brain/6b2a14b4-2d34-43ef-8446-eddd8a84fd47/scratch/fw_gzl3/src_patched/smali_classes8/tr/ufuk/lock/StreamPair.smali b/smali_classes8/tr/ufuk/lock/StreamPair.smali
+new file mode 100644
+index 0000000..d0c9f3f
+--- /dev/null
++++ b/smali_classes8/tr/ufuk/lock/StreamPair.smali
+@@ -0,0 +1,1190 @@
++.class final Ltr/ufuk/lock/StreamPair;
++.super Ljava/lang/Object;
++.source "StreamPair.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/MemberClasses;
++    value = {
++        Ltr/ufuk/lock/StreamPair$Spec;
++    }
++.end annotation
++
++
++# instance fields
++.field final cache:Landroid/util/SparseArray;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Landroid/util/SparseArray<",
++            "Landroid/hardware/camera2/params/OutputConfiguration;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++.field private closed:Z
++
++.field final pipes:[Ltr/ufuk/lock/Renderer;
++
++.field final pose:Ltr/ufuk/lock/Pose;
++
++.field final proxy:[Landroid/hardware/camera2/params/OutputConfiguration;
++
++.field final spec:[Ltr/ufuk/lock/StreamPair$Spec;
++
++
++# direct methods
++.method constructor <init>([Ltr/ufuk/lock/StreamPair$Spec;Landroid/util/SparseArray;)V
++    .locals 9
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "([",
++            "Ltr/ufuk/lock/StreamPair$Spec;",
++            "Landroid/util/SparseArray<",
++            "Landroid/hardware/camera2/params/OutputConfiguration;",
++            ">;)V"
++        }
++    .end annotation
++
++    .line 69
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 63
++    new-instance v0, Ltr/ufuk/lock/Pose;
++
++    invoke-direct {v0}, Ltr/ufuk/lock/Pose;-><init>()V
++
++    iput-object v0, p0, Ltr/ufuk/lock/StreamPair;->pose:Ltr/ufuk/lock/Pose;
++
++    const/4 v0, 0x2
++
++    .line 64
++    new-array v1, v0, [Ltr/ufuk/lock/Renderer;
++
++    iput-object v1, p0, Ltr/ufuk/lock/StreamPair;->pipes:[Ltr/ufuk/lock/Renderer;
++
++    .line 65
++    new-array v1, v0, [Landroid/hardware/camera2/params/OutputConfiguration;
++
++    iput-object v1, p0, Ltr/ufuk/lock/StreamPair;->proxy:[Landroid/hardware/camera2/params/OutputConfiguration;
++
++    .line 70
++    iput-object p1, p0, Ltr/ufuk/lock/StreamPair;->spec:[Ltr/ufuk/lock/StreamPair$Spec;
++
++    iput-object p2, p0, Ltr/ufuk/lock/StreamPair;->cache:Landroid/util/SparseArray;
++
++    const/4 p1, 0x0
++
++    move p2, p1
++
++    :goto_0
++    if-ge p2, v0, :cond_1
++
++    .line 71
++    iget-object v1, p0, Ltr/ufuk/lock/StreamPair;->pipes:[Ltr/ufuk/lock/Renderer;
++
++    new-instance v8, Ltr/ufuk/lock/Renderer;
++
++    iget-object v3, p0, Ltr/ufuk/lock/StreamPair;->pose:Ltr/ufuk/lock/Pose;
++
++    iget-object v2, p0, Ltr/ufuk/lock/StreamPair;->spec:[Ltr/ufuk/lock/StreamPair$Spec;
++
++    aget-object v2, v2, p2
++
++    iget-object v4, v2, Ltr/ufuk/lock/StreamPair$Spec;->target:Landroid/view/Surface;
++
++    iget-object v2, p0, Ltr/ufuk/lock/StreamPair;->spec:[Ltr/ufuk/lock/StreamPair$Spec;
++
++    aget-object v2, v2, p2
++
++    iget v5, v2, Ltr/ufuk/lock/StreamPair$Spec;->w:I
++
++    iget-object v2, p0, Ltr/ufuk/lock/StreamPair;->spec:[Ltr/ufuk/lock/StreamPair$Spec;
++
++    aget-object v2, v2, p2
++
++    iget v6, v2, Ltr/ufuk/lock/StreamPair$Spec;->h:I
++
++    const/4 v2, 0x1
++
++    if-ne p2, v2, :cond_0
++
++    move v7, v2
++
++    goto :goto_1
++
++    :cond_0
++    move v7, p1
++
++    :goto_1
++    move-object v2, v8
++
++    invoke-direct/range {v2 .. v7}, Ltr/ufuk/lock/Renderer;-><init>(Ltr/ufuk/lock/Pose;Landroid/view/Surface;IIZ)V
++
++    aput-object v8, v1, p2
++
++    add-int/lit8 p2, p2, 0x1
++
++    goto :goto_0
++
++    :cond_1
++    return-void
++.end method
++
++.method private static replace(Landroid/hardware/camera2/params/OutputConfiguration;Landroid/view/Surface;)Landroid/hardware/camera2/params/OutputConfiguration;
++    .locals 4
++
++    .line 92
++    const-class v0, Landroid/hardware/camera2/params/OutputConfiguration;
++
++    const-class v1, Landroid/hardware/camera2/params/OutputConfiguration;
++
++    filled-new-array {v1}, [Ljava/lang/Class;
++
++    move-result-object v1
++
++    filled-new-array {p0}, [Ljava/lang/Object;
++
++    move-result-object v2
++
++    invoke-static {v0, v1, v2}, Ltr/ufuk/lock/CarbonBridge;->newInstance(Ljava/lang/Class;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/hardware/camera2/params/OutputConfiguration;
++
++    .line 94
++    invoke-virtual {p0}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurface()Landroid/view/Surface;
++
++    move-result-object v1
++
++    .line 95
++    new-instance v2, Ljava/util/ArrayList;
++
++    invoke-static {p1}, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
++
++    move-result-object v3
++
++    invoke-direct {v2, v3}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
++
++    const-string v3, "mSurfaces"
++
++    invoke-static {v0, v3, v2}, Ltr/ufuk/lock/CarbonBridge;->setObjectField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
++
++    .line 96
++    invoke-virtual {v0}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurface()Landroid/view/Surface;
++
++    move-result-object v2
++
++    if-ne v2, p1, :cond_0
++
++    invoke-virtual {p0}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurface()Landroid/view/Surface;
++
++    move-result-object p1
++
++    if-ne p1, v1, :cond_0
++
++    invoke-virtual {v0}, Landroid/hardware/camera2/params/OutputConfiguration;->getStreamUseCase()J
++
++    move-result-wide v1
++
++    invoke-virtual {p0}, Landroid/hardware/camera2/params/OutputConfiguration;->getStreamUseCase()J
++
++    move-result-wide p0
++
++    cmp-long p0, v1, p0
++
++    if-nez p0, :cond_0
++
++    return-object v0
++
++    .line 97
++    :cond_0
++    new-instance p0, Ljava/lang/IllegalStateException;
++
++    const-string p1, "output copy"
++
++    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++.end method
++
++.method static select(Ljava/util/List;)[Ltr/ufuk/lock/StreamPair$Spec;
++    .locals 21
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Ljava/util/List<",
++            "Landroid/hardware/camera2/params/OutputConfiguration;",
++            ">;)[",
++            "Ltr/ufuk/lock/StreamPair$Spec;"
++        }
++    .end annotation
++
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 30
++    const-string v0, "android.hardware.camera2.utils.SurfaceUtils"
++
++    const/4 v1, 0x0
++
++    const/4 v2, 0x0
++
++    invoke-static {v0, v1, v2}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
++
++    move-result-object v0
++
++    .line 32
++    invoke-interface/range {p0 .. p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v3
++
++    move-object v4, v2
++
++    move-object v5, v4
++
++    :goto_0
++    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v6
++
++    const/4 v7, 0x1
++
++    if-eqz v6, :cond_11
++
++    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v6
++
++    check-cast v6, Landroid/hardware/camera2/params/OutputConfiguration;
++
++    if-eqz v6, :cond_10
++
++    .line 33
++    invoke-virtual {v6}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurfaces()Ljava/util/List;
++
++    move-result-object v8
++
++    invoke-interface {v8}, Ljava/util/List;->size()I
++
++    move-result v8
++
++    if-ne v8, v7, :cond_10
++
++    invoke-virtual {v6}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurface()Landroid/view/Surface;
++
++    move-result-object v8
++
++    if-nez v8, :cond_0
++
++    goto/16 :goto_7
++
++    .line 34
++    :cond_0
++    invoke-virtual {v6}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurface()Landroid/view/Surface;
++
++    move-result-object v8
++
++    .line 35
++    invoke-virtual {v8}, Landroid/view/Surface;->isValid()Z
++
++    move-result v9
++
++    if-nez v9, :cond_1
++
++    goto/16 :goto_7
++
++    .line 36
++    :cond_1
++    invoke-virtual {v6}, Landroid/hardware/camera2/params/OutputConfiguration;->getStreamUseCase()J
++
++    move-result-wide v9
++
++    .line 37
++    const-string v11, "getSurfaceUsage"
++
++    filled-new-array {v8}, [Ljava/lang/Object;
++
++    move-result-object v12
++
++    invoke-static {v0, v11, v12}, Ltr/ufuk/lock/CarbonBridge;->callStaticMethod(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v11
++
++    check-cast v11, Ljava/lang/Number;
++
++    invoke-virtual {v11}, Ljava/lang/Number;->longValue()J
++
++    move-result-wide v11
++
++    const-wide/32 v13, 0x10000
++
++    and-long v15, v11, v13
++
++    const-wide/16 v17, 0x0
++
++    cmp-long v15, v15, v17
++
++    if-nez v15, :cond_3
++
++    const-wide/32 v15, 0x410000
++
++    cmp-long v15, v9, v15
++
++    if-nez v15, :cond_2
++
++    goto :goto_1
++
++    :cond_2
++    move v15, v1
++
++    goto :goto_2
++
++    :cond_3
++    :goto_1
++    move v15, v7
++
++    :goto_2
++    if-nez v15, :cond_4
++
++    const-wide/16 v19, 0x900
++
++    and-long v19, v11, v19
++
++    cmp-long v16, v19, v17
++
++    if-eqz v16, :cond_4
++
++    move/from16 v16, v7
++
++    goto :goto_3
++
++    :cond_4
++    move/from16 v16, v1
++
++    :goto_3
++    const-wide/16 v19, 0x1
++
++    if-nez v15, :cond_8
++
++    if-nez v16, :cond_8
++
++    cmp-long v13, v9, v13
++
++    if-eqz v13, :cond_5
++
++    cmp-long v13, v9, v19
++
++    if-nez v13, :cond_8
++
++    :cond_5
++    cmp-long v13, v11, v17
++
++    if-nez v13, :cond_8
++
++    .line 41
++    const-string v13, "getSurfaceFormat"
++
++    filled-new-array {v8}, [Ljava/lang/Object;
++
++    move-result-object v14
++
++    invoke-static {v0, v13, v14}, Ltr/ufuk/lock/CarbonBridge;->callStaticMethod(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v13
++
++    check-cast v13, Ljava/lang/Number;
++
++    invoke-virtual {v13}, Ljava/lang/Number;->intValue()I
++
++    move-result v13
++
++    const/16 v14, 0x22
++
++    if-eq v13, v14, :cond_7
++
++    if-lt v13, v7, :cond_6
++
++    const/4 v14, 0x5
++
++    if-gt v13, v14, :cond_6
++
++    goto :goto_4
++
++    :cond_6
++    move v7, v1
++
++    :cond_7
++    :goto_4
++    move/from16 v16, v7
++
++    :cond_8
++    if-nez v15, :cond_9
++
++    if-nez v16, :cond_9
++
++    goto/16 :goto_7
++
++    .line 45
++    :cond_9
++    const-string v7, "getSurfaceSize"
++
++    filled-new-array {v8}, [Ljava/lang/Object;
++
++    move-result-object v8
++
++    invoke-static {v0, v7, v8}, Ltr/ufuk/lock/CarbonBridge;->callStaticMethod(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v7
++
++    check-cast v7, Landroid/util/Size;
++
++    .line 46
++    new-instance v8, Ltr/ufuk/lock/StreamPair$Spec;
++
++    invoke-direct {v8, v6, v7}, Ltr/ufuk/lock/StreamPair$Spec;-><init>(Landroid/hardware/camera2/params/OutputConfiguration;Landroid/util/Size;)V
++
++    if-eqz v15, :cond_a
++
++    .line 47
++    const-string v13, "rec "
++
++    goto :goto_5
++
++    :cond_a
++    const-string v13, "view "
++
++    :goto_5
++    invoke-static {v7}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object v7
++
++    invoke-static {v9, v10}, Ljava/lang/Long;->toHexString(J)Ljava/lang/String;
++
++    move-result-object v9
++
++    .line 48
++    invoke-static {v11, v12}, Ljava/lang/Long;->toHexString(J)Ljava/lang/String;
++
++    move-result-object v10
++
++    invoke-virtual {v6}, Landroid/hardware/camera2/params/OutputConfiguration;->getDynamicRangeProfile()J
++
++    move-result-wide v1
++
++    new-instance v14, Ljava/lang/StringBuilder;
++
++    invoke-direct {v14}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v14, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v14, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string v7, " use="
++
++    invoke-virtual {v14, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v14, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string v7, " usage="
++
++    invoke-virtual {v14, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v14, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string v7, " dr="
++
++    invoke-virtual {v14, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v14, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v14}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v1
++
++    .line 47
++    invoke-static {v1}, Ltr/ufuk/lock/Orbit;->note(Ljava/lang/String;)V
++
++    .line 49
++    iget v1, v8, Ltr/ufuk/lock/StreamPair$Spec;->w:I
++
++    mul-int/lit8 v1, v1, 0x9
++
++    iget v2, v8, Ltr/ufuk/lock/StreamPair$Spec;->h:I
++
++    mul-int/lit8 v2, v2, 0x10
++
++    if-ne v1, v2, :cond_f
++
++    iget v1, v8, Ltr/ufuk/lock/StreamPair$Spec;->w:I
++
++    const/16 v2, 0xa00
++
++    if-gt v1, v2, :cond_f
++
++    iget v1, v8, Ltr/ufuk/lock/StreamPair$Spec;->h:I
++
++    const/16 v2, 0x2d0
++
++    if-lt v1, v2, :cond_f
++
++    .line 50
++    invoke-virtual {v6}, Landroid/hardware/camera2/params/OutputConfiguration;->getDynamicRangeProfile()J
++
++    move-result-wide v1
++
++    cmp-long v1, v1, v19
++
++    if-nez v1, :cond_f
++
++    const-wide/16 v1, 0x4000
++
++    and-long/2addr v1, v11
++
++    cmp-long v1, v1, v17
++
++    if-eqz v1, :cond_b
++
++    goto :goto_6
++
++    :cond_b
++    if-eqz v15, :cond_d
++
++    if-eqz v5, :cond_c
++
++    const/4 v1, 0x0
++
++    return-object v1
++
++    :cond_c
++    const/4 v1, 0x0
++
++    move-object v5, v8
++
++    goto :goto_8
++
++    :cond_d
++    const/4 v1, 0x0
++
++    if-eqz v4, :cond_e
++
++    return-object v1
++
++    :cond_e
++    move-object v4, v8
++
++    goto :goto_8
++
++    :cond_f
++    :goto_6
++    const/4 v1, 0x0
++
++    return-object v1
++
++    :cond_10
++    :goto_7
++    move-object v1, v2
++
++    :goto_8
++    move-object v2, v1
++
++    const/4 v1, 0x0
++
++    goto/16 :goto_0
++
++    :cond_11
++    move-object v1, v2
++
++    if-eqz v4, :cond_13
++
++    if-eqz v5, :cond_13
++
++    .line 59
++    iget-object v0, v4, Ltr/ufuk/lock/StreamPair$Spec;->target:Landroid/view/Surface;
++
++    iget-object v2, v5, Ltr/ufuk/lock/StreamPair$Spec;->target:Landroid/view/Surface;
++
++    if-ne v0, v2, :cond_12
++
++    goto :goto_9
++
++    :cond_12
++    const/4 v0, 0x2
++
++    new-array v2, v0, [Ltr/ufuk/lock/StreamPair$Spec;
++
++    const/4 v0, 0x0
++
++    aput-object v4, v2, v0
++
++    aput-object v5, v2, v7
++
++    goto :goto_a
++
++    :cond_13
++    :goto_9
++    move-object v2, v1
++
++    :goto_a
++    return-object v2
++.end method
++
++
++# virtual methods
++.method declared-synchronized close()V
++    .locals 5
++
++    monitor-enter p0
++
++    .line 133
++    :try_start_0
++    iget-boolean v0, p0, Ltr/ufuk/lock/StreamPair;->closed:Z
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_1
++
++    if-eqz v0, :cond_0
++
++    monitor-exit p0
++
++    return-void
++
++    :cond_0
++    const/4 v0, 0x1
++
++    .line 134
++    :try_start_1
++    iput-boolean v0, p0, Ltr/ufuk/lock/StreamPair;->closed:Z
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_1
++
++    .line 135
++    :try_start_2
++    iget-object v0, p0, Ltr/ufuk/lock/StreamPair;->pose:Ltr/ufuk/lock/Pose;
++
++    invoke-virtual {v0}, Ltr/ufuk/lock/Pose;->stop()V
++    :try_end_2
++    .catchall {:try_start_2 .. :try_end_2} :catchall_0
++
++    .line 136
++    :catchall_0
++    :try_start_3
++    iget-object v0, p0, Ltr/ufuk/lock/StreamPair;->pipes:[Ltr/ufuk/lock/Renderer;
++
++    array-length v1, v0
++
++    const/4 v2, 0x0
++
++    move v3, v2
++
++    :goto_0
++    if-ge v3, v1, :cond_1
++
++    aget-object v4, v0, v3
++
++    invoke-virtual {v4}, Ltr/ufuk/lock/Renderer;->finish()V
++
++    add-int/lit8 v3, v3, 0x1
++
++    goto :goto_0
++
++    .line 137
++    :cond_1
++    iget-object v0, p0, Ltr/ufuk/lock/StreamPair;->pipes:[Ltr/ufuk/lock/Renderer;
++
++    array-length v1, v0
++
++    :goto_1
++    if-ge v2, v1, :cond_2
++
++    aget-object v3, v0, v2
++
++    invoke-virtual {v3}, Ltr/ufuk/lock/Renderer;->awaitClose()V
++    :try_end_3
++    .catchall {:try_start_3 .. :try_end_3} :catchall_1
++
++    add-int/lit8 v2, v2, 0x1
++
++    goto :goto_1
++
++    .line 138
++    :cond_2
++    monitor-exit p0
++
++    return-void
++
++    :catchall_1
++    move-exception v0
++
++    monitor-exit p0
++
++    throw v0
++.end method
++
++.method expose(Z)Z
++    .locals 8
++
++    const/4 v0, 0x0
++
++    move v1, v0
++
++    move v2, v1
++
++    .line 115
++    :goto_0
++    iget-object v3, p0, Ltr/ufuk/lock/StreamPair;->cache:Landroid/util/SparseArray;
++
++    invoke-virtual {v3}, Landroid/util/SparseArray;->size()I
++
++    move-result v3
++
++    const/4 v4, 0x1
++
++    if-ge v1, v3, :cond_5
++
++    .line 116
++    iget-object v3, p0, Ltr/ufuk/lock/StreamPair;->cache:Landroid/util/SparseArray;
++
++    invoke-virtual {v3, v1}, Landroid/util/SparseArray;->valueAt(I)Ljava/lang/Object;
++
++    move-result-object v3
++
++    check-cast v3, Landroid/hardware/camera2/params/OutputConfiguration;
++
++    if-nez v3, :cond_0
++
++    goto :goto_4
++
++    .line 118
++    :cond_0
++    invoke-virtual {v3}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurface()Landroid/view/Surface;
++
++    move-result-object v3
++
++    move v5, v0
++
++    :goto_1
++    const/4 v6, 0x2
++
++    if-ge v5, v6, :cond_4
++
++    .line 120
++    iget-object v6, p0, Ltr/ufuk/lock/StreamPair;->proxy:[Landroid/hardware/camera2/params/OutputConfiguration;
++
++    aget-object v6, v6, v5
++
++    if-eqz v6, :cond_3
++
++    if-eqz p1, :cond_1
++
++    invoke-virtual {v6}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurface()Landroid/view/Surface;
++
++    move-result-object v6
++
++    goto :goto_2
++
++    :cond_1
++    iget-object v6, p0, Ltr/ufuk/lock/StreamPair;->spec:[Ltr/ufuk/lock/StreamPair$Spec;
++
++    aget-object v6, v6, v5
++
++    iget-object v6, v6, Ltr/ufuk/lock/StreamPair$Spec;->target:Landroid/view/Surface;
++
++    :goto_2
++    if-ne v3, v6, :cond_3
++
++    .line 121
++    iget-object v6, p0, Ltr/ufuk/lock/StreamPair;->cache:Landroid/util/SparseArray;
++
++    if-eqz p1, :cond_2
++
++    iget-object v7, p0, Ltr/ufuk/lock/StreamPair;->spec:[Ltr/ufuk/lock/StreamPair$Spec;
++
++    aget-object v7, v7, v5
++
++    iget-object v7, v7, Ltr/ufuk/lock/StreamPair$Spec;->out:Landroid/hardware/camera2/params/OutputConfiguration;
++
++    goto :goto_3
++
++    :cond_2
++    iget-object v7, p0, Ltr/ufuk/lock/StreamPair;->proxy:[Landroid/hardware/camera2/params/OutputConfiguration;
++
++    aget-object v7, v7, v5
++
++    :goto_3
++    invoke-virtual {v6, v1, v7}, Landroid/util/SparseArray;->setValueAt(ILjava/lang/Object;)V
++
++    shl-int v6, v4, v5
++
++    or-int/2addr v2, v6
++
++    :cond_3
++    add-int/lit8 v5, v5, 0x1
++
++    goto :goto_1
++
++    :cond_4
++    :goto_4
++    add-int/lit8 v1, v1, 0x1
++
++    goto :goto_0
++
++    :cond_5
++    const/4 p0, 0x3
++
++    if-ne v2, p0, :cond_6
++
++    move v0, v4
++
++    :cond_6
++    return v0
++.end method
++
++.method map(Ljava/util/List;)Ljava/util/List;
++    .locals 6
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Ljava/util/List<",
++            "Landroid/hardware/camera2/params/OutputConfiguration;",
++            ">;)",
++            "Ljava/util/List<",
++            "Landroid/hardware/camera2/params/OutputConfiguration;",
++            ">;"
++        }
++    .end annotation
++
++    .line 101
++    new-instance v0, Ljava/util/ArrayList;
++
++    invoke-direct {v0, p1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
++
++    const/4 p1, 0x0
++
++    move v1, p1
++
++    :goto_0
++    const/4 v2, 0x2
++
++    if-ge v1, v2, :cond_3
++
++    move v2, p1
++
++    .line 104
++    :goto_1
++    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
++
++    move-result v3
++
++    if-ge v2, v3, :cond_1
++
++    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
++
++    move-result-object v3
++
++    iget-object v4, p0, Ltr/ufuk/lock/StreamPair;->spec:[Ltr/ufuk/lock/StreamPair$Spec;
++
++    aget-object v4, v4, v1
++
++    iget-object v4, v4, Ltr/ufuk/lock/StreamPair$Spec;->out:Landroid/hardware/camera2/params/OutputConfiguration;
++
++    if-ne v3, v4, :cond_0
++
++    goto :goto_2
++
++    :cond_0
++    add-int/lit8 v2, v2, 0x1
++
++    goto :goto_1
++
++    :cond_1
++    const/4 v2, -0x1
++
++    :goto_2
++    if-ltz v2, :cond_2
++
++    .line 106
++    iget-object v3, p0, Ltr/ufuk/lock/StreamPair;->proxy:[Landroid/hardware/camera2/params/OutputConfiguration;
++
++    iget-object v4, p0, Ltr/ufuk/lock/StreamPair;->spec:[Ltr/ufuk/lock/StreamPair$Spec;
++
++    aget-object v4, v4, v1
++
++    iget-object v4, v4, Ltr/ufuk/lock/StreamPair$Spec;->out:Landroid/hardware/camera2/params/OutputConfiguration;
++
++    iget-object v5, p0, Ltr/ufuk/lock/StreamPair;->pipes:[Ltr/ufuk/lock/Renderer;
++
++    aget-object v5, v5, v1
++
++    invoke-virtual {v5}, Ltr/ufuk/lock/Renderer;->input()Landroid/view/Surface;
++
++    move-result-object v5
++
++    invoke-static {v4, v5}, Ltr/ufuk/lock/StreamPair;->replace(Landroid/hardware/camera2/params/OutputConfiguration;Landroid/view/Surface;)Landroid/hardware/camera2/params/OutputConfiguration;
++
++    move-result-object v4
++
++    aput-object v4, v3, v1
++
++    .line 107
++    iget-object v3, p0, Ltr/ufuk/lock/StreamPair;->proxy:[Landroid/hardware/camera2/params/OutputConfiguration;
++
++    aget-object v3, v3, v1
++
++    invoke-virtual {v0, v2, v3}, Ljava/util/ArrayList;->set(ILjava/lang/Object;)Ljava/lang/Object;
++
++    add-int/lit8 v1, v1, 0x1
++
++    goto :goto_0
++
++    .line 105
++    :cond_2
++    new-instance p0, Ljava/lang/IllegalStateException;
++
++    const-string p1, "stream index"
++
++    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++
++    :cond_3
++    return-object v0
++.end method
++
++.method matches([Ltr/ufuk/lock/StreamPair$Spec;)Z
++    .locals 4
++
++    const/4 v0, 0x0
++
++    if-eqz p1, :cond_0
++
++    .line 129
++    iget-object v1, p0, Ltr/ufuk/lock/StreamPair;->spec:[Ltr/ufuk/lock/StreamPair$Spec;
++
++    aget-object v1, v1, v0
++
++    aget-object v2, p1, v0
++
++    invoke-virtual {v1, v2}, Ltr/ufuk/lock/StreamPair$Spec;->same(Ltr/ufuk/lock/StreamPair$Spec;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_0
++
++    iget-object v1, p0, Ltr/ufuk/lock/StreamPair;->spec:[Ltr/ufuk/lock/StreamPair$Spec;
++
++    const/4 v2, 0x1
++
++    aget-object v1, v1, v2
++
++    aget-object v3, p1, v2
++
++    invoke-virtual {v1, v3}, Ltr/ufuk/lock/StreamPair$Spec;->same(Ltr/ufuk/lock/StreamPair$Spec;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_0
++
++    iget-object v1, p0, Ltr/ufuk/lock/StreamPair;->spec:[Ltr/ufuk/lock/StreamPair$Spec;
++
++    aget-object v1, v1, v0
++
++    iget-object v1, v1, Ltr/ufuk/lock/StreamPair$Spec;->out:Landroid/hardware/camera2/params/OutputConfiguration;
++
++    aget-object v3, p1, v0
++
++    iget-object v3, v3, Ltr/ufuk/lock/StreamPair$Spec;->out:Landroid/hardware/camera2/params/OutputConfiguration;
++
++    .line 130
++    invoke-virtual {v1, v3}, Landroid/hardware/camera2/params/OutputConfiguration;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_0
++
++    iget-object p0, p0, Ltr/ufuk/lock/StreamPair;->spec:[Ltr/ufuk/lock/StreamPair$Spec;
++
++    aget-object p0, p0, v2
++
++    iget-object p0, p0, Ltr/ufuk/lock/StreamPair$Spec;->out:Landroid/hardware/camera2/params/OutputConfiguration;
++
++    aget-object p1, p1, v2
++
++    iget-object p1, p1, Ltr/ufuk/lock/StreamPair$Spec;->out:Landroid/hardware/camera2/params/OutputConfiguration;
++
++    invoke-virtual {p0, p1}, Landroid/hardware/camera2/params/OutputConfiguration;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_0
++
++    move v0, v2
++
++    :cond_0
++    return v0
++.end method
++
++.method open(Ljava/lang/String;Ljava/lang/String;)V
++    .locals 5
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Throwable;
++        }
++    .end annotation
++
++    .line 75
++    invoke-static {}, Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_4
++
++    .line 77
++    const-class v1, Landroid/hardware/camera2/CameraManager;
++
++    invoke-virtual {v0, v1}, Landroid/app/Application;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Landroid/hardware/camera2/CameraManager;
++
++    invoke-virtual {v1, p2}, Landroid/hardware/camera2/CameraManager;->getCameraCharacteristics(Ljava/lang/String;)Landroid/hardware/camera2/CameraCharacteristics;
++
++    move-result-object p2
++
++    const/16 v1, 0x5a
++
++    .line 78
++    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v1
++
++    sget-object v2, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_ORIENTATION:Landroid/hardware/camera2/CameraCharacteristics$Key;
++
++    invoke-virtual {p2, v2}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++
++    move-result-object v2
++
++    invoke-virtual {v1, v2}, Ljava/lang/Integer;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_3
++
++    const/4 v1, 0x1
++
++    .line 79
++    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v1
++
++    sget-object v2, Landroid/hardware/camera2/CameraCharacteristics;->LENS_FACING:Landroid/hardware/camera2/CameraCharacteristics$Key;
++
++    invoke-virtual {p2, v2}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++
++    move-result-object p2
++
++    invoke-virtual {v1, p2}, Ljava/lang/Integer;->equals(Ljava/lang/Object;)Z
++
++    move-result p2
++
++    if-eqz p2, :cond_3
++
++    .line 81
++    invoke-static {p1}, Ltr/ufuk/lock/Renderer;->load(Ljava/lang/String;)V
++
++    .line 82
++    iget-object p1, p0, Ltr/ufuk/lock/StreamPair;->pose:Ltr/ufuk/lock/Pose;
++
++    invoke-virtual {p1, v0}, Ltr/ufuk/lock/Pose;->start(Landroid/content/Context;)V
++
++    .line 83
++    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
++
++    move-result-wide p1
++
++    const-wide/16 v0, 0x384
++
++    add-long/2addr p1, v0
++
++    .line 84
++    iget-object v0, p0, Ltr/ufuk/lock/StreamPair;->pipes:[Ltr/ufuk/lock/Renderer;
++
++    array-length v1, v0
++
++    const/4 v2, 0x0
++
++    move v3, v2
++
++    :goto_0
++    if-ge v3, v1, :cond_0
++
++    aget-object v4, v0, v3
++
++    invoke-virtual {v4}, Ltr/ufuk/lock/Renderer;->start()V
++
++    add-int/lit8 v3, v3, 0x1
++
++    goto :goto_0
++
++    .line 85
++    :cond_0
++    iget-object v0, p0, Ltr/ufuk/lock/StreamPair;->pipes:[Ltr/ufuk/lock/Renderer;
++
++    array-length v1, v0
++
++    :goto_1
++    if-ge v2, v1, :cond_1
++
++    aget-object v3, v0, v2
++
++    invoke-virtual {v3, p1, p2}, Ltr/ufuk/lock/Renderer;->awaitReady(J)V
++
++    add-int/lit8 v2, v2, 0x1
++
++    goto :goto_1
++
++    .line 86
++    :cond_1
++    iget-object p0, p0, Ltr/ufuk/lock/StreamPair;->pose:Ltr/ufuk/lock/Pose;
++
++    invoke-virtual {p0}, Ltr/ufuk/lock/Pose;->ready()Z
++
++    move-result p0
++
++    if-eqz p0, :cond_2
++
++    return-void
++
++    :cond_2
++    new-instance p0, Ljava/lang/IllegalStateException;
++
++    const-string p1, "sensor not ready"
++
++    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++
++    .line 80
++    :cond_3
++    new-instance p0, Ljava/lang/IllegalStateException;
++
++    const-string p1, "not rear 90"
++
++    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++
++    .line 76
++    :cond_4
++    new-instance p0, Ljava/lang/IllegalStateException;
++
++    const-string p1, "application"
++
++    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++.end method

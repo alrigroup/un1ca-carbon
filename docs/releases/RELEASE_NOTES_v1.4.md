@@ -12,7 +12,7 @@
 ## Planned & In-Progress Changes (from v1.3)
 
 ### Camera & Video
-- **Native Super Steady Horizontal Lock 360°** *(in progress)*: Embedded directly in the ROM (`camera-feature.xml` + native `framework.jar` hook) without requiring LSPosed, Vector, or Zygisk.
+- **Native Super Steady Horizontal Lock 360°** (`carbon_ours/camera_horizontal_lock`): Embedded directly into the ROM (`camera-feature.xml` + `/system/lib64/libufuk360.so` + zero-Xposed `CarbonBridge` hook in `framework.jar`) without requiring LSPosed, Vector, or Zygisk. Runtime toggle via `persist.sys.unica.horizon_lock` (default `true`). Credits: **Ufuk Kilidi**.
 
 ### OTA Updater
 - Background downloads with live notification, download speed, and ETA *(planned)*.

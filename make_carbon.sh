@@ -117,7 +117,7 @@ ln -s "$ROOT_DIR/vendors_rezoss/mods_viper" "$ROOT_DIR/unica/mods/viper"
 
 # 4. Carbon ours modules links
 rm -f "$ROOT_DIR/unica/mods/settings" "$ROOT_DIR/unica/mods/telemetry_debloat" "$ROOT_DIR/unica/mods/carbon_bootanim" \
-      "$ROOT_DIR/unica/mods/kernel_engine" "$ROOT_DIR/unica/mods/camera_hdr_audio_eraser" "$ROOT_DIR/unica/mods/carbon_ota" \
+      "$ROOT_DIR/unica/mods/kernel_engine" "$ROOT_DIR/unica/mods/camera_hdr_audio_eraser" "$ROOT_DIR/unica/mods/camera_horizontal_lock" "$ROOT_DIR/unica/mods/carbon_ota" \
       "$ROOT_DIR/unica/mods/zz_speaker_profile26" "$ROOT_DIR/unica/mods/zzz_legacy_compression" "$ROOT_DIR/unica/mods/zzz_speaker_streams26" \
       "$ROOT_DIR/unica/mods/ronan_s25u_audio"
 ln -s "$ROOT_DIR/carbon_ours/branding_settings" "$ROOT_DIR/unica/mods/settings"
@@ -125,6 +125,7 @@ ln -s "$ROOT_DIR/carbon_ours/telemetry_debloat" "$ROOT_DIR/unica/mods/telemetry_
 ln -s "$ROOT_DIR/carbon_ours/bootanimation" "$ROOT_DIR/unica/mods/carbon_bootanim"
 ln -s "$ROOT_DIR/carbon_ours/kernel_engine" "$ROOT_DIR/unica/mods/kernel_engine"
 ln -s "$ROOT_DIR/carbon_ours/camera_hdr_audio_eraser" "$ROOT_DIR/unica/mods/camera_hdr_audio_eraser"
+ln -s "$ROOT_DIR/carbon_ours/camera_horizontal_lock" "$ROOT_DIR/unica/mods/camera_horizontal_lock"
 ln -s "$ROOT_DIR/carbon_ours/carbon_ota" "$ROOT_DIR/unica/mods/carbon_ota"
 ln -s "$ROOT_DIR/carbon_ours/zz_speaker_profile26" "$ROOT_DIR/unica/mods/zz_speaker_profile26"
 ln -s "$ROOT_DIR/carbon_ours/zzz_legacy_compression" "$ROOT_DIR/unica/mods/zzz_legacy_compression"

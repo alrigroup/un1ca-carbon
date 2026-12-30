@@ -1,0 +1,14 @@
+# carbon_ours/camera_horizontal_lock/Carbonfile
+
+[module]
+id      = camera_horizontal_lock
+name    = Native Super Steady Horizontal Lock 360
+author  = ALRI Development (credits: Ufuk Kilidi)
+targets = dm1q
+depends = 20_target
+
+[copy]
+carbon_ours/camera_horizontal_lock/payload/system -> ${WORK_DIR}/system/system   uid=0 gid=0 mode=0644 selabel=u:object_r:system_lib_file:s0
+
+[patches]
+patch_framework_horizontal_lock_360 | system/framework/framework.jar | carbon_ours/camera_horizontal_lock/smali/system/framework/framework.jar/0001-Add-Native-Horizontal-Lock-360.patch | cat=Camera & Video Subsystem
