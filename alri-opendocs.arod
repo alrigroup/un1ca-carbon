@@ -8,7 +8,7 @@
     "version": "1.2.1",
     "license": "ARGLP",
     "status": "stable",
-    "updated_at": "2026-12-10T22:45:02.000Z",
+    "updated_at": "2027-01-02T15:10:00.000Z",
     "tags": [],
     "description": "Next-Generation One UI 9 Custom ROM for Samsung Galaxy S23 Series Release Version: IX v1.2.1 (Hotfix) (One UI 9.0 Stable • Android 17 • SDK 37) Engineered, Ported & Stabilized for Galaxy S23 Base (SM-S911B / SM-S9110 / dm1q) Official Base Firmware: S911BXXUAGZIF (SW REV: A • Bina",
     "lead": "alexsanderalri"
@@ -5488,7 +5488,7 @@
             {
               "type": "code",
               "language": "bash",
-              "code": "#!/system/bin/sh\n#\n# Copyright (c) 2026 ALRIGROUP and its affiliates.\n# UN1CA Carbon - Dynamic Boot Animation Controller\n\nLOG_TAG=\"CarbonBootAnim\"\n\nlog_msg() {\n    log -t \"$LOG_TAG\" \"$1\"\n}\n\nSTYLE=\"$(getprop persist.sys.unica.bootanim 2>/dev/null)\"\n[ -z \"$STYLE\" ] && STYLE=\"carbon\"\n\nif [ \"$STYLE\" = \"rezoss\" ]; then\n    log_msg \"Switching to Android 17 (REZOSS) boot animation\"\n    # Mask /system/media/bootanimation.zip with /dev/null so AOSP player plays built-in Android 17 logo\n    mount -o bind /dev/null /system/media/bootanimation.zip 2>/dev/null || mount --bind /dev/null /system/media/bootanimation.zip 2>/dev/null || true\nelse\n    log_msg \"Switching to UN1CA Carbon boot animation (default)\"\n    # Ensure bootanimation.zip is unmasked so AOSP player plays UN1CA Carbon\n    umount /system/media/bootanimation.zip 2>/dev/null || true\nfi\n\nexit 0"
+              "code": "#!/system/bin/sh\n#\n# Copyright (c) 2027 ALRIGROUP and its affiliates.\n# UN1CA Carbon - Dynamic Boot Animation Controller\n\nLOG_TAG=\"CarbonBootAnim\"\n\nlog_msg() {\n    log -t \"$LOG_TAG\" \"$1\"\n}\n\nSTYLE=\"$(getprop persist.sys.unica.bootanim 2>/dev/null)\"\n[ -z \"$STYLE\" ] && STYLE=\"carbon\"\n\nif [ \"$STYLE\" = \"rezoss\" ]; then\n    log_msg \"Switching to Android 17 (REZOSS) boot animation\"\n    # Mask /system/media/bootanimation.zip with /dev/null so AOSP player plays built-in Android 17 logo\n    mount -o bind /dev/null /system/media/bootanimation.zip 2>/dev/null || mount --bind /dev/null /system/media/bootanimation.zip 2>/dev/null || true\nelse\n    log_msg \"Switching to UN1CA Carbon boot animation (default)\"\n    # Ensure bootanimation.zip is unmasked so AOSP player plays UN1CA Carbon\n    umount /system/media/bootanimation.zip 2>/dev/null || true\nfi\n\nexit 0"
             },
             {
               "type": "heading",
@@ -8351,8 +8351,8 @@
     }
   ],
   "source": {
-    "docs_ref": "165ae1abe802d09b65963ef1084da11cd9a9688a",
-    "docs_updated_at": "2026-12-10T22:45:02.000Z",
+    "docs_ref": "f8745c4647cf0b86f8c7dd28a75d7b917bbd0202",
+    "docs_updated_at": "2027-01-02T15:10:00.000Z",
     "ownership": {
       "path": "alri-responsibility.arord",
       "sha256": "3702075a615f3ae0c56a0d28f36fa3268ddc6c300d97a58c0a41a935b9c7a408"
