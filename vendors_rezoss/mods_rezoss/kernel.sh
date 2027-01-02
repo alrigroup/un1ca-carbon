@@ -1,4 +1,4 @@
-# Copyright (c) 2025–2026 NPL / Rezoss kernel helpers
+# Copyright (c) 2025–2027 NPL / Rezoss kernel helpers
 # Matched to Rezoss-Reza/UN1CA lapanlima unica/mods/rezoss/customize.sh kernel path.
 # Shared by customize.sh and scripts/patch_kernel_fastboot.sh
 #

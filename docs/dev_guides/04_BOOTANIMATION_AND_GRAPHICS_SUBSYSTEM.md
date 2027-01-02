@@ -80,7 +80,7 @@ When the system initializes during `post-fs-data`, `/system/etc/unica/rezoss_boo
 ```bash
 #!/system/bin/sh
 #
-# Copyright (c) 2026 ALRIGROUP and its affiliates.
+# Copyright (c) 2027 ALRIGROUP and its affiliates.
 # UN1CA Carbon - Dynamic Boot Animation Controller
 
 LOG_TAG="CarbonBootAnim"

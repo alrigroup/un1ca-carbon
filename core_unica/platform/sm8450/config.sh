@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Salvo Giangreco
+# Copyright (c) 2027 Salvo Giangreco
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # Platform configuration file for Qualcomm Snapdragon 8 Gen 1 devices (sm8450)

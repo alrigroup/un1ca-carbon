@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 Salvo Giangreco
+# Copyright (c) 2027 Salvo Giangreco
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # [
