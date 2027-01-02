@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Rezoss
+// Copyright (c) 2027 Rezoss
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "profile.hpp"
 #include "vendor/property_virtualizer.hpp"

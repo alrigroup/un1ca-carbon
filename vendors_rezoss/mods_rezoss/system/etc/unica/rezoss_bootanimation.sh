@@ -1,6 +1,6 @@
 #!/system/bin/sh
 #
-# Copyright (c) 2026 ALRIGROUP and its affiliates.
+# Copyright (c) 2027 ALRIGROUP and its affiliates.
 # Engineered and maintained by ALRI Development.
 #
 # UN1CA Carbon - Dynamic Boot Animation Controller
